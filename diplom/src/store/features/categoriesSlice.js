@@ -10,7 +10,7 @@ export const fetchCategories = createAsyncThunk(
     'categories/fetchCategories',
         async () => {
         try {
-            const response = await fetch(`${import.meta.env.APP_API_URL}/products/categories`);
+            const response = await fetch(`${import.meta.env.APP_API_URL}/categories/all`);
              
             if (!response.ok) {
                 throw new Error("Categories not Found !!!");

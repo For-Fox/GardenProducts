@@ -18,7 +18,7 @@ const Categories = () => {
     <div>
       <div className='categories__list'>
         {categories && categories.map((item, index) => (
-          <div key={index}>{item?.name}</div>
+          <div key={index}>{item?.title}</div>
         ))}
       </div>
       Categories

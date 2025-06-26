@@ -1,0 +1,35 @@
+import './Navi.scss'
+import logo from '../../png/logo.png'
+import mode from '../../png/mode.png'
+import { CiHeart } from "react-icons/ci";
+import { LuShoppingBag } from 'react-icons/lu';
+
+const Navi = () => {
+    return (
+        <div className="navi">
+            <div className='navi_container'>
+                <div className='navi_logo'>
+                    <img className='navi_logo__logo' src={logo} alt="logo" />
+                    <img className='navi_logo__mode' src={mode} alt="mode" />
+                </div>
+                <div className='navi_center'>
+                    <div className='discount'><span>1 day discount</span></div>
+                    <div className='categories'>
+                        <ul>
+                            <li>Main Page</li>
+                            <li>Categories</li>
+                            <li>All products</li>
+                            <li>All sales</li>
+                        </ul>
+                    </div>
+                </div>
+                <div className='icon'>
+                    <span className='icon__heart'><CiHeart /></span>
+                    <span className='icon__shoppingBag'><LuShoppingBag /></span>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default Navi

@@ -7,8 +7,10 @@ const Home = () => {
     <div>
       <Header />
       <Categories />
+
       <Products />
-     </div>
+
+   </div>
   )
 }
 

@@ -8,7 +8,6 @@ import AllSales from './page/AllSales'
 import NotFound from './page/NotFound/NotFound'
 
 
-
 function App() {
 
 
@@ -16,10 +15,6 @@ function App() {
       <Routes>
         <Route path='/' element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path='categories' element={<Categories />}/>
-          <Route path='products' element={<AllProducts />}/>
-          <Route path='sales' element={<AllSales />}/>
-          <Route path='*' element={<NotFound />}/>
         </Route>
       </Routes>
   )

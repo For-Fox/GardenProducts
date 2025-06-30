@@ -5,7 +5,8 @@ import Home from './page/Home'
 import Categories from './page/Categories'
 import AllProducts from './page/AllProducts'
 import AllSales from './page/AllSales'
-import NotFound from './page/NotFound'
+import NotFound from './page/NotFound/NotFound'
+
 
 
 function App() {

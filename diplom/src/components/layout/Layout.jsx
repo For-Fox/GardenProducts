@@ -2,7 +2,7 @@ import { Outlet } from 'react-router'
 import Navi from '../header/Navi'
 import Footer from '../footer/Footer'
 
-const Layuot = () => {
+const Layout = () => {
   return (
     <div>
       <Navi />
@@ -17,4 +17,4 @@ const Layuot = () => {
   )
 }
 
-export default Layuot
+export default Layout

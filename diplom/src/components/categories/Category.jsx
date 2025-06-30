@@ -1,0 +1,18 @@
+import './Categories.scss'
+
+const Category = ({category}) => {
+  return (
+    <div className="catedoryCard">
+       <div className="catedoryCard__image">
+        <img 
+              src={`${import.meta.env.APP_API_URL}${category.image}`} 
+              alt={category.title} 
+              className="category-image" 
+            />
+        </div>
+       <div className="catedoryCard__title">{category.title}</div> 
+    </div>
+  )
+}
+
+export default Category

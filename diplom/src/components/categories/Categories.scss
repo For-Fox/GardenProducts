@@ -1,0 +1,83 @@
+.categories {
+    margin: 0 auto;
+    width: 1360px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &__container {
+        margin-top: 80px; 
+        margin-bottom: 80px;
+        // overflow: hidden; // в данном случае использовано, что-бы не было слияния отступов
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        font-size: 64px;
+        font-weight: 700;
+        margin-bottom: 40px;
+    }
+
+    &__linie-wrapper {
+        position: relative;
+        display: inline-block;
+        height: 46px;
+        width: 967px;
+    }
+
+    &__linie {
+        width: 825px;
+        margin: 28px 0 18px 0;
+        border: 1px solid #DDDDDD;
+        background-color: #DDDDDD;
+    }
+
+    &__btn {
+        position: absolute;
+        top: 60%;
+        right: 0;
+        transform: translateY(-50%); // сдвинь элемент вверх на 50% от его собсвенной высоты
+        z-index: 1;
+        background-color: #fff;
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid #DDDDDD;
+        font-size: 16px;
+        font-weight: 500;
+        color: #DDDDDD;
+        // display: inline-block;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+}
+
+.categories__list {
+    display: grid;
+    grid-template-columns: repeat(4, 316px);
+    gap: 32px;
+}
+
+.catedoryCard {
+    height: 392px;
+
+    &__image {
+        height: 350px;
+        border-radius: 12px;
+        overflow: hidden
+    }
+
+    img {
+        width: 100%;
+        height: 100%;  
+    }
+
+    &__title {
+        font-size: 20px;
+        color: #424436;
+        text-align: center;
+        font-weight: 500;
+        margin: 16px 0 26px 0;
+    }
+}

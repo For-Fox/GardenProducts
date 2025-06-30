@@ -1,5 +1,4 @@
 import { configureStore } from "@reduxjs/toolkit";
-import categoriesReducer from './features/categoriesSlice';
 import discountReducer from './features/discountSlice'
 import categoriesReducer from './features/categoriesSlice'
 import productsReduser from './features/productsSlice'

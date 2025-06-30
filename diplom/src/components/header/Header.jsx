@@ -5,7 +5,7 @@ const Header = () => {
     <div className='header'>
       <div className='header__container'>
         <h1 className='header__title'>Amazing Discounts <br />on Garden Products!</h1>
-        <button className='header__checkOut'>Chek out</button>
+        <button className='header__checkOut'>Check out</button>
       </div>
     </div>
   )

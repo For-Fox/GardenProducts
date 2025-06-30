@@ -117,9 +117,16 @@ const DiscountForm = () => {
                         {hasFormValidationErrors && isSubmitted && !loading && !success && !error && (
                             <p className="form-general-error-message error-box">
                                 {FaTimesCircle && <FaTimesCircle size={16} color="#dc3545" />}
-                                {formValidationErrors.join(', ')}
+                                {formValidationErrors.join('. ')}
                             </p>
                         )}
+
+                        {/* {hasFormValidationErrors && isSubmitted && !loading && !success && !error && (
+                            <p className="form-general-error-message error-box">
+                                {FaTimesCircle && <FaTimesCircle size={16} color="#dc3545" />}
+                                Wrong input. Try again.
+                            </p>
+                        )} */}
 
                         {success && message && <p className="success-message">{message}</p>}
                         {error && <p className="api-error-message">{error}</p>}

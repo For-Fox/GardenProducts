@@ -7,23 +7,21 @@ import './Categories.scss'
 const Categories = () => {
   const dispatch = useDispatch()
   const { categories, loading, error } = useSelector(state => state.categories)
-  // const [randomCatogories, setrandomCatogories] = useState([])
+  const [randomCatogories, setrandomCatogories] = useState([])
 
   useEffect(() => {
     dispatch(fetchCategories())
   }, [dispatch])
 
-  // useEffect(() => {
-  //   if (categories && categories.length > 0) {
-  //     const random = [...categories]
-  //       .sort(() => Math.random() - 0.5)
-  //       .slice(0, 4)
-  //     setrandomCatogories(random)
-  //   }
-  // }, [categories])
+  useEffect(() => {
+    if (categories && categories.length > 0) {
+      const random = [...categories]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 4)
+      setrandomCatogories(random)
+    }
+  }, [categories])
 
-  const randomCatogories = categories.
-  slice (0, 4)
 
   if (loading || !categories) return <p>Загрузка...</p>;
   if (error) return <p>Ошибка: {error.message}</p>;

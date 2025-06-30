@@ -6,8 +6,6 @@ const Home = () => {
     <div>
       <Header />
       <Categories />
-      
-      Home
      </div>
   )
 }

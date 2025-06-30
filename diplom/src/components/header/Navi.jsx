@@ -2,7 +2,7 @@ import './Navi.scss'
 import logo from '../../png/logo.png'
 import mode from '../../png/mode.png'
 import { CiHeart } from "react-icons/ci";
-import { LuShoppingBag } from 'react-icons/lu';
+import { RiShoppingBagLine } from 'react-icons/ri';
 
 const Navi = () => {
     return (
@@ -25,7 +25,7 @@ const Navi = () => {
                 </div>
                 <div className='icon'>
                     <span className='icon__heart'><CiHeart /></span>
-                    <span className='icon__shoppingBag'><LuShoppingBag /></span>
+                    <span className='icon__shoppingBag'><RiShoppingBagLine /></span>
                 </div>
             </div>
         </div>

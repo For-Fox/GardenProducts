@@ -2,8 +2,7 @@
     background-image: url('../../png/header.jpg');
     background-size: cover; // растягивает img на весь элемент
     background-position: center; 
-    width: 1440px;
-    height: 600px;
+    max-width: 1440px;
     margin: 0 auto;
     z-index: 0;
 
@@ -18,8 +17,7 @@
     }
 
     &__checkOut {
-        width: 218px;
-        height: 58px;
+        padding: 16px 56px;
         background-color: #92A134;
         border-radius: 6px;
         border: none;

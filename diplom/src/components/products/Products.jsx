@@ -7,26 +7,29 @@ import { fetchProducts } from '../../store/features/productsSlice'
 const Products = () => {
   const dispatch = useDispatch()
   const { products, loading, error } = useSelector(state => state.products)
-  const [discountProducts, setdiscountProducts] = useState([])
+  // const [discountProducts, setdiscountProducts] = useState([])
 
   useEffect(() => {
     dispatch(fetchProducts())
   }, [dispatch])
 
-  useEffect(() => {
-    if (products && products.length > 0) {
-      const discountProducts = [...products]
-        .filter((product) => product.discont_price !== null)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 4)
-      setdiscountProducts(discountProducts)
-    }
-  }, [products])
+  // useEffect(() => {
+  //   if (products && products.length > 0) {
+  //     const discountProducts = [...products]
+  //       .filter((product) => product.discont_price !== null)
+  //       .sort(() => Math.random() - 0.5)
+  //       .slice(0, 4)
+  //     setdiscountProducts(discountProducts)
+  //   }
+  // }, [products])
 
   if (loading || !products) return <p>Загрузка...</p>;
   if (error) return <p>Ошибка: {error.message}</p>;
 
-
+const discountProducts = [...products]
+        .filter((product) => product.discont_price !== null)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 4)
   return (
     <div className='products'>
       <div className='products__container'>

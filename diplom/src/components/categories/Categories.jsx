@@ -22,8 +22,6 @@ const Categories = () => {
     }
   }, [categories])
 
-  // const randomCatogories = categories.
-  // slice (0, 4)
 
   if (loading || !categories) return <p>Загрузка...</p>;
   if (error) return <p>Ошибка: {error.message}</p>;

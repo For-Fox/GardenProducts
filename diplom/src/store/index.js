@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
+import discountReducer from './features/discountSlice'
 import categoriesReducer from './features/categoriesSlice'
 import productsReduser from './features/productsSlice'
 
 const store = configureStore({
     reducer: {
         categories: categoriesReducer,
+        discount: discountReducer,
         products: productsReduser
     }
 })

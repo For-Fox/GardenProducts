@@ -34,6 +34,14 @@
         background-color: #DDDDDD;
         display: flex;
         justify-content: center;
+        width: 967px;
+    }
+
+    &__linie {
+        width: 825px;
+        margin: 28px 0 18px 0;
+        border: 1px solid #DDDDDD;
+        background-color: #DDDDDD;
     }
 
     &__btn {
@@ -43,6 +51,7 @@
         transform: translateY(-50%);
         z-index: 1;
         background-color: #fefff1;
+        background-color: #fff;
         padding: 8px 16px;
         border-radius: 6px;
         border: 1px solid #DDDDDD;

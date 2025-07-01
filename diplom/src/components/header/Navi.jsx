@@ -2,7 +2,9 @@ import './Navi.scss'
 import logo from '../../png/logo.png'
 import mode from '../../png/mode.png'
 import { CiHeart } from "react-icons/ci";
+import { LuShoppingBag } from 'react-icons/lu';
 import { RiShoppingBagLine } from 'react-icons/ri';
+import { NavLink } from 'react-router';
 
 const Navi = () => {
     return (
@@ -16,10 +18,10 @@ const Navi = () => {
                     <div className='discount'><span>1 day discount</span></div>
                     <div className='categories'>
                         <ul>
-                            <li>Main Page</li>
-                            <li>Categories</li>
-                            <li>All products</li>
-                            <li>All sales</li>
+                            <li><NavLink to="/"> Main Page</NavLink></li>
+                            <li><NavLink to="/categories">Categories</NavLink></li>
+                            <li><NavLink to="/products">All products</NavLink></li>
+                            <li><NavLink to="/sales">All sales</NavLink></li>
                         </ul>
                     </div>
                 </div>

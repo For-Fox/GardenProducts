@@ -34,6 +34,7 @@
         }
 
         &-value {
+        padding: 16px 0;
         font-size: 40px;
         font-weight: 600;
         color: black;
@@ -62,8 +63,8 @@
     }
 
     &__map {
-        // width: 1360px;
-        // height: 350px;
+        width: 1360px;
+        height: 350px;
         margin-top: 32px;
     }
 }

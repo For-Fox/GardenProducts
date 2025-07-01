@@ -121,19 +121,18 @@ const DiscountForm = () => {
                             </p>
                         )}
 
-                        {/* {hasFormValidationErrors && isSubmitted && !loading && !success && !error && (
-                            <p className="form-general-error-message error-box">
-                                {FaTimesCircle && <FaTimesCircle size={16} color="#dc3545" />}
-                                Wrong input. Try again.
-                            </p>
-                        )} */}
 
                         {success && message && <p className="success-message">{message}</p>}
                         {error && <p className="api-error-message">{error}</p>}
 
                     </div>
 
+                    <div className='discount-banner__button'>
+
                     <button type='submit' disabled={loading}>{loading ? 'Sending...' : 'Get a discount'}</button>
+
+                    </div>
+
 
                 </form>
 

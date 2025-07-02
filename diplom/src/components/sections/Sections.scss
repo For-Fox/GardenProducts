@@ -1,0 +1,58 @@
+.container {
+    .section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        margin: 80px 40px;
+
+        &__title {
+            display: flex;
+            align-items: center;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            justify-content: space-between;
+        }
+
+        &__linie-wrapper {
+            position: relative;
+            display: inline-block;
+            display: flex;
+            justify-content: center;
+        }
+
+        &__linie {
+            width: 780px;
+            margin: 28px 0 18px 0;
+            border: 1px solid #DDDDDD;
+            background-color: #DDDDDD;
+            display: flex;
+            justify-content: center;
+        }
+
+        &__btn {
+            position: absolute;
+            top: 60%;
+            right: 0;
+            transform: translateY(-50%);
+            z-index: 1;
+            background-color: #fefff1;
+            background-color: #fefff1;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #DDDDDD;
+            font-size: 16px;
+            font-weight: 500;
+            color: #DDDDDD;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        &__list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+            gap: 32px;
+        }
+    }
+}

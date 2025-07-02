@@ -29,8 +29,8 @@ const ProductCard = ({ product }) => {
       <div className='productCard__info'>
         <div className="productCard__title">{product.title}</div>
         <div className='productCard__price'>
-          <span className='productCard__price-norm'>${product.discont_price}</span>
-          <span className='productCard__price-discount'> ${product.price}</span>
+          <span className='productCard__price-norm'>${product.discont_price || product.price}</span>
+         {product.discont_price && <span className='productCard__price-discount'> ${product.price}</span>}
         </div>
       </div>
     </div>

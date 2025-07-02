@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchCategories } from '../../store/features/categoriesSlice'
 import Category from './Category'
 import './Categories.scss'
+import '../sections/Sections.scss'
+
 
 const Categories = () => {
   const dispatch = useDispatch()
@@ -28,16 +30,16 @@ const Categories = () => {
 
 
   return (
-    <div className='categories'>
-      <div className='categories__container'>
-        <div className='categories__title'>
+    <div className='container'>
+      <div className='section'>
+        <div className='section__title'>
           <h2>Categories</h2>
-          <div className='categories__linie-wrapper'>
-            <div className='categories__linie'></div>
-            <div className='categories__btn'>All categories</div>
+          <div className='section__linie-wrapper'>
+            <div className='section__linie'></div>
+            <div className='section__btn'>All categories</div>
           </div>
         </div>
-        <div className='categories__list'>
+        <div className='section__list'>
           {randomCatogories && randomCatogories.map((category) => (
             <div key={category.id}>
               <Category category={category} />

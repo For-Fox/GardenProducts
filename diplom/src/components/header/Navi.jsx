@@ -8,7 +8,7 @@ import { NavLink } from 'react-router';
 
 const Navi = () => {
     return (
-        <div className="navi">
+        <div className="container">
             <div className='navi_container'>
                 <div className='navi_logo'>
                     <img className='navi_logo__logo' src={logo} alt="logo" />

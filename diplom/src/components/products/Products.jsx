@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import ProductCard from '../products/ProductCard'
 import './Products.scss'
+import '../sections/Sections.scss'
 import { fetchProducts } from '../../store/features/productsSlice'
 
 const Products = () => {
@@ -26,21 +27,22 @@ const Products = () => {
   if (loading || !products) return <p>Загрузка...</p>;
   if (error) return <p>Ошибка: {error.message}</p>;
 
-const discountProducts = [...products]
-        .filter((product) => product.discont_price !== null)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 4)
+  const discountProducts = [...products]
+    .filter((product) => product.discont_price !== null)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 4)
+    
   return (
-    <div className='products'>
-      <div className='products__container'>
-        <div className='products__title'>
+    <div className='container'>
+      <div className='section'>
+        <div className='section__title'>
           <h2>Sale</h2>
-          <div className='products__linie-wrapper'>
-            <div className='products__linie'></div>
-            <div className='products__btn'>All sales</div>
+          <div className='section__linie-wrapper'>
+            <div className='section__linie'></div>
+            <div className='section__btn'>All sales</div>
           </div>
         </div>
-        <div className='products__list'>
+        <div className='section__list'>
           {discountProducts && discountProducts.map((product) => (
             <div key={product.id}>
               <ProductCard product={product} />

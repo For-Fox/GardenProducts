@@ -2,8 +2,9 @@
     .section {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 10px;
+        justify-content: space-between;
+        width: 100%;
+        // gap: 10px;
         margin: 80px 40px;
 
         &__title {
@@ -19,16 +20,35 @@
             position: relative;
             display: inline-block;
             display: flex;
-            justify-content: center;
+            // justify-content: center;
         }
 
         &__linie {
-            width: 780px;
+            width: 100%;
             margin: 28px 0 18px 0;
             border: 1px solid #DDDDDD;
             background-color: #DDDDDD;
             display: flex;
             justify-content: center;
+        }
+
+        &__linie-nav {
+            width: 16px;
+            border: 1px solid #DDDDDD;
+            background-color: #DDDDDD;
+        }
+
+        &__btn,
+        &__btn-mainPage,
+        &__btn-allSales {
+            background-color: #fefff1;
+            padding: 8px 16px;
+            border: 1px solid #DDDDDD;
+            display: inline-block;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            white-space: nowrap;
         }
 
         &__btn {
@@ -37,16 +57,20 @@
             right: 0;
             transform: translateY(-50%);
             z-index: 1;
-            background-color: #fefff1;
-            background-color: #fefff1;
-            padding: 8px 16px;
             border-radius: 6px;
-            border: 1px solid #DDDDDD;
             font-size: 16px;
             font-weight: 500;
-            color: #DDDDDD;
-            white-space: nowrap;
+            color: #8B8B8B;
             cursor: pointer;
+        }
+
+        &__btn-mainPage {
+            color: #8B8B8B;
+            cursor: pointer;
+        }
+
+        &__btn-allSales {
+            color: #424436;
         }
 
         &__list {

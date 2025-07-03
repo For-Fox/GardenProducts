@@ -2,7 +2,6 @@ import './Navi.scss'
 import logo from '../../assets/logo.png'
 import mode from '../../assets/mode.png'
 import { CiHeart } from "react-icons/ci";
-import { LuShoppingBag } from 'react-icons/lu';
 import { RiShoppingBagLine } from 'react-icons/ri';
 import { NavLink } from 'react-router';
 

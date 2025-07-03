@@ -8,10 +8,10 @@ const initialState = {
 
 export const fetchProductsCategory = createAsyncThunk(
     'productsCategory/fetchProductsCategory',
-        async (categoryId) => {
+    async (categoryId) => {
         try {
             const response = await fetch(`${import.meta.env.APP_API_URL}/categories/${categoryId}`);
-             
+
             if (!response.ok) {
                 throw new Error("Products not Found !!!");
             }
@@ -31,16 +31,16 @@ const productsCategorySlise = createSlice({
     extraReducers: builder => {
         builder
             .addCase(fetchProductsCategory.pending, state => {
-            state.loading = true;
-        }) 
-        .addCase(fetchProductsCategory.fulfilled, (state, action) => {
-            state.loading = false;
-            state.products = action.payload.data;
-        }) 
-        .addCase(fetchProductsCategory.rejected, (state, action) => {
-            state.loading = false;
-            state.error = action.error;
-        })
+                state.loading = true;
+            })
+            .addCase(fetchProductsCategory.fulfilled, (state, action) => {
+                state.loading = false;
+                state.products = action.payload;
+            })
+            .addCase(fetchProductsCategory.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.error;
+            })
     }
 })
 export default productsCategorySlise.reducer;

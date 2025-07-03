@@ -6,15 +6,8 @@ import Categories from './page/Categories'
 import AllProducts from './page/AllProducts'
 import AllSales from './page/AllSales'
 import NotFound from './page/NotFound/NotFound'
-<<<<<<< HEAD
-import NotFound from './page/NotFound'
 import CategoryProduct from './page/CategoryProduct/CategoryProduct'
 
-
-=======
-import CategoryProduct from './page/CategoryProduct/CategoryProduct'
-
->>>>>>> e7b2c3e6212c94eca6c5be03e1e4aff1aeb7a078
 function App() {
 
 

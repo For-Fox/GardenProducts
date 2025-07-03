@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import ProductCard from '../products/ProductCard'
 import '../sections/Sections.scss'
@@ -13,17 +13,14 @@ const Products = () => {
     dispatch(fetchProducts())
   }, [dispatch])
 
+  const discountProducts = useMemo(() => {
+  const discounted = products.filter(p => p.discont_price !== null)
+  const shuffled = discounted.sort(() => Math.random() - 0.5)
+  return shuffled.slice(0, 4)
+}, [products])
+  
   if (loading || !products) return <p>Загрузка...</p>;
-  if (error) return <p>Ошибка: {error.message}</p>;
-
-  const getDiscountProducts = () => {
-    return [...products]
-    .filter((product) => product.discont_price !== null)
-    .sort(() => Math.random() - 0.5)
-    .slice(0, 4)
-  }
-
-  const discountProducts = getDiscountProducts()
+  if (error) return <p>Error: {error.message}</p>;
     
   return (
     <div className='container'>

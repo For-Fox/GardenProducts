@@ -1,21 +1,23 @@
 .productCard {
+    max-width: 316px;
+    border: 1px solid #DDDDDD;
+    border-radius: 12px;
+    overflow: hidden;
 
     &__image {
-        max-width: 316px;
+        // max-width: 316px;
         width: 100%; // Занимает всю доступную ширину
         aspect-ratio: 158 / 175; // Соотношение сторон
-        border-radius: 12px;
+        // border-radius: 12px;
         // overflow: hidden;
         position: relative;
         // object-fit: cover;
-
-
     }
 
     img {
         width: 100%;
-        // height: 100%;
-        // object-fit: cover;
+        height: 100%;
+        object-fit: cover;
     }
 
     &__percentage {
@@ -59,33 +61,54 @@
             top: 0;
             left: 0;
             font-size: 48px;
-            pointer-events: none;
         }
 
         &-heart-fill,
         &-hoppingBag-fill {
             color: white;
             z-index: 1;
+            cursor: pointer;
         }
 
         &-heart-stroke,
         &-hoppingBag-stroke {
             color: #424436;
             z-index: 1;
+            pointer-events: none;
+        }
+
+        &-heart-fill {
+            transition: color 0.3s ease; // цвет меняется не сразу, а плавно
+
+            &.liked{
+                color: #92A134;
+;
+            }
+        }
+
+        &-heart-stroke {
+            &.hidden {
+                display: none;
+            }
         }
     }
 
     &__info {
-        margin-top: 20px;
+        background-color: white;
     }
 
     &__title {
+        padding: 20px ;
         font-size: 20px;
         color: #282828;
         font-weight: 500;
-        // white-space: nowrap;
+        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+    }
+
+    &__price {
+        padding: 20px;
     }
 
     &__price-norm {
@@ -101,4 +124,5 @@
         color: #8B8B8B;
         text-decoration: line-through;
     }
+
 }

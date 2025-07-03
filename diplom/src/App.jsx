@@ -7,6 +7,7 @@ import AllProducts from './page/AllProducts'
 import AllSales from './page/AllSales'
 import NotFound from './page/NotFound/NotFound'
 import CategoryProduct from './page/CategoryProduct/CategoryProduct'
+import LikedProducts from './page/LikedProducts'
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
           <Route path='categories' element={<Categories />}/>
           <Route path='categoriesProduct/:categoryId' element={<CategoryProduct/>}/>
           <Route path='products' element={<AllProducts />}/>
+          <Route path='products/likedProducts' element={<LikedProducts />}/>
           <Route path='sales' element={<AllSales />}/>
           <Route path='*' element={<NotFound />}/>
         </Route>

@@ -4,19 +4,22 @@ import mode from '../../assets/mode.png'
 import { CiHeart } from "react-icons/ci";
 import { RiShoppingBagLine } from 'react-icons/ri';
 import { NavLink } from 'react-router';
+import { useSelector } from 'react-redux';
 
 const Navi = () => {
+    const { likedProducts } = useSelector(state => state.products)
+
     return (
         <div className='container'>
             <div className="navi">
-                <div className='navi_container'>
-                    <div className='navi_logo'>
-                        <img className='navi_logo__logo' src={logo} alt="logo" />
-                        <img className='navi_logo__mode' src={mode} alt="mode" />
+                <div className='navi__container'>
+                    <div className='navi__container_logo'>
+                        <img className='navi__container__logo' src={logo} alt="logo" />
+                        <img className='navi__container__mode' src={mode} alt="mode" />
                     </div>
-                    <div className='navi_center'>
-                        <div className='discount'><span>1 day discount</span></div>
-                        <div className='categories'>
+                    <div className='navi__container_center'>
+                        <div className='navi__container_center_discount'><span>1 day discount</span></div>
+                        <div className='navi__container_center_categories'>
                             <ul>
                                 <li><NavLink to="/"> Main Page</NavLink></li>
                                 <li><NavLink to="/categories">Categories</NavLink></li>
@@ -25,9 +28,10 @@ const Navi = () => {
                             </ul>
                         </div>
                     </div>
-                    <div className='icon'>
-                        <span className='icon__heart'><CiHeart /></span>
-                        <span className='icon__shoppingBag'><RiShoppingBagLine /></span>
+                    <div className='navi__container_icon'>
+                        <NavLink to="/products/likedProducts"><span className='navi__container_icon__heart'><CiHeart /></span></NavLink>
+                        <span className='navi__container_icon__shoppingBag'><RiShoppingBagLine /></span>
+                        <span className='navi__container_icon__count'>{likedProducts.length}</span>
                     </div>
                 </div>
             </div>

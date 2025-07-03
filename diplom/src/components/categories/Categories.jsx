@@ -1,31 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchCategories } from '../../store/features/categoriesSlice'
 import Category from './Category'
-import './Categories.scss'
 import '../sections/Sections.scss'
 import { NavLink } from 'react-router'
-
-
 
 const Categories = () => {
   const dispatch = useDispatch()
   const { categories, loading, error } = useSelector(state => state.categories)
-  const [randomCatogories, setrandomCatogories] = useState([])
 
   useEffect(() => {
     dispatch(fetchCategories())
   }, [dispatch])
 
-  useEffect(() => {
-    if (categories && categories.length > 0) {
-      const random = [...categories]
+  const getRandomCategories = () => {
+    return [...categories]
         .sort(() => Math.random() - 0.5)
         .slice(0, 4)
-      setrandomCatogories(random)
-    }
-  }, [categories])
+  }
 
+  const randomCategories = getRandomCategories()
 
   if (loading || !categories) return <p>Загрузка...</p>;
   if (error) return <p>Ошибка: {error.message}</p>;
@@ -42,7 +36,7 @@ const Categories = () => {
           </div>
         </div>
         <div className='section__list'>
-          {randomCatogories && randomCatogories.map((category) => (
+          {randomCategories && randomCategories.map((category) => (
             <div key={category.id}>
               <Category category={category} />
             </div>

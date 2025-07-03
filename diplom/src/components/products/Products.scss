@@ -2,10 +2,12 @@
 
     &__image {
         max-width: 316px;
-        width: 100%;
+        width: 100%; // Занимает всю доступную ширину
+        aspect-ratio: 158 / 175; // Соотношение сторон
         border-radius: 12px;
-        overflow: hidden;
+        // overflow: hidden;
         position: relative;
+        // object-fit: cover;
 
 
     }

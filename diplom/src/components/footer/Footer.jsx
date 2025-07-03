@@ -31,7 +31,7 @@ const Footer = () => {
           </div>
         </div>
         <div className='footer__map'>
-        
+          <MapEmbed />
         </div>
       </div>
     </div>

@@ -14,7 +14,7 @@ const AllSales = () => {
   }, [dispatch])
 
   if (loading || !products) return <p>Загрузка...</p>;
-  if (error) return <p>Ошибка: {error.message}</p>;
+  if (error) return <p>Error: {error.message}</p>;
 
   const getDiscountProducts = () => {
     return [...products]
@@ -28,9 +28,9 @@ const AllSales = () => {
     <div className='container'>
       <div className='section'>
         <div className="section__linie-wrapper">
-          <NavLink to="/"><div className='section__btn-mainPage'>Main Page</div></NavLink>
+          <NavLink to="/"><div className='section__btn-notActive'>Main Page</div></NavLink>
           <div className="section__linie"></div>
-          <div className='section__btn-allSales'>All sales</div>
+          <div className='section__btn-active'>All sales</div>
         </div>
         <div className='section__title'>
           <h2>Discounted items</h2>

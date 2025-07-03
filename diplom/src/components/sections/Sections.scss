@@ -5,7 +5,7 @@
         justify-content: space-between;
         width: 100%;
         // gap: 10px;
-        margin: 80px 40px;
+        margin: 40px 40px;
 
         &__title {
             display: flex;
@@ -32,15 +32,15 @@
             justify-content: center;
         }
 
-        &__linie-nav {
-            width: 16px;
-            border: 1px solid #DDDDDD;
-            background-color: #DDDDDD;
-        }
+        // &__linie-nav {
+        //     width: 16px;
+        //     height: 1px;
+        //     border: 1px solid #DDDDDD;
+        // }
 
         &__btn,
-        &__btn-mainPage,
-        &__btn-allSales {
+        &__btn-notActive,
+        &__btn-active {
             background-color: #fefff1;
             padding: 8px 16px;
             border: 1px solid #DDDDDD;
@@ -64,18 +64,24 @@
             cursor: pointer;
         }
 
-        &__btn-mainPage {
+        &__btn-notActive {
             color: #8B8B8B;
             cursor: pointer;
         }
 
-        &__btn-allSales {
+        &__btn-active {
             color: #424436;
         }
 
         &__list {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+            gap: 32px;
+        }
+
+        &__list-five {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
             gap: 32px;
         }
     }

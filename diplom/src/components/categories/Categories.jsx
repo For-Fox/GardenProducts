@@ -4,6 +4,7 @@ import { fetchCategories } from '../../store/features/categoriesSlice'
 import Category from './Category'
 import './Categories.scss'
 import '../sections/Sections.scss'
+import { NavLink } from 'react-router'
 
 
 
@@ -37,7 +38,7 @@ const Categories = () => {
           <h2>Categories</h2>
           <div className='section__linie-wrapper'>
             <div className='section__linie'></div>
-            <div className='section__btn'>All categories</div>
+            <NavLink to="/categories"><div className='section__btn'>All categories</div></NavLink>
           </div>
         </div>
         <div className='section__list'>

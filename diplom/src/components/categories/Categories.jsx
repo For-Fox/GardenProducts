@@ -6,6 +6,7 @@ import './Categories.scss'
 import '../sections/Sections.scss'
 
 
+
 const Categories = () => {
   const dispatch = useDispatch()
   const { categories, loading, error } = useSelector(state => state.categories)

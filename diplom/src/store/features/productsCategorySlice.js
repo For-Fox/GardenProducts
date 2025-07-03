@@ -3,7 +3,8 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 const initialState = {
     products: [],
     loading: false,
-    error: null
+    error: null,
+    category : {}
 }
 
 export const fetchProductsCategory = createAsyncThunk(
@@ -36,6 +37,7 @@ const productsCategorySlise = createSlice({
         .addCase(fetchProductsCategory.fulfilled, (state, action) => {
             state.loading = false;
             state.products = action.payload.data;
+            state.category = action.payload.category;
         }) 
         .addCase(fetchProductsCategory.rejected, (state, action) => {
             state.loading = false;

@@ -14,7 +14,7 @@ const ProductCard = ({ product }) => {
           alt={product.title}
           className="product-image"
         />
-        <div className='productCard__percentage'>-{Math.round(percentage)}%</div>
+        {product.discont_price && <div className='productCard__percentage'>-{Math.round(percentage)}%</div>}
         <div className='productCard__icons'>
           <div className='productCard__icons-item'>
             <span className='productCard__icons-heart-fill'><AiFillHeart /></span>

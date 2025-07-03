@@ -4,8 +4,8 @@
         flex-direction: column;
         justify-content: space-between;
         width: 100%;
-        // gap: 10px;
-        margin: 40px 40px;
+        margin: 80px 0px;
+        padding: 0 40px;
 
         &__title {
             display: flex;
@@ -20,16 +20,30 @@
             position: relative;
             display: inline-block;
             display: flex;
-            // justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding-left: 32px;
         }
 
         &__linie {
             width: 100%;
-            margin: 28px 0 18px 0;
-            border: 1px solid #DDDDDD;
+            height: 1px;
             background-color: #DDDDDD;
+
+            &:last-child {
+                display: none;
+            }
+        }
+        &__linie-navigate {
+            width: 16px;
+            height: 1px;
+            background-color: #DDDDDD;
+
+        }
+
+        &__btn_c {
             display: flex;
-            justify-content: center;
+            align-items: center;
         }
 
         // &__linie-nav {
@@ -49,7 +63,14 @@
             font-size: 16px;
             font-weight: 500;
             white-space: nowrap;
+
         }
+
+      
+        .__active {
+                color: #424436 !important
+            }
+
 
         &__btn {
             position: absolute;

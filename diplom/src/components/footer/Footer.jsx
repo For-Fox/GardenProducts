@@ -1,6 +1,6 @@
 import './Footer.scss'
-import map from '../../png/map.png'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import MapEmbed from './MapEmbed'
 
 
 const Footer = () => {
@@ -30,7 +30,7 @@ const Footer = () => {
           </div>
         </div>
         <div className='footer__map'>
-          <img src={map} alt="map" />
+          <MapEmbed />
         </div>
       </div>
     </div>

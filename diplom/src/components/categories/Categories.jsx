@@ -7,6 +7,7 @@ import '../sections/Sections.scss'
 import { NavLink } from 'react-router'
 
 
+
 const Categories = () => {
   const dispatch = useDispatch()
   const { categories, loading, error } = useSelector(state => state.categories)

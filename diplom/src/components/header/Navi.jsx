@@ -8,6 +8,7 @@ import { useSelector } from 'react-redux';
 
 const Navi = () => {
     const { likedProducts } = useSelector(state => state.products)
+    const { cart } = useSelector(state => state.cart)
 
     return (
         <div className='container'>
@@ -29,9 +30,11 @@ const Navi = () => {
                         </div>
                     </div>
                     <div className='navi__container_icon'>
-                        <NavLink to="/products/likedProducts"><span className='navi__container_icon__heart'><CiHeart /></span></NavLink>
-                        <span className='navi__container_icon__shoppingBag'><RiShoppingBagLine /></span>
-                        <span className='navi__container_icon__count'>{likedProducts.length}</span>
+                        <span className='navi__container_icon__heart'><NavLink to="/products/likedProducts"><CiHeart /></NavLink>
+                        <span className='navi__container_icon__heart-count'>{likedProducts.length}</span></span>
+
+                        <span className='navi__container_icon__shoppingBag'><NavLink to="/cart"><RiShoppingBagLine /></NavLink>
+                        <span className='navi__container_icon__shoppingBag-cart'>{cart.length}</span></span>
                     </div>
                 </div>
             </div>

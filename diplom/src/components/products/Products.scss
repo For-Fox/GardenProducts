@@ -68,16 +68,6 @@
             color: white;
             z-index: 1;
             cursor: pointer;
-        }
-
-        &-heart-stroke,
-        &-hoppingBag-stroke {
-            color: #424436;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        &-heart-fill {
             transition: color 0.3s ease; // цвет меняется не сразу, а плавно
 
             &.liked{
@@ -86,7 +76,12 @@
             }
         }
 
-        &-heart-stroke {
+        &-heart-stroke,
+        &-hoppingBag-stroke {
+            color: #424436;
+            z-index: 1;
+            pointer-events: none;
+
             &.hidden {
                 display: none;
             }

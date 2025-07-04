@@ -3,7 +3,6 @@ import './Footer.scss'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import MapEmbed from './MapEmbed'
 
-
 const Footer = () => {
   return (
     <div className='footer'>

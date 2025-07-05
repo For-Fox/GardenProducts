@@ -21,10 +21,10 @@ const AllProducts = () => {
       <div className="section">
         <div className="section__linie-wrapper">
           <NavLink to="/">
-            <div className="section__btn-mainPage">Main Page</div>
+            <div className="section__btn-notActive">Main Page</div>
           </NavLink>
           <div className="section__linie"></div>
-          <div className="section__btn-allSales">All Products</div>
+          <div className="section__btn-active">All Products</div>
         </div>
 
         <div className="section__title">

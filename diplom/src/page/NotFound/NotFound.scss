@@ -15,8 +15,11 @@
   }
 
   &__img {
-    width: 100px;
+    width: 100%;
+    max-width: 690px;
     height: auto;
+    display: block;
+    margin: 0 auto;
   }
 
   &__title {

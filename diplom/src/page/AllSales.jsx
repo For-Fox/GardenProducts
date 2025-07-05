@@ -19,7 +19,6 @@ const AllSales = () => {
   const getDiscountProducts = () => {
     return [...products]
       .filter((product) => product.discont_price !== null)
-      .sort(() => Math.random() - 0.5)
   }
 
   const discountProducts = getDiscountProducts()

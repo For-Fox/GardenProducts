@@ -1,0 +1,128 @@
+.cart {
+
+    &__items {
+        max-width: 780px;
+    }
+
+    &__productCard {
+        max-height: 180px;
+        display: flex;
+        justify-content: space-between;
+        margin: 40px 32px 16px 0;
+        border: 1px solid #DDDDDD;
+        background-color: #FFFFFF;
+        border-radius: 12px;
+    }
+
+    &__image {
+        max-width: 200px;
+        max-height: 180px;
+        border: 1px solid #DDDDDD;
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__info {
+        margin-left: 32px;
+        display: inline;
+        align-items: center;
+
+        &-title {
+            margin: 32px 32px 16px 0;
+            font-size: 20px;
+            font-weight: 500;
+            color: #424436;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        &-btnClose {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        &-countPrice {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px 32px 0;
+        }
+
+        &-count {
+            display: flex;
+            font-size: 20px;
+            font-weight: 60px;
+            color: #424436;
+
+            &-decrement {
+                width: 58px;
+                height: 58px;
+                border: 1px solid #DDDDDD;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+            }
+
+            &-namber {
+                width: 96px;
+                height: 58px;
+                border-top: 1px solid #DDDDDD;
+                border-bottom: 1px solid #DDDDDD;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            &-increment {
+                width: 58px;
+                height: 58px;
+                border: 1px solid #DDDDDD;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+            }
+        }
+
+        &-price {
+            padding: 7px 7px 7px 32px;
+            display: inline;
+            justify-content: left;
+
+            &-discont {
+                font-size: 40px;
+                font-weight: 600;
+                color: #424436;
+                padding-right: 10px;
+            }
+
+            &-norm {
+                font-size: 20px;
+                font-weight: 500;
+                color: #8B8B8B;
+            }
+
+        }
+    }
+
+
+    &__order {
+        background-color: #F2F6D3;
+        max-width: 548px;
+        max-height: 582px;
+
+        &_details {
+            &-info {}
+
+            &-count {}
+
+            &-price {}
+        }
+
+        &-forma {}
+    }
+}

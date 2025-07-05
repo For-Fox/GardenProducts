@@ -1,10 +1,32 @@
 import { AiFillHeart, AiOutlineHeart } from 'react-icons/ai';
 import './Products.scss'
 import { RiShoppingBagFill, RiShoppingBagLine } from 'react-icons/ri';
+import { useDispatch, useSelector } from 'react-redux';
+import { getLikedProducts } from '../../store/features/productsSlice';
+import { addProductsToCart } from '../../store/features/cartSlice';
 
 const ProductCard = ({ product }) => {
+  const dispatch = useDispatch()
+  const { likedProducts } = useSelector(state => state.products)
+  const cartItem = useSelector(state => state.cart.cart)
+  const isLiked = likedProducts.includes(product.id)
+  const isInCart = cartItem.find(item => item.id === product.id) !== undefined;
 
-  const percentage = ((product.price - product.discont_price) / product.price) * 100;
+   const handleLikedProducts = () => {
+      dispatch(getLikedProducts(product.id))
+    }
+
+    const handleAddToCart = () => { 
+      dispatch(addProductsToCart(product))
+    }
+
+  const getpercentage = (product) => {
+        if (product.discont_price === null) {
+        return 0; 
+    }
+    const percentage = ((product.price - product.discont_price) / product.price) * 100;
+    return -percentage;
+  }
 
   return (
     <div className="productCard">
@@ -14,15 +36,21 @@ const ProductCard = ({ product }) => {
           alt={product.title}
           className="product-image"
         />
-        <div className='productCard__percentage'>-{Math.round(percentage)}%</div>
+        <div className='productCard__percentage'>{Math.round(getpercentage(product))}%</div>
         <div className='productCard__icons'>
           <div className='productCard__icons-item'>
-            <span className='productCard__icons-heart-fill'><AiFillHeart /></span>
-            <span className='productCard__icons-heart-stroke'><AiOutlineHeart /></span>
+            <span 
+              className={`productCard__icons-heart-fill ${isLiked ? 'liked' : ''}`}
+              onClick={handleLikedProducts}><AiFillHeart />
+            </span>
+            <span className={`productCard__icons-heart-stroke ${isLiked ? 'hidden' : ''}`}><AiOutlineHeart /></span>
           </div>
           <div className='productCard__icons-item'>
-            <span className='productCard__icons-hoppingBag-fill'><RiShoppingBagFill /></span>
-            <span className='productCard__icons-hoppingBag-stroke'><RiShoppingBagLine /></span>
+            <span 
+              className={`productCard__icons-hoppingBag-fill ${isInCart ? 'liked' : ''}`}
+              onClick={handleAddToCart}
+              ><RiShoppingBagFill /></span>
+            <span className={`productCard__icons-hoppingBag-stroke ${isInCart? 'hidden' : ''}`}><RiShoppingBagLine /></span>
           </div>
         </div>
       </div>

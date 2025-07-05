@@ -20,14 +20,6 @@ const ProductCard = ({ product }) => {
       dispatch(addProductsToCart(product))
     }
 
-  const getpercentage = (product) => {
-        if (product.discont_price === null) {
-        return 0; 
-    }
-    const percentage = ((product.price - product.discont_price) / product.price) * 100;
-    return -percentage;
-  }
-
   return (
     <div className="productCard">
       <div className="productCard__image">
@@ -36,7 +28,7 @@ const ProductCard = ({ product }) => {
           alt={product.title}
           className="product-image"
         />
-        <div className='productCard__percentage'>{Math.round(getpercentage(product))}%</div>
+        {product.discont_price && <div className='productCard__percentage'>-{Math.round(product.discont_price)}%</div>}
         <div className='productCard__icons'>
           <div className='productCard__icons-item'>
             <span 

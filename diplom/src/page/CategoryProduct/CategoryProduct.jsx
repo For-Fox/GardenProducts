@@ -74,7 +74,6 @@ const CategoryProduct = () => {
 
 
 
-
     useEffect(() => {
         dispatch(fetchProductsCategory(categoryId))
     }, [categoryId])
@@ -91,7 +90,7 @@ const CategoryProduct = () => {
                 <div>
                     {loading
                         ? <div>Loading...</div>
-                        : <div className="products-c">
+                        : <div className="section__linie">
                             {datas.map((elem) => {
                                 return <ProductCard product={elem} key={elem.id} />
                             })}

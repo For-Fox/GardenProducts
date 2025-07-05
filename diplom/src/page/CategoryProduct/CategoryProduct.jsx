@@ -14,6 +14,7 @@ const CategoryProduct = () => {
     const { products, loading, error, category } = useSelector((state) => state.productsCategory);
     const [datas, setDatas] = useState(products)
 
+    console.log(datas)
     const onSortProducts = (type) => {
 
         const newDats = [...datas].sort((a, b) => {
@@ -86,7 +87,7 @@ const CategoryProduct = () => {
                 <div>
                     {loading
                         ? <div>Loading...</div>
-                        : <div className="section__linie">
+                        : <div className="section__list">
                             {datas.map((elem) => {
                                 return <ProductCard product={elem} key={elem.id} />
                             })}

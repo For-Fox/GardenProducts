@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './ProductsFilter.scss'
 
-const ProductsFilter = ({filterProducts, onSortProducts}) => {
+const ProductsFilter = ({filterProducts, onSortProducts, isDiscount = true}) => {
     const [from, setFrom] = useState("")
     const [to, setTo] = useState("")
     const [isDiscout, setIsDiscount] = useState(false)
@@ -51,12 +51,12 @@ const ProductsFilter = ({filterProducts, onSortProducts}) => {
                 <input onChange={handleChangeTo} value={to} className='productsFilter__price' type="text" inputMode='numeric' placeholder="to" />
             </div>
 
-            <div className='productsFilter__discount'>
+            {isDiscount && <div className='productsFilter__discount'>
                 <p className='productsFilter__label'>
                     Discounted items
                 </p>
                     <input onChange={handleChangeDiscount} checked={isDiscout} className='productsFilter__checkbox' type="checkbox" />
-            </div>
+            </div>}
 
             <div className='productsFilter__sort'>
                 <p className='productsFilter__title'>Sorted</p>

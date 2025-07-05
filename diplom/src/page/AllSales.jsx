@@ -1,49 +1,96 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import { fetchProducts } from "../store/features/productsSlice"
-import ProductCard from "../components/products/ProductCard"
+import ProductCard from "../components/products/ProductCard";
 import '../components/sections/Sections.scss'
-import { NavLink } from "react-router"
+import NavigationHistory from "../components/sections/NavigationHistory";
+import ProductsFilter from "../components/ProductsFilter/ProductsFilter";
+import { fetchProducts } from "../store/features/productsSlice";
 
-const AllSales = () => {
-  const dispatch = useDispatch()
-  const { products, loading, error } = useSelector(state => state.products)
 
-  useEffect(() => {
-    dispatch(fetchProducts())
-  }, [dispatch])
+const CategoryProduct = () => {
+    const dispatch = useDispatch();
+    const { products, loading, error} = useSelector((state) => state.products);
+    const [datas, setDatas] = useState(products)
 
-  if (loading || !products) return <p>Загрузка...</p>;
-  if (error) return <p>Error: {error.message}</p>;
+    const onSortProducts = (type) => {
 
-  const getDiscountProducts = () => {
-    return [...products]
-      .filter((product) => product.discont_price !== null)
-  }
+        const newDats = [...datas].sort((a, b) => {
+            switch (type) {
+                case 'low': return b.price - a.price;
+                case 'hight': return a.price - b.price;
+                case 'a-z':
+                    const aText = a.title.toLowerCase()
+                    const bText = b.title.toLowerCase()
+                    if (aText > bText) return 1;
+                    if (aText < bText) return -1;
+                    return 0
+            }
+        })
 
-  const discountProducts = getDiscountProducts()
+        setDatas(newDats)
+    }
 
-  return (
-    <div className='container'>
-      <div className='section'>
-        <div className="section__linie-wrapper">
-          <NavLink to="/"><div className='section__btn-notActive'>Main Page</div></NavLink>
-          <div className="section__linie"></div>
-          <div className='section__btn-active'>All sales</div>
-        </div>
-        <div className='section__title'>
-          <h2>Discounted items</h2>
-        </div>
-        <div className='section__list'>
-          {discountProducts && discountProducts.map((product) => (
-            <div key={product.id}>
-              <ProductCard product={product} />
+    useEffect(() => {
+        setDatas(products.filter((elem) => elem.discont_price))
+    }, [products]);
+
+
+    const filterProducts = (filterInfo) => {
+        if (filterInfo.from.trim() === '') filterInfo.from = 0
+        if (filterInfo.to.trim() === '') filterInfo.to = Infinity;
+
+        const newDatas = products.filter((elem) => {
+            const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price;
+
+            const isDiscount = elem.discont_price 
+
+
+            return isPrice && isDiscount
+        })
+        setDatas(newDatas)
+    }
+
+
+    const history = [
+        {
+            text: "Main page",
+            to: '/'
+        },
+        {
+            text: "All sales",
+            to: '/products'
+        }
+    ]
+
+
+
+    useEffect(() => {
+        dispatch(fetchProducts())
+    }, [])
+
+    return (
+        <div className="container">
+            <div className="section">
+                <NavigationHistory histores={history} />
+                <div className='section__title'>
+                    <h2>Discounted items</h2>
+                </div>
+                <ProductsFilter isDiscount={false} filterProducts={filterProducts} onSortProducts={onSortProducts} />
+
+                <div>
+                    {loading
+                        ? <div>Loading...</div>
+                        : <div className="section__list">
+                            {datas.map((elem) => {
+                                return <ProductCard product={elem} key={elem.id} />
+                            })}
+                        </div>}
+                </div>
             </div>
-          ))}
         </div>
-      </div>
-    </div>
-  )
+
+    )
 }
 
-export default AllSales
+export default CategoryProduct
+

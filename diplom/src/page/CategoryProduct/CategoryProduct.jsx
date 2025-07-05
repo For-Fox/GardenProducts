@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { fetchProductsCategory } from "../../store/features/productsCategorySlice"
 import { useDispatch, useSelector } from "react-redux"
 import ProductCard from "../../components/products/ProductCard";
-import './CategoryProduct.scss'
 import { NavLink, useParams } from "react-router";
 import '../../components/sections/Sections.scss'
 import NavigationHistory from "../../components/sections/NavigationHistory";
@@ -31,9 +30,6 @@ const CategoryProduct = () => {
         })
 
         setDatas(newDats)
-
-
-        // <option value="a-z">Alphabetical: A to Z</option>
     }
 
     useEffect(() => {

@@ -26,7 +26,7 @@ export const fetchProducts = createAsyncThunk(
     }
 )
 
-const productsSlise = createSlice({
+const productsSlice = createSlice({
     name: 'products',
     initialState,
     reducers: {
@@ -54,5 +54,6 @@ const productsSlise = createSlice({
             })
     }
 })
+
 export const { getLikedProducts } = productsSlise.actions;
 export default productsSlise.reducer;

@@ -12,14 +12,28 @@ const ProductCard = ({ product }) => {
   const isLiked = likedProducts.includes(product.id)
   const isInCart = cartItem.find(item => item.id === product.id) !== undefined;
 
-   const handleLikedProducts = () => {
-      dispatch(getLikedProducts(product.id))
-    }
+  // функция которая загружает понравившиеся продокуты из массива, если они там есть или удалет при поваторном нажатии сердечка
+  const handleLikedProducts = () => {
+    dispatch(getLikedProducts(product.id))
+  }
 
-    const handleAddToCart = () => { 
-      dispatch(addProductsToCart(product))
-    }
+  // функция добавления продукта в корзину
+  const handleAddToCart = () => {
+    dispatch(addProductsToCart(product))
+  }
 
+<<<<<<< HEAD
+  //функция, которая считает процент
+  const getpercentage = (product) => {
+    if (product.discont_price === null) {
+      return 0;
+    }
+    const percentage = ((product.price - product.discont_price) / product.price) * 100;
+    return -percentage;
+  }
+
+=======
+>>>>>>> 0ad849b87d79971407ecd7dfbfa03b6aac18d1b0
   return (
     <div className="productCard">
       <div className="productCard__image">
@@ -31,18 +45,18 @@ const ProductCard = ({ product }) => {
         {product.discont_price && <div className='productCard__percentage'>-{Math.round(product.discont_price)}%</div>}
         <div className='productCard__icons'>
           <div className='productCard__icons-item'>
-            <span 
+            <span
               className={`productCard__icons-heart-fill ${isLiked ? 'liked' : ''}`}
               onClick={handleLikedProducts}><AiFillHeart />
             </span>
             <span className={`productCard__icons-heart-stroke ${isLiked ? 'hidden' : ''}`}><AiOutlineHeart /></span>
           </div>
           <div className='productCard__icons-item'>
-            <span 
+            <span
               className={`productCard__icons-hoppingBag-fill ${isInCart ? 'liked' : ''}`}
               onClick={handleAddToCart}
-              ><RiShoppingBagFill /></span>
-            <span className={`productCard__icons-hoppingBag-stroke ${isInCart? 'hidden' : ''}`}><RiShoppingBagLine /></span>
+            ><RiShoppingBagFill /></span>
+            <span className={`productCard__icons-hoppingBag-stroke ${isInCart ? 'hidden' : ''}`}><RiShoppingBagLine /></span>
           </div>
         </div>
       </div>
@@ -50,7 +64,7 @@ const ProductCard = ({ product }) => {
         <div className="productCard__title">{product.title}</div>
         <div className='productCard__price'>
           <span className='productCard__price-norm'>${product.discont_price || product.price}</span>
-         {product.discont_price && <span className='productCard__price-discount'> ${product.price}</span>}
+          {product.discont_price && <span className='productCard__price-discount'> ${product.price}</span>}
         </div>
       </div>
     </div>

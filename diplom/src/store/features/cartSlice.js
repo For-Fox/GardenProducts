@@ -9,8 +9,8 @@ const cartSlice = createSlice({
         addProductsToCart: (state, action) => {
             const productInCart = state.cart.find(item => item.id === action.payload.id);
             if (productInCart) {
-                productInCart.count +=1;
-                }
+                productInCart.count += 1;
+            }
             else {
                 state.cart.push({
                     ...action.payload,
@@ -28,9 +28,12 @@ const cartSlice = createSlice({
         },
         removeCart: (state, action) => {
             state.cart = state.cart.filter(p => p.id !== action.payload)
+        },
+        clearCart: (state) => {
+            state.cart = []
         }
     }
-    })
-    
-    export const { addProductsToCart, incrementCart, decrementCart, removeCart } = cartSlice.actions;
-    export default cartSlice.reducer;
+})
+
+export const { addProductsToCart, incrementCart, decrementCart, removeCart, clearCart } = cartSlice.actions;
+export default cartSlice.reducer;

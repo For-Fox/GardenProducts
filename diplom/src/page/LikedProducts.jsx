@@ -1,11 +1,25 @@
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import '../components/sections/Sections.scss'
 import { NavLink } from 'react-router'
 import ProductCard from '../components/products/ProductCard'
+import { useEffect } from 'react'
+import { fetchProducts } from '../store/features/productsSlice'
 
 const LikedProducts = () => {
-  const { likedProducts, products } = useSelector(state => state.products)
-  const likedItems = products.filter(product => likedProducts.includes(product.id))
+  const dispatch = useDispatch()
+  const { likedProducts, products, loading } = useSelector(state => state.products)
+  const likedItems = products.length ? products.filter(product => likedProducts.includes(product.id)) : [] 
+
+  // повторяю dispatch(fetchProducts(), чтобы после перезагрузки страницы продукты загружались с сервера и потом отображались на этой странице используя LocalStorage (там сохраняются индексы необходимых продуктов)
+    useEffect(() => {
+      dispatch(fetchProducts())
+    }, [dispatch])
+  
+  // фильтрация, чтобы загрузка likedProducts, проводилась только после того, как массив products загружен
+  products.filter(product => likedProducts.includes(product.id))
+
+    if (loading) { return <p>Loading...</p> }
+    if (!likedItems.length) { return <p>No liked products</p> }
 
   return (
         <div className='container'>

@@ -35,7 +35,7 @@ const productsSlise = createSlice({
             if (state.likedProducts.includes(productId)) {
                 state.likedProducts = state.likedProducts.filter(id => id !== productId)
             } else { 
-                state.likedProducts = [...state.likedProducts, productId]
+                state.likedProducts.push(productId) 
              }
         }
     },

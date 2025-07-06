@@ -11,9 +11,11 @@ const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)
     const { likedProducts } = useSelector(state => state.products)
     const { cart } = useSelector(state => state.cart)
-    const changeBugregMenu = () =>{
+
+        const changeBugregMenu = () =>{
         setIsOpen(!isOpen)
     }
+
     return (
         <header>
             <div className={'header__c ' + (isOpen ? 'open' : '')}>
@@ -52,7 +54,6 @@ const Navi = () => {
                     <div className="header-line"></div>
                 </div>
             </div>
-
         </header>
     )
 }

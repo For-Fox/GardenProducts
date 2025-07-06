@@ -14,6 +14,13 @@ const CategoryProduct = () => {
 
     const onSortProducts = (type) => {
 
+<<<<<<< HEAD
+  // функция, которая оставляет только продукты со скидкой
+  const getDiscountProducts = () => {
+    return [...products]
+      .filter((product) => product.discont_price !== null)
+  }
+=======
         const newDats = [...datas].sort((a, b) => {
             switch (type) {
                 case 'low': return b.price - a.price;
@@ -26,6 +33,7 @@ const CategoryProduct = () => {
                     return 0
             }
         })
+>>>>>>> 0ad849b87d79971407ecd7dfbfa03b6aac18d1b0
 
         setDatas(newDats)
     }

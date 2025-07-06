@@ -13,13 +13,14 @@ const Products = () => {
     dispatch(fetchProducts())
   }, [dispatch])
 
+  // функция, которая фильтрует все продукты, оставля только со скидками и вибирает из них 4 случайных
   const discountProducts = useMemo(() => {
   const discounted = products.filter(p => p.discont_price !== null)
   const shuffled = discounted.sort(() => Math.random() - 0.5)
   return shuffled.slice(0, 4)
 }, [products])
   
-  if (loading || !products) return <p>Загрузка...</p>;
+  if (loading || !products) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
     
   return (

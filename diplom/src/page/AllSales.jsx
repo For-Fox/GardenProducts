@@ -16,6 +16,7 @@ const AllSales = () => {
   if (loading || !products) return <p>Загрузка...</p>;
   if (error) return <p>Error: {error.message}</p>;
 
+  // функция, которая оставляет только продукты со скидкой
   const getDiscountProducts = () => {
     return [...products]
       .filter((product) => product.discont_price !== null)

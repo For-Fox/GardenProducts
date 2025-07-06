@@ -1,16 +1,18 @@
 .cart {
+    display: flex;
+    justify-content: space-between;
 
     &__items {
         max-width: 780px;
+        margin: 40px 32px 16px 0;
     }
 
     &__productCard {
         max-height: 180px;
         display: flex;
         justify-content: space-between;
-        margin: 40px 32px 16px 0;
+        margin-top: 16px;
         border: 1px solid #DDDDDD;
-        background-color: #FFFFFF;
         border-radius: 12px;
     }
 
@@ -37,18 +39,24 @@
             color: #424436;
             display: flex;
             justify-content: space-between;
+            align-items: flex-start;
         }
 
         &-btnClose {
             font-size: 24px;
+            padding-left: 10px;
             cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            color: red;
         }
 
         &-countPrice {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 32px 32px 0;
+            margin: 16px 32px 32px 0;
         }
 
         &-count {
@@ -114,15 +122,42 @@
         background-color: #F2F6D3;
         max-width: 548px;
         max-height: 582px;
+        margin: 40px 40px 0 32px;
+        border-radius: 12px;
 
         &_details {
-            &-info {}
+            margin: 32px;
 
-            &-count {}
+            &-info {
+                font-size: 40px;
+                font-weight: 700;
+                color: #282828;
+                margin-bottom: 24px;
+            }
 
-            &-price {}
+            &-count {
+                font-size: 40px;
+                font-weight: 500;
+                color: #8B8B8B;
+            }
+
+            &-price {
+
+                &-total {
+                    font-size: 40px;
+                    font-weight: 500;
+                    color: #8B8B8B;
+                    padding: 18px 135px 0 0;
+                }
+
+                &-value {
+                    font-size: 64px;
+                    font-weight: 700;
+                    color: #424436;
+                }
+            }
         }
 
-        &-forma {}
+        // &-forma {}
     }
 }

@@ -13,6 +13,7 @@ const Categories = () => {
     dispatch(fetchCategories())
   }, [dispatch])
 
+  // функция, которая выбирает 4 случайных категории
   const getRandomCategories = () => {
     return [...categories]
         .sort(() => Math.random() - 0.5)
@@ -21,8 +22,8 @@ const Categories = () => {
 
   const randomCategories = getRandomCategories()
 
-  if (loading || !categories) return <p>Загрузка...</p>;
-  if (error) return <p>Ошибка: {error.message}</p>;
+  if (loading || !categories) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
 
 
   return (

@@ -11,6 +11,7 @@ const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)
     const { likedProducts } = useSelector(state => state.products)
     const { cart } = useSelector(state => state.cart)
+
         const changeBugregMenu = () =>{
         setIsOpen(!isOpen)
     }
@@ -53,17 +54,7 @@ const Navi = () => {
                     <div className="header-line"></div>
                 </div>
             </div>
-
         </header>
-
-                    // {/* <div className='navi__container_icon'>
-                    //     <span className='navi__container_icon__heart'><NavLink to="/products/likedProducts"><CiHeart /></NavLink>
-                    //     <span className='navi__container_icon__heart-count'>{likedProducts.length}</span></span>
-
-                    //     <span className='navi__container_icon__shoppingBag'><NavLink to="/cart"><RiShoppingBagLine /></NavLink>
-                    //     <span className='navi__container_icon__shoppingBag-cart'>{cart.length}</span></span>
-                    // </div> */}
-
     )
 }
 

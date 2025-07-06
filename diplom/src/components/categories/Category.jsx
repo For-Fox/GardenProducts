@@ -4,7 +4,7 @@ import './Categories.scss'
 
 const Category = ({category}) => {
   return (
-    <Link to={"categoriesProduct/" + category.id}>
+    <Link to={"/categoriesProduct/" + category.id}>
     
     <div className="catedoryCard">
        <div className="catedoryCard__image">

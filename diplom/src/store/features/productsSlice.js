@@ -55,5 +55,5 @@ const productsSlice = createSlice({
     }
 })
 
-export const { getLikedProducts } = productsSlise.actions;
-export default productsSlise.reducer;
+export const { getLikedProducts } = productsSlice.actions;
+export default productsSlice.reducer;

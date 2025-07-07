@@ -2,7 +2,10 @@ import { useParams } from "react-router";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { AiOutlineHeart } from "react-icons/ai";
+import NavigationHistory from "../../components/sections/NavigationHistory";
+import '../../components/sections/Sections.scss'
 import "./ProductPage.scss";
+
 
 const ProductPage = () => {
   const { id } = useParams();
@@ -21,10 +24,26 @@ const ProductPage = () => {
     ? Math.round(((product.price - product.discont_price) / product.price) * 100)
     : 0;
 
-  const imageUrl = `${import.meta.env.APP_API_URL}${product.image}`;
+   const imageUrl = `${import.meta.env.APP_API_URL}${product.image}`;
+   
+   const history = [
+      {
+        text: "Main page",
+        to: "/"
+      },
+      {
+        text: "All products",
+        to: "/products"
+      },
+      {
+        text: product?.title || "Product details"
+      }
+    ];
+    
 
   return (
-    <div className="productPage container">
+     <div className="productPage container">
+         <NavigationHistory histores={history} />
       <div className="productPage__wrapper">
         <div className="productPage__left">
           <div className="productPage__image">
@@ -44,10 +63,9 @@ const ProductPage = () => {
   {product.discont_price ? (
     <>
       <span className="productPage__price-current">${product.discont_price}</span>
-      <div className="productPage__discount-wrap">
         <span className="productPage__price-old">${product.price}</span>
         <span className="productPage__percentage">-{percentage}%</span>
-      </div>
+
     </>
   ) : (
     <span className="productPage__price-current">${product.price}</span>

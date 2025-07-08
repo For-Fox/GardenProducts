@@ -22,7 +22,6 @@ const ProductCard = ({ product }) => {
     dispatch(addProductsToCart(product))
   }
 
-<<<<<<< HEAD
   //функция, которая считает процент
   const getpercentage = (product) => {
     if (product.discont_price === null) {
@@ -32,8 +31,7 @@ const ProductCard = ({ product }) => {
     return -percentage;
   }
 
-=======
->>>>>>> 0ad849b87d79971407ecd7dfbfa03b6aac18d1b0
+
   return (
     <div className="productCard">
       <div className="productCard__image">

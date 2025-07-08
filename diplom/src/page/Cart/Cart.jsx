@@ -4,66 +4,101 @@ import { NavLink } from "react-router"
 import '../../components/sections/Sections.scss'
 import './Cart.scss'
 import { useEffect, useMemo, useState } from "react"
+import ModalOrder from "../../components/modal/ModalOrder"
+
+let cartForm = localStorage.getItem('cart-form');
+if(cartForm) { // ==! null
+  cartForm = JSON.parse(cartForm)
+} else {
+  cartForm = {
+    name : '',
+    tel : '',
+    email : ''
+  }
+}
+
 
 const Cart = () => {
   const dispatch = useDispatch()
   const cartItem = useSelector(state => state.cart.cart)
 
-  const [name, setName] = useState({text : '', is : false})
-  const [email, setEmail] = useState({text : '', is : false})
-  const [tel, setTel] = useState({text : '', is : false});
+  const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(()=>{},[name, email, tel]) // save in LocalStorage
+  const handleCloseModal = () => {
+    setIsOpen(false)
+  }
+
+  const [name, setName] = useState({ text: cartForm.name, is: false })
+  const [email, setEmail] = useState({ text: cartForm.email, is: false })
+  const [tel, setTel] = useState({ text: cartForm.tel, is: false });
+
+  useEffect(() => { 
+    localStorage.setItem('cart-form', JSON.stringify({name : name.text, email : email.text, tel : tel.text}))
+  }, [name, email, tel]) // save in LocalStorage
 
   const errorName = useMemo(() => {
-      const {text, is} = name;
-      if(!is) return ''
-      if(text.trim() === '') return 'Pole no zero';
-      if(text.length < 3) return 'min 3 symbol';
-      if(text.length > 50) return 'max 50 symbol';
-      return ''
-  },[name])
+    const { text, is } = name;
+    // if(!is) return null
+    let textError = '';
+    if (text.trim() === '') textError = 'The field must not be empty';
+    else if (text.length < 3) textError = 'Minimum three characters';
+    else if (text.length > 50) textError = 'Maximum 50 characters';
+    return { isError: !!textError, text: textError, is }
+    // return { isError: boolean exist error or not, text: string ('' or 'some text') text error, is : boolean turn on or off validation (if false validation turn off) }
+  }, [name])
 
   const errorTel = useMemo(() => {
-      const {text, is} = tel;
-      if(!is) return ''
-      if(text.trim() === '') return 'Pole no zero';
-      if(text.length < 8) return 'min 8 symbol';
-      if(text.length > 15) return 'max 15 symbol';
-      return ''
-  },[tel])
+    const { text, is } = tel;
+    const numberRegex = /^\d+$/;
+    let textError = '';
+    if (text.trim() === '') textError = 'The field must not be empty';
+    else if (text.length < 8) textError = 'Minimum 8 characters';
+    else if (text.length > 15) textError = 'Maximum 15 characters';
+    else if (!numberRegex.test(text)) {
+  textError = 'Enter numbers only';
+}
+    return { isError: !!textError, text: textError, is }
+  }, [tel])
 
   const errorEmail = useMemo(() => {
-      const {text, is} = email;
-      if(!is) return ''
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(text)) return 'Введите корректный email';
-      return ''
-  },[email])
+    const { text, is } = email;
+    let textError = '';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(text)) textError = 'Enter a valid email';
+     return { isError: !!textError, text: textError, is }
+  }, [email])
 
   const errorText = useMemo(() => {
     let errorT = []
-    if(errorEmail) errorT.push(errorEmail)
-    if(errorName) errorT.push(errorName)
-    if(errorTel) errorT.push(errorTel)
-    return errorT.join(' | ')
-  },[errorEmail, errorName, errorTel])
+    if (errorEmail.is && errorEmail.isError) errorT.push(errorEmail.text)
+      // if validation turn on and error exist add error text to errorT (array)
+    if (errorName.is && errorName.isError) errorT.push(errorName.text)
+    if (errorTel.is && errorTel.is) errorT.push(errorTel.text)
+    return errorT.join(' | ') 
+  // change array to string 
+
+  }, [errorEmail, errorName, errorTel])
 
 
   const handleInputName = (e) => {
-    setName({...name, text : e.target.value})
+    setName({ ...name, text: e.target.value })
   }
   const handleInputEmail = (e) => {
-    setEmail({...email, text : e.target.value})
+    setEmail({ ...email, text: e.target.value })
   }
   const handleInputTel = (e) => {
-    setTel({...tel, text : e.target.value})
+    setTel({ ...tel, text: e.target.value })
   }
 
   const handleSend = () => {
-    setEmail({...email, is : true})
-    setName({...name, is : true})
-    setTel({...tel, is : true})
+    setEmail({ ...email, is: true })
+    setName({ ...name, is: true })
+    setTel({ ...tel, is: true })
+
+    if (errorEmail.isError || errorName.isError || errorTel.isError) return // error validation
+
+
+      setIsOpen(true)
 
 
   }
@@ -94,6 +129,7 @@ const Cart = () => {
 
   return (
     <div className="container">
+
       <div className="section">
 
         <div className='section__title'>
@@ -118,13 +154,13 @@ const Cart = () => {
 
                         <defs>
                           <clipPath id="clip8_5172">
-                            <rect id="ic x" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="white" fill-opacity="0" />
+                            <rect id="ic x" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="white" fillOpacity="0" />
                           </clipPath>
                         </defs>
-                        <rect id="ic x" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="#FFFFFF" fill-opacity="0" />
-                        <g clip-path="url(#clip8_5172)">
-                          <path id="Vector" d="M18 6L6 18" stroke="#424436" stroke-opacity="1.000000" strokeWidth="2.000000" stroke-linejoin="round" stroke-linecap="round" />
-                          <path id="Vector" d="M6 6L18 18" stroke="#424436" stroke-opacity="1.000000" strokeWidth="2.000000" stroke-linejoin="round" stroke-linecap="round" />
+                        <rect id="ic x" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="#FFFFFF" fillOpacity="0" />
+                        <g clipPath="url(#clip8_5172)">
+                          <path id="Vector" d="M18 6L6 18" stroke="#424436" strokeOpacity="1.000000" strokeWidth="2.000000" strokeLinejoin="round" strokeLinecap="round" />
+                          <path id="Vector" d="M6 6L18 18" stroke="#424436" strokeOpacity="1.000000" strokeWidth="2.000000" strokeLinejoin="round" strokeLinecap="round" />
                         </g>
                       </svg>
                       </div>
@@ -134,7 +170,7 @@ const Cart = () => {
                         <div className="cart__info-count-decrement" onClick={() => handleDecrementCart(item.id)}>
                           <svg width="16.000000" height="2.000000" viewBox="0 0 16 2" fill="none">
                             <defs />
-                            <path id="Vector" d="M1 1L15 1" stroke="#8B8B8B" stroke-opacity="1.000000" stroke-width="2.000000" stroke-linejoin="round" stroke-linecap="round" />
+                            <path id="Vector" d="M1 1L15 1" stroke="#8B8B8B" strokeOpacity="1.000000" strokeWidth="2.000000" strokeLinejoin="round" strokeLinecap="round" />
                           </svg>
 
                         </div>
@@ -143,13 +179,13 @@ const Cart = () => {
 
                           <defs>
                             <clipPath id="clip17_1158">
-                              <rect id="plus" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="white" fill-opacity="0" />
+                              <rect id="plus" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="white" fillOpacity="0" />
                             </clipPath>
                           </defs>
-                          <rect id="plus" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="#FFFFFF" fill-opacity="0" />
-                          <g clip-path="url(#clip17_1158)">
-                            <path id="Vector" d="M5 12L19 12" stroke="#8B8B8B" stroke-opacity="1.000000" stroke-width="2.000000" stroke-linejoin="round" stroke-linecap="round" />
-                            <path id="Vector" d="M12 5L12 19" stroke="#8B8B8B" stroke-opacity="1.000000" stroke-width="2.000000" stroke-linejoin="round" stroke-linecap="round" />
+                          <rect id="plus" rx="0.000000" width="23.000000" height="23.000000" transform="translate(0.500000 0.500000)" fill="#FFFFFF" fillOpacity="0" />
+                          <g clipPath="url(#clip17_1158)">
+                            <path id="Vector" d="M5 12L19 12" stroke="#8B8B8B" strokeOpacity="1.000000" strokeWidth="2.000000" strokeLinejoin="round" strokeLinecap="round" />
+                            <path id="Vector" d="M12 5L12 19" stroke="#8B8B8B" strokeOpacity="1.000000" strokeWidth="2.000000" strokeLinejoin="round" strokeLinecap="round" />
                           </g>
                         </svg>
                         </div>
@@ -186,15 +222,20 @@ const Cart = () => {
             </div>
 
             <div className="cart__order-forma">
-              <input onChange={handleInputName} value={name.text} type="name" className={"cart__order-forma-input " + (errorName ? 'error' : '')} />
-              <input onChange={handleInputTel} value={tel.text} type="tel" className={"cart__order-forma-input " + (errorTel ? 'error' : '')} />
-              <input onChange={handleInputEmail} value={email.text} type="email" className={"cart__order-forma-input " + (errorEmail ? 'error' : '')} />
+              <input onChange={handleInputName} value={name.text} type="name" className={"cart__order-forma-input " + (errorName.isError && errorName.is ? 'error' : '')} />
+              <input onChange={handleInputTel} value={tel.text} type="tel" className={"cart__order-forma-input " + (errorTel.isError && errorTel.is ? 'error' : '')} />
+              <input onChange={handleInputEmail} value={email.text} type="email" className={"cart__order-forma-input " + (errorEmail.isError && errorEmail.is ? 'error' : '')} />
               {errorText && <p>{errorText}</p>}
               <button className="cart__order-forma-button" onClick={handleSend}>Order</button>
             </div>
           </div>
         </div>
+{/* 
+         <NavLink to="/"><div className='section__btn_mobile'>Back to the store</div></NavLink> */}
       </div>
+
+
+      <ModalOrder isOpen={isOpen} close={handleCloseModal} />
     </div>
   )
 }

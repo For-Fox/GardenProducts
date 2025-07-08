@@ -17,7 +17,7 @@ const Navi = () => {
     }
 
     return (
-        <header>
+        <div className='navi'>
             <div className={'header__c ' + (isOpen ? 'open' : '')}>
                 <div className="header__left">
                     <img className='navi__container__logo' src={logo} alt="logo" />
@@ -26,9 +26,15 @@ const Navi = () => {
                 <div className="header_mid">
                     <div className='header_mid_btn'>1 day discount!</div>
                     <nav>
-                        <NavLink to="/"> Main Page</NavLink>
-                        <NavLink to="/categories">Categories</NavLink>
-                        <NavLink to="/products">All products</NavLink><NavLink to="/sales">All sales</NavLink>
+                        <ul>
+                            <li> <NavLink to="/"> Main Page</NavLink></li>
+                            <li><NavLink to="/categories">Categories</NavLink></li>
+                            <li><NavLink to="/products">All products</NavLink></li>
+                            <li><NavLink to="/sales">All sales</NavLink></li>
+                        </ul>
+                       
+                        
+                        
                     </nav>
                 </div>
                 <div className="header_right">
@@ -54,7 +60,7 @@ const Navi = () => {
                     <div className="header-line"></div>
                 </div>
             </div>
-        </header>
+        </div>
     )
 }
 

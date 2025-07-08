@@ -1,14 +1,15 @@
-header {
+.navi {
   width: 100%;
-  height: 128px;
+  // height: 128px;
+  padding: 30px 0;
   border-bottom: 1px solid rgb(221, 221, 221);
   background: rgb(255, 255, 241);
   display: flex;
   justify-content: center;
-  margin-bottom: 40px;
 
   .header__c {
-    width: 96%;
+    width: 100%;
+    padding: 0 40px;
     max-width: 1360px;
     display: flex;
     align-items: center;
@@ -36,11 +37,20 @@ header {
       font-size: 16px;
       font-weight: 500;
       line-height: 126%;
+      margin-left: 32px;
     }
 
     nav {
       display: flex;
-      gap: 36px;
+      ul {
+        display: flex;
+        gap: 36px;
+        list-style-type :none;
+        width: 100%;
+        li {
+
+        }
+      }
 
       a {
         color: rgb(66, 68, 54);
@@ -96,7 +106,7 @@ header {
 
 
 @media screen and (max-width : 999px) {
-  header {
+  .navi {
     .header_mid {
       nav {
         a {
@@ -108,7 +118,7 @@ header {
 }
 
 @media screen and (max-width : 767px) {
-  header {
+  .navi {
     .header_mid {
       position: fixed;
       right: 0;
@@ -117,6 +127,7 @@ header {
       height: 100%;
       max-width: 282px;
       width: 78%;
+              align-items: flex-start;
       /* white */
       background: rgb(255, 255, 241);
       z-index: 9999;
@@ -127,7 +138,12 @@ header {
 
       nav {
         margin-top: 100px;
-        flex-direction: column;
+        width: 100%;
+        ul {
+          flex-direction: column;
+          margin-left: 32px;
+
+        }
 
       }
 
@@ -145,7 +161,7 @@ header {
 
     .header-burger-menu-c {
       display: block;
-      position: fixed;
+      position: absolute;
       z-index: 99999;
       width: 32px;
       right: 26px;

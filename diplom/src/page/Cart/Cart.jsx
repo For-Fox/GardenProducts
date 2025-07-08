@@ -7,13 +7,13 @@ import { useEffect, useMemo, useState } from "react"
 import ModalOrder from "../../components/modal/ModalOrder"
 
 let cartForm = localStorage.getItem('cart-form');
-if(cartForm) { // ==! null
+if (cartForm) { // ==! null
   cartForm = JSON.parse(cartForm)
 } else {
   cartForm = {
-    name : '',
-    tel : '',
-    email : ''
+    name: '',
+    tel: '',
+    email: ''
   }
 }
 
@@ -32,8 +32,8 @@ const Cart = () => {
   const [email, setEmail] = useState({ text: cartForm.email, is: false })
   const [tel, setTel] = useState({ text: cartForm.tel, is: false });
 
-  useEffect(() => { 
-    localStorage.setItem('cart-form', JSON.stringify({name : name.text, email : email.text, tel : tel.text}))
+  useEffect(() => {
+    localStorage.setItem('cart-form', JSON.stringify({ name: name.text, email: email.text, tel: tel.text }))
   }, [name, email, tel]) // save in LocalStorage
 
   const errorName = useMemo(() => {
@@ -55,8 +55,8 @@ const Cart = () => {
     else if (text.length < 8) textError = 'Minimum 8 characters';
     else if (text.length > 15) textError = 'Maximum 15 characters';
     else if (!numberRegex.test(text)) {
-  textError = 'Enter numbers only';
-}
+      textError = 'Enter numbers only';
+    }
     return { isError: !!textError, text: textError, is }
   }, [tel])
 
@@ -65,17 +65,17 @@ const Cart = () => {
     let textError = '';
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(text)) textError = 'Enter a valid email';
-     return { isError: !!textError, text: textError, is }
+    return { isError: !!textError, text: textError, is }
   }, [email])
 
   const errorText = useMemo(() => {
     let errorT = []
     if (errorEmail.is && errorEmail.isError) errorT.push(errorEmail.text)
-      // if validation turn on and error exist add error text to errorT (array)
+    // if validation turn on and error exist add error text to errorT (array)
     if (errorName.is && errorName.isError) errorT.push(errorName.text)
     if (errorTel.is && errorTel.is) errorT.push(errorTel.text)
-    return errorT.join(' | ') 
-  // change array to string 
+    return errorT.join(' | ')
+    // change array to string 
 
   }, [errorEmail, errorName, errorTel])
 
@@ -96,11 +96,7 @@ const Cart = () => {
     setTel({ ...tel, is: true })
 
     if (errorEmail.isError || errorName.isError || errorTel.isError) return // error validation
-
-
-      setIsOpen(true)
-
-
+    setIsOpen(true)
   }
 
 
@@ -230,12 +226,10 @@ const Cart = () => {
             </div>
           </div>
         </div>
-{/* 
-         <NavLink to="/"><div className='section__btn_mobile'>Back to the store</div></NavLink> */}
       </div>
 
-
       <ModalOrder isOpen={isOpen} close={handleCloseModal} />
+
     </div>
   )
 }

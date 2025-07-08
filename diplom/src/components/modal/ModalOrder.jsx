@@ -14,13 +14,13 @@ const ModalOrder = ({close, isOpen}) => {
           <svg width="44.000000" height="44.000000" viewBox="0 0 44 44" fill="none">
             <defs>
               <clipPath id="clip7102_25390">
-                <rect id="ic x" rx="0.000000" width="42.166668" height="42.166668" transform="translate(0.916667 0.916667)" fill="white" fill-opacity="0" />
+                <rect id="ic x" rx="0.000000" width="42.166668" height="42.166668" transform="translate(0.916667 0.916667)" fill="white" fillOpacity="0" />
               </clipPath>
             </defs>
-            <rect id="ic x" rx="0.000000" width="42.166668" height="42.166668" transform="translate(0.916667 0.916667)" fill="#FFFFFF" fill-opacity="0" />
+            <rect id="ic x" rx="0.000000" width="42.166668" height="42.166668" transform="translate(0.916667 0.916667)" fill="#FFFFFF" fillOpacity="0" />
             <g clip-path="url(#clip7102_25390)">
-              <path id="Vector" d="M33 11L11 33" stroke="#FFFFF1" stroke-opacity="1.000000" stroke-width="3.666667" stroke-linejoin="round" stroke-linecap="round" />
-              <path id="Vector" d="M11 11L33 33" stroke="#FFFFF1" stroke-opacity="1.000000" stroke-width="3.666667" stroke-linejoin="round" stroke-linecap="round" />
+              <path id="Vector" d="M33 11L11 33" stroke="#FFFFF1" strokeOpacity="1.000000" strokeWidth="3.666667" strokeLinejoin="round" strokeLinecap="round" />
+              <path id="Vector" d="M11 11L33 33" stroke="#FFFFF1" strokeOpacity="1.000000" strokeWidth="3.666667" strokeLinejoin="round" strokeLinecap="round" />
             </g>
           </svg>
         </button>

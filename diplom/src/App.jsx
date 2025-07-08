@@ -9,9 +9,9 @@ import NotFound from './page/NotFound/NotFound'
 import CategoryProduct from './page/CategoryProduct/CategoryProduct'
 import LikedProducts from './page/LikedProducts'
 import Cart from './page/Cart/Cart'
+import ProductPage from './page/productPage/ProductPage'
 
 function App() {
-
 
   return (
       <Routes>
@@ -24,6 +24,7 @@ function App() {
           <Route path='sales' element={<AllSales />}/>
           <Route path='cart' element={<Cart />}/>
           <Route path='*' element={<NotFound />}/>
+          <Route path="/product/:id" element={<ProductPage />} />
         </Route>
       </Routes>
   )

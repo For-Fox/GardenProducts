@@ -49,7 +49,6 @@ const CategoryProduct = () => {
 
             const isDiscount = elem.discont_price 
 
-
             return isPrice && isDiscount
         })
         setDatas(newDatas)

@@ -4,6 +4,7 @@ import { RiShoppingBagFill, RiShoppingBagLine } from 'react-icons/ri';
 import { useDispatch, useSelector } from 'react-redux';
 import { getLikedProducts } from '../../store/features/productsSlice';
 import { addProductsToCart } from '../../store/features/cartSlice';
+import { Link } from 'react-router'
 
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch()
@@ -23,16 +24,16 @@ const ProductCard = ({ product }) => {
   }
 
   //функция, которая считает процент
-  const getpercentage = (product) => {
-    if (product.discont_price === null) {
-      return 0;
-    }
-    const percentage = ((product.price - product.discont_price) / product.price) * 100;
-    return -percentage;
-  }
-
+  // const getpercentage = (product) => {
+  //   if (product.discont_price === null) {
+  //     return 0;
+  //   }
+  //   const percentage = ((product.price - product.discont_price) / product.price) * 100;
+  //   return -percentage;
+  // }
 
   return (
+  <Link to={`/product/${product.id}`} className="productCard">
     <div className="productCard">
       <div className="productCard__image">
         <img
@@ -65,7 +66,8 @@ const ProductCard = ({ product }) => {
           {product.discont_price && <span className='productCard__price-discount'> ${product.price}</span>}
         </div>
       </div>
-    </div>
+      </div>
+  </Link>
   )
 }
 

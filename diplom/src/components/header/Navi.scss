@@ -1,13 +1,12 @@
 .navi {
   width: 100%;
-  // height: 128px;
   padding: 30px 0;
   border-bottom: 1px solid rgb(221, 221, 221);
   background: rgb(255, 255, 241);
   display: flex;
   justify-content: center;
 
-  .header__c {
+  &__container {
     width: 100%;
     padding: 0 40px;
     max-width: 1360px;
@@ -17,19 +16,19 @@
     height: 100%;
   }
 
-  .header__left {
+  .navi__left {
     display: flex;
     align-items: center;
     gap: 22px;
   }
 
-  .header_mid {
+  .navi__center {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
 
-    .header_mid_btn {
+    .navi__promo {
       border-radius: 6px;
       background: rgb(146, 162, 52);
       padding: 6px 16px;
@@ -40,16 +39,14 @@
       margin-left: 32px;
     }
 
-    nav {
+    .navi__menu {
       display: flex;
-      ul {
+      
+      &-list {
         display: flex;
         gap: 36px;
         list-style-type :none;
         width: 100%;
-        li {
-
-        }
       }
 
       a {
@@ -61,22 +58,21 @@
     }
   }
 
-  .header_right {
+  .navi__right {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 28px;
 
-    .header_right_shop-c {
+    &-icon {
       position: relative;
       font-size: 48px;
 
       svg {
-        //  width: 44px;
         fill: rgb(66, 68, 54);
       }
 
-      .header_right-count {
+      &-count {
         width: 24px;
         height: 24px;
         background-color: #92A134;
@@ -99,7 +95,7 @@
     }
   }
 
-  .header-burger-menu-c {
+  .navi__burger {
     display: none;
   }
 }
@@ -107,8 +103,8 @@
 
 @media screen and (max-width : 999px) {
   .navi {
-    .header_mid {
-      nav {
+    .navi__center {
+      .navi__menu {
         a {
           font-size: 16px;
         }
@@ -119,7 +115,7 @@
 
 @media screen and (max-width : 767px) {
   .navi {
-    .header_mid {
+    .navi__center {
       position: fixed;
       right: 0;
       transform: translateX(110%);
@@ -128,7 +124,6 @@
       max-width: 282px;
       width: 78%;
               align-items: flex-start;
-      /* white */
       background: rgb(255, 255, 241);
       z-index: 9999;
       flex-direction: column-reverse;
@@ -136,40 +131,38 @@
       gap: 36px;
       transition: all 1s;
 
-      nav {
+      .navi__menu {
         margin-top: 100px;
         width: 100%;
-        ul {
+
+        &-list {
           flex-direction: column;
           margin-left: 32px;
-
         }
-
       }
-
     }
 
-    .open {
-      .header_mid {
+    .navi__container--open {
+
+      .navi__center {
         transform: translateX(0);
       }
     }
 
-    .header_right {
+    .navi__right {
       margin-right: 64px;
     }
 
-    .header-burger-menu-c {
+    .navi__burger {
       display: block;
       position: absolute;
       z-index: 99999;
       width: 32px;
       right: 26px;
-
       height: 32px;
-    
 
-      .header-line {
+
+      &-line {
         width: 100%;
         height: 3px;
         background-color: rgb(66, 68, 54);
@@ -179,43 +172,41 @@
 
       }
 
-      .header-line:nth-child(1) {
+      &-line:nth-child(1) {
         top: 0;
       }
 
-      .header-line:nth-child(2) {
+      &-line:nth-child(2) {
         top: 10px;
       }
 
-      .header-line:nth-child(3) {
+      &-line:nth-child(3) {
         top: 10px;
       }
 
-      .header-line:nth-child(4) {
+      &-line:nth-child(4) {
         top: 20px;
       }
-
-      
     }
 
+    .navi__container--open {
 
-    .open {
-      .header-line:nth-child(1) {
+      .navi__burger-line:nth-child(1) {
         top: 10px;
         width: 0;
         left: 50%;
         height: 0;
       }
-  
-      .header-line:nth-child(2) {
+
+      .navi__burger-line:nth-child(2) {
         transform: rotate(-45deg);
       }
-  
-      .header-line:nth-child(3) {
+
+      .navi__burger-line:nth-child(3) {
         transform: rotate(45deg);
       }
-  
-      .header-line:nth-child(4) {
+
+      .navi__burger-line:nth-child(4) {
          top: 10px;
         width: 0;
         left: 50%;

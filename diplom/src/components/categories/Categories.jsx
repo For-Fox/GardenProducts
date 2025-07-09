@@ -35,7 +35,7 @@ const Categories = () => {
             <div className='section__linie'></div>
             <NavLink to="/categories"><div className='section__btn'>All categories</div></NavLink>
           </div>
-        </div>
+        </div> 
         <div className='section__list'>
           {randomCategories && randomCategories.map((category) => (
             <div key={category.id}>

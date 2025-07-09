@@ -10,7 +10,6 @@ const DiscountForm = () => {
     const dispatch = useDispatch();
     const { message, loading, success, error } = useSelector((state) => state.discount)
 
-
     const {
         register,
         formState: { errors, isSubmitted },
@@ -21,33 +20,32 @@ const DiscountForm = () => {
         mode: "onBlur"
     });
 
-
     const onSubmit = (data) => {
         dispatch(sendDiscountRequest(data));
     };
 
-    useEffect(() => {
-        let timer;
-        let errorTimer;
+    // useEffect(() => {
+    //     let timer;
+    //     let errorTimer;
 
-        if (success) {
-            timer = setTimeout(() => {
-                dispatch(resetDiscountState());
-                reset();
-            }, 3000);
-        }
+    //     if (success) {
+    //         timer = setTimeout(() => {
+    //             dispatch(resetDiscountState());
+    //             reset();
+    //         }, 3000);
+    //     }
 
-        if (error) {
-            errorTimer = setTimeout(() => {
-                dispatch(resetDiscountState());
-            }, 5000);
-        }
+    //     if (error) {
+    //         errorTimer = setTimeout(() => {
+    //             dispatch(resetDiscountState());
+    //         }, 5000);
+    //     }
 
-        return () => {
-            clearTimeout(timer);
-            clearTimeout(errorTimer);
-        };
-    }, [success, error, dispatch, reset])
+    //     return () => {
+    //         clearTimeout(timer);
+    //         clearTimeout(errorTimer);
+    //     };
+    // }, [success, error, dispatch, reset])
 
 
     const formValidationErrors = Object.values(errors).map(err => err.message);
@@ -127,12 +125,11 @@ const DiscountForm = () => {
 
                     </div>
 
-                    <div className='discount-banner__button'>
+                    <div className={'discount-banner__button ' + (success ? 'success' : '')}>
 
-                    <button type='submit' disabled={loading}>{loading ? 'Sending...' : 'Get a discount'}</button>
+                        <button type='submit' disabled={success}>{success ? 'Request Submitted' : 'Get a discount'}</button>
 
                     </div>
-
 
                 </form>
 

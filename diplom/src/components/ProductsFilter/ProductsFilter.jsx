@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import './ProductsFilter.scss'
+import CustomCheckbox from '../customCheckBox/customCheckbox'
 
-const ProductsFilter = ({filterProducts, onSortProducts, isDiscount = true}) => {
+const ProductsFilter = ({ filterProducts, onSortProducts, isDiscount = true }) => {
     const [from, setFrom] = useState("")
     const [to, setTo] = useState("")
     const [isDiscout, setIsDiscount] = useState(false)
     const [typeProducts, setTypeProducts] = useState('');
 
-    const onFilterProducts = (key, value)=> {
+    const onFilterProducts = (key, value) => {
         filterProducts({
             from,
             to,
             isDiscout,
-            [key]:value
+            [key]: value
         })
     }
 
@@ -20,27 +21,21 @@ const ProductsFilter = ({filterProducts, onSortProducts, isDiscount = true}) => 
         setFrom(e.target.value);
         onFilterProducts('from', e.target.value)
     }
-    
+
     const handleChangeTo = (e) => {
         onFilterProducts('to', e.target.value)
         setTo(e.target.value);
     }
 
-    const handleChangeDiscount = (e) => {
-        onFilterProducts('isDiscount', e.target.checked)
-        setIsDiscount(e.target.checked);
+    const handleChangeDiscount = (is) => {
+        onFilterProducts('isDiscount', is)
+        setIsDiscount(is);
     }
 
     const handleTypeProducts = (e) => {
         onSortProducts(e.target.value)
-        // onFilterProducts('typeProducts', e.target.value)
         setTypeProducts(e.target.value);
     }
-
-
-
-
-
 
     return (
         <div className='productsFilter'>
@@ -55,22 +50,20 @@ const ProductsFilter = ({filterProducts, onSortProducts, isDiscount = true}) => 
                 <p className='productsFilter__label'>
                     Discounted items
                 </p>
-                    <input onChange={handleChangeDiscount} checked={isDiscout} className='productsFilter__checkbox' type="checkbox" />
+                <CustomCheckbox onChange={handleChangeDiscount} checked={isDiscout} />
             </div>}
 
             <div className='productsFilter__sort'>
                 <p className='productsFilter__title'>Sorted</p>
                 <select onChange={handleTypeProducts} value={typeProducts} className='productsFilter__select'>
-                    <option hidden={true} value="">by default</option>
-                    <option value="low">Price: Hight to Low</option>
-                    <option value="hight">Price: Low to Hight</option>
-                    <option value="a-z">Alphabetical: A to Z</option>
+                    <option value="">by default</option>
+                    <option value="low">price: high-low</option>
+                    <option value="hight">price: low-high</option>
+                    <option value="a-z">alphabetical: A to Z</option>
                 </select>
             </div>
 
         </div>
-
-
     )
 }
 

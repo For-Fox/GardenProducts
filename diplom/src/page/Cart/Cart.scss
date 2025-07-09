@@ -42,51 +42,9 @@
 
                 }
 
-                .cart__info-countPrice {
+                &-countPrice {
                     display: flex;
                     gap: 32px;
-
-                    .cart__info-count {
-                        display: flex;
-                        height: 58px;
-                        border: 1px solid rgb(221, 221, 221);
-                        border-radius: 6px;
-
-                        .cart__info-count-decrement {
-                            width: 58px;
-                            height: 100%;
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            border-right: 1px solid rgb(221, 221, 221);
-                            border-radius: 6px;
-
-                        }
-
-                        .cart__info-count-increment {
-                            width: 58px;
-                            height: 100%;
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            border-left: 1px solid rgb(221, 221, 221);
-                            border-radius: 6px;
-
-                        }
-
-                        .cart__info-count-namber {
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            width: 96px;
-                            height: 100%;
-                            color: rgb(66, 68, 54);
-                            font-size: 20px;
-                            font-weight: 600;
-                            line-height: 130%;
-
-                        }
-                    }
                 }
 
                 .cart__info-price {
@@ -96,15 +54,14 @@
                     gap: 16px;
                     height: 100%;
 
-                    .cart__info-price-discont {
+                    &-discont {
                         color: rgb(66, 68, 54);
                         font-size: 40px;
                         font-weight: 600;
                         line-height: 110%;
                     }
 
-                    .cart__info-price-norm {
-
+                    &-norm {
                         color: rgb(139, 139, 139);
                         font-size: 20px;
                         font-weight: 500;
@@ -117,15 +74,15 @@
     }
 
 
-
     .cart__order {
         width: 488px;
         padding: 32px;
         border-radius: 12px;
         background: rgb(242, 246, 211);
 
-        .cart__order_details {
-            .cart__order_details-info {
+        &_details {
+
+            &-info {
                 color: rgb(66, 68, 54);
                 font-size: 40px;
                 font-weight: 700;
@@ -140,7 +97,7 @@
                 margin: 24px 0 18px 0;
             }
 
-            .cart__order_details-price {
+            &-price {
                 display: flex;
                 width: 100%;
                 justify-content: space-between;
@@ -148,14 +105,14 @@
                 margin-bottom: 32px;
                 gap: 10px;
 
-                .cart__order_details-price-total {
+                &-total {
                     color: rgb(139, 139, 139);
                     font-size: 40px;
                     font-weight: 500;
                     line-height: 130%;
                 }
 
-                .cart__order_details-price-value {
+                &-value {
                     color: rgb(66, 68, 54);
                     font-size: 64px;
                     font-weight: 700;
@@ -168,14 +125,15 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            
-            .cart__order-forma-input.error {
+
+            &-input.error {
                 border-color: red;
             }
-            .cart__order-forma-input {
+
+            &-input {
                 transition: all .4s;
                 outline: none;
-                
+
                 color: rgb(139, 139, 139);
                 font-size: 20px;
                 font-weight: 500;
@@ -189,7 +147,10 @@
 
             }
 
-            .cart__order-forma-button {
+            &-button:disabled {
+                background: rgba(146, 162, 52,.4);
+            }
+            &-button {
                 width: 100%;
                 height: 58px;
                 display: flex;
@@ -206,26 +167,13 @@
                 border: none;
             }
         }
-
     }
-
 }
 
 @media screen and (max-width:1300px) {
     .cart {
-
         &__items {
-
             .cart__productCard {
-
-
-                .cart__image {
-                    img {
-                        // width: auto;
-                        // height: 100%;
-                    }
-                }
-
                 .cart__info {
                     padding: 20px 45px 20px 0;
                     justify-content: space-between;
@@ -236,7 +184,6 @@
                         top: 26px;
                     }
 
-
                     &-title {
                         display: -webkit-box;
                         -webkit-line-clamp: 2;
@@ -244,65 +191,16 @@
                         overflow: hidden;
                         text-overflow: ellipsis;
                         max-height: 60px;
-
                     }
 
-                    .cart__info-countPrice {
+                    &-countPrice {
                         flex-direction: column;
                         align-items: flex-start;
                         gap: 6px;
-
-
-                        .cart__info-count {
-                            min-height: 58px;
-
-
-                            .cart__info-count-decrement {}
-
-                            .cart__info-count-increment {}
-
-                            .cart__info-count-namber {
-                                width: 58px;
-                            }
-                        }
-                    }
-
-                    .cart__info-price {
-
-                        .cart__info-price-discont {}
-
-                        .cart__info-price-norm {}
                     }
                 }
             }
         }
-
-
-
-        .cart__order {
-
-            .cart__order_details {
-                .cart__order_details-info {}
-
-                .cart__order_details-count {}
-
-                .cart__order_details-price {
-
-                    .cart__order_details-price-total {}
-
-                    .cart__order_details-price-value {}
-                }
-            }
-
-            .cart__order-forma {
-
-                .cart__order-forma-input {}
-
-                .cart__order-forma-button {}
-            }
-
-        }
-
     }
 }
 
@@ -314,7 +212,6 @@
 
             .cart__productCard {
 
-
                 .cart__image {
                     img {
                         height: 136px;
@@ -324,29 +221,13 @@
 
                 .cart__info {
 
-                    &-btnClose {}
-
-
-                    &-title {}
-
-                    .cart__info-countPrice {
-                          flex-direction: row;
+                    &-countPrice {
+                        flex-direction: row;
                         align-items: flex-end;
                         gap: 12px;
-
-                        .cart__info-count {
-
-                            .cart__info-count-decrement {}
-
-                            .cart__info-count-increment {}
-
-                            .cart__info-count-namber {}
-                        }
                     }
 
                     .cart__info-price {
-
-                        .cart__info-price-discont {}
 
                         .cart__info-price-norm {
                             transform: translateY(20%);
@@ -362,28 +243,7 @@
             width: 100%;
             flex: 1;
 
-            .cart__order_details {
-                .cart__order_details-info {}
-
-                .cart__order_details-count {}
-
-                .cart__order_details-price {
-
-                    .cart__order_details-price-total {}
-
-                    .cart__order_details-price-value {}
-                }
-            }
-
-            .cart__order-forma {
-
-                .cart__order-forma-input {}
-
-                .cart__order-forma-button {}
-            }
-
         }
-
     }
 }
 
@@ -394,7 +254,6 @@
 
             .cart__productCard {
 
-
                 .cart__image {
                     img {
                         height: 203px;
@@ -403,45 +262,39 @@
 
                 .cart__info {
 
-                    &-btnClose {}
-
-
                     &-title {
                         max-height: 50px;
                         font-size: 18px;
                     }
 
-                    .cart__info-countPrice {
+                    &-countPrice {
                         flex-direction: column;
                         align-items: flex-start;
 
                         .cart__info-count {
                             height: 47px;
 
-                            .cart__info-count-decrement {
+                            &-decrement {
                                 width: 47px;
                             }
-                            
-                            .cart__info-count-increment {
-                                
-                                width: 47px;
-                            }
-                            
-                            .cart__info-count-namber {
-                                width: 47px;
 
+                            &-increment {
+                                width: 47px;
+                            }
+
+                            &-namber {
+                                width: 47px;
                             }
                         }
                     }
 
                     .cart__info-price {
 
-                        .cart__info-price-discont {
+                        &-discont {
                             font-size: 36px;
-
                         }
 
-                        .cart__info-price-norm {
+                        &-norm {
                             font-size: 18px;
                         }
                     }
@@ -450,35 +303,18 @@
         }
 
 
-
         .cart__order {
 
-            .cart__order_details {
-                .cart__order_details-info {
-                    
-                }
+            &_details {
+                
+                &-price {
 
-                .cart__order_details-count {}
-
-                .cart__order_details-price {
-
-                    .cart__order_details-price-total {}
-
-                    .cart__order_details-price-value {
+                    &-value {
                         font-size: 48px;
                     }
                 }
             }
-
-            .cart__order-forma {
-
-                .cart__order-forma-input {}
-
-                .cart__order-forma-button {}
-            }
-
         }
-
     }
 }
 
@@ -494,41 +330,11 @@
                     display: flex;
                     justify-content: center;
                     align-items: center;
-
                     border-right: 1px solid rgb(221, 221, 221);
+
                     img {
                         height: auto;
                         width: 116px;
-                    }
-                }
-
-                .cart__info {
-
-                    &-btnClose {}
-
-
-                    &-title {}
-
-                    .cart__info-countPrice {
-
-                        .cart__info-count {
-                            width: 100%;
-
-                            .cart__info-count-decrement {}
-
-                            .cart__info-count-increment {}
-
-                            .cart__info-count-namber {
-                                width: 100%;
-                            }
-                        }
-                    }
-
-                    .cart__info-price {
-
-                        .cart__info-price-discont {}
-
-                        .cart__info-price-norm {}
                     }
                 }
             }
@@ -539,32 +345,22 @@
         .cart__order {
 
             .cart__order_details {
-                .cart__order_details-info {
+
+                &-info {
                     padding-bottom: 12px;
                 }
 
-                .cart__order_details-count {
+                &-count {
                     padding-bottom: 8px;
                 }
 
                 .cart__order_details-price {
 
-                    .cart__order_details-price-total {}
-
-                    .cart__order_details-price-value {
+                    &-value {
                         font-size: 40px;
                     }
                 }
             }
-
-            .cart__order-forma {
-
-                .cart__order-forma-input {}
-
-                .cart__order-forma-button {}
-            }
-
         }
-
     }
 }

@@ -53,11 +53,9 @@
             align-items: center;
         }
 
-        // &__linie-nav {
-        //     width: 16px;
-        //     height: 1px;
-        //     border: 1px solid #DDDDDD;
-        // }
+        &__btn-notActive:hover {
+            background: rgb(242, 246, 211);
+        }
 
         &__btn,
         &__btn-notActive,
@@ -70,7 +68,6 @@
             font-size: 16px;
             font-weight: 500;
             white-space: nowrap;
-
         }
 
 

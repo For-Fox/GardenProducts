@@ -6,6 +6,49 @@
   display: flex;
   justify-content: center;
 
+
+  .navi__container__mode.dark {
+    background: rgb(255, 255, 255);
+      
+    .navi__container__mode-boll {
+      left: 30px;
+      background: rgb(139, 139, 139);
+    }
+  }
+
+  .navi__container__mode {
+    width: 60px;
+    height: 32px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all .5s;
+    background: rgb(139, 139, 139);
+    position: relative;
+    display: flex;
+    align-items: center;
+    
+    &-boll {
+      transition: all .5s;
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 100%;
+      left: 2px;
+      background-color: white;
+      z-index: 9;
+    }
+
+    &-sun {
+      position: absolute;
+      left: 6px;
+    }
+
+    &-moon {
+      position: absolute;
+      right: 6px;
+    }
+  }
+
   &__container {
     width: 100%;
     padding: 0 40px;
@@ -41,11 +84,11 @@
 
     .navi__menu {
       display: flex;
-      
+
       &-list {
         display: flex;
         gap: 36px;
-        list-style-type :none;
+        list-style-type: none;
         width: 100%;
       }
 
@@ -91,7 +134,6 @@
         align-items: center;
         justify-content: center;
       }
-
     }
   }
 
@@ -123,7 +165,7 @@
       height: 100%;
       max-width: 282px;
       width: 78%;
-              align-items: flex-start;
+      align-items: flex-start;
       background: rgb(255, 255, 241);
       z-index: 9999;
       flex-direction: column-reverse;
@@ -207,7 +249,7 @@
       }
 
       .navi__burger-line:nth-child(4) {
-         top: 10px;
+        top: 10px;
         width: 0;
         left: 50%;
         height: 0;

@@ -10,6 +10,7 @@ import CategoryProduct from './page/CategoryProduct/CategoryProduct'
 import LikedProducts from './page/LikedProducts'
 import Cart from './page/Cart/Cart'
 import ProductPage from './page/productPage/ProductPage'
+import './components/styles/productCount.scss'
 
 function App() {
 

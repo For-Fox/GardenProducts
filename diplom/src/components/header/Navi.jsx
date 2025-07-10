@@ -6,15 +6,23 @@ import { RiShoppingBagLine } from 'react-icons/ri';
 import { NavLink } from 'react-router';
 import { useSelector } from 'react-redux';
 import { useState } from 'react';
+import Modal from '../modal_window/Modal';
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)
-    const { likedProducts } = useSelector(state => state.products)
+    const { products, likedProducts } = useSelector(state => state.products)
     const { cart } = useSelector(state => state.cart)
 
-        const changeBugregMenu = () =>{
+    const changeBugregMenu = () =>{
         setIsOpen(!isOpen)
     }
+
+    const handleOpen = () => setIsOpen(true)
+    const handleClose = () => setIsOpen(false)
+
+    const oneDayDiscountedProduct = products
+    .filter(prod => prod.discount === 50)
+    .sort(() => 0.5 - Math.random())[0]
 
     return (
         <header>
@@ -23,7 +31,7 @@ const Navi = () => {
                     <img className='navi__container__logo' src={logo} alt="logo" />
                     <img className='navi__container__mode' src={mode} alt="mode" />
                 </div>
-                <div className="header_mid">
+                <div className="header_mid" onClick={handleOpen}>
                     <div className='header_mid_btn'>1 day discount!</div>
                     <nav>
                         <NavLink to="/"> Main Page</NavLink>
@@ -53,6 +61,7 @@ const Navi = () => {
                     <div className="header-line"></div>
                     <div className="header-line"></div>
                 </div>
+
             </div>
         </header>
     )

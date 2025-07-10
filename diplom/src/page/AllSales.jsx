@@ -90,7 +90,6 @@ const CategoryProduct = () => {
                 </div>
             </div>
         </div>
-
     )
 }
 

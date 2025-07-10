@@ -14,9 +14,6 @@ const NavigationHistory = ({histores}) => {
             <div  className="section__linie-navigate"></div>
             </div>
         })}
-          {/* <NavLink to="/"><div className='section__btn-notActive'>Main Page</div></NavLink>
-          <div className="section__linie"></div>
-          <div className='section__btn-active'>All sales</div> */}
         </div>
   )
 }

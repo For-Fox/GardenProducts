@@ -34,9 +34,7 @@
         }
     }
 
-
     &__form {
-        // width: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -77,8 +75,6 @@
                     border-color: #ffff88;
                     box-shadow: 0 0 10px #ffff8880;
                 }
-
-
             }
 
             .form-error-message {
@@ -119,17 +115,22 @@
                 display: flex;
                 gap: 8px;
                 justify-content: start;
-
             }
+        }
 
+        .discount-banner__button.success {
+            button {
+                background-color: rgb(242, 246, 211);
+                color: rgb(146, 162, 52);
+            }
         }
 
         .discount-banner__button {
             display: flex;
             margin-top: 32px;
             width: 100%;
-            
         }
+
         button {
             max-width: 516px;
             width: 100%;
@@ -146,8 +147,9 @@
             transition: all 0.2s ease, box-shadow 0.2s ease;
 
             &:hover {
-                background-color: #b0b06b;
+                background: #424436;
                 box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+                color: #FFFFFF;
             }
 
             &:active {
@@ -156,6 +158,5 @@
                 box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); // Внутреннее затемнение
             }
         }
-
     }
 }

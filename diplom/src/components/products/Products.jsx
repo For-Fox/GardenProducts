@@ -35,9 +35,7 @@ const Products = () => {
         </div>
         <div className='section__list'>
           {discountProducts && discountProducts.map((product) => (
-            <div key={product.id}>
-              <ProductCard product={product} />
-            </div>
+              <ProductCard product={product}  key={product.id}/>
           ))}
         </div>
       </div>

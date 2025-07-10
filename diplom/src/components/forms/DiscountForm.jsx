@@ -2,9 +2,10 @@ import { useForm } from 'react-hook-form';
 import discountImage from '../../assets/discountImage.png'
 import "./DiscountForm.scss"
 import { useDispatch, useSelector } from 'react-redux';
-import { resetDiscountState, sendDiscountRequest } from '../../store/features/discountSlice';
+import { sendDiscountRequest } from '../../store/features/discountSlice';
 import { useEffect } from 'react';
 import { FaTimesCircle } from 'react-icons/fa';
+
 const savedForm = JSON.parse(localStorage.getItem("cart-form-discount")) || {
   name: "",
   phone: "",

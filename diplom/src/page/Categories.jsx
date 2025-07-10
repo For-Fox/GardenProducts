@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { fetchCategories } from "../store/features/categoriesSlice"
 import { useEffect } from "react"
 import Category from "../components/categories/Category"
-import { NavLink } from "react-router"
+import NavigationHistory from "../components/sections/NavigationHistory"
 
 const Categories = () => {
 
@@ -13,17 +13,25 @@ const Categories = () => {
       dispatch(fetchCategories())
     }, [dispatch])
 
+        const history = [
+        {
+            text: "Main page",
+            to: '/'
+        },
+        {
+            text: "Categories",
+            to: '/categories'
+        }
+    ]
+
+
   if (loading || !categories) return <p>Загрузка...</p>;
   if (error) return <p>Ошибка: {error.message}</p>;
 
   return (
     <div className="container">
       <div className="section">
-        <div className="section__linie-wrapper">
-        <NavLink to="/"><div className='section__btn-notActive'>Main Page</div></NavLink>
-        <div className="section__linie"></div>
-        <div className='section__btn-active'>Categories</div>
-      </div>
+         <NavigationHistory histores={history} />
       <div className='section__title'>
         <h2>Categories</h2>
       </div>

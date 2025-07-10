@@ -1,12 +1,13 @@
 .cart__info-count {
-    display: flex;
-    height: 58px;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-auto-rows: 60px;
+    width: 100%;
     border: 1px solid rgb(221, 221, 221);
     border-radius: 6px;
 
     &-decrement {
-        width: 58px;
-        height: 100%;
+        padding: 10px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -15,8 +16,7 @@
     }
 
     &-increment {
-        width: 58px;
-        height: 100%;
+        padding: 10px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -33,8 +33,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        width: 96px;
-        height: 100%;
+        padding: 10px;
         color: rgb(66, 68, 54);
         font-size: 20px;
         font-weight: 600;
@@ -44,30 +43,13 @@
 
 @media screen and (max-width:1300px) {
     .cart__info-count {
-        min-height: 58px;
-
-        &-namber {
-            width: 58px;
-        }
+        grid-template-columns: 1fr 1fr 1fr;
+        max-width: 176px;
     }
 }
 
 @media screen and (max-width:620px) {
-    .cart__info-count {
-        height: 47px;
-
-        &-decrement {
-            width: 47px;
-        }
-
-        &-increment {
-            width: 47px;
-        }
-
-        &-namber {
-            width: 47px;
-        }
-    }
+    
 }
 
 @media screen and (max-width:480px) {

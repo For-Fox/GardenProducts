@@ -12,22 +12,19 @@ export const sendDiscountRequest = createAsyncThunk(
                 body: JSON.stringify(formData)
             });
 
-            if (!response.ok) {
-                let errorMessage = "Wrong input. Try again."; 
 
+            if (!response.ok) { // проверяем на то есть ли ошибка (если есть заходим в тело)
+                let errorMessage = "Wrong input. Try again.";  //  Дефолтная ошибка
                 try {
-                    const errorData = await response.json();
+                    const errorData = await response.json(); // получаем тело ответа от бека
                     
-                    if (errorData.message) {
+                    if (errorData.message) { // считываем текст ошибки от бека если тот есть 
                         errorMessage = errorData.message;
-                    } else if (response.status === 400) {
-                        errorMessage = "Invalid data provided. Please check your input.";
                     }
-                } catch (jsonError) {
-                    console.error("Failed to parse error response as JSON:", jsonError);
+                } catch (jsonError) { // в процессе получки тело ответа от бека произошла ошибка
                     errorMessage = "An unexpected error occurred. Please try again.";
                 }
-                return rejectWithValue(errorMessage);
+                return rejectWithValue(errorMessage); // вызов ошибки createAsyncThunk
             }
 
             const data = await response.json();

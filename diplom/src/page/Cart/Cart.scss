@@ -283,9 +283,8 @@
                         gap: 12px;
                     }
 
-                    .cart__info-price {
-
-                        .cart__info-price-norm {
+                    &-price {
+                        &-norm {
                             transform: translateY(20%);
                         }
                     }
@@ -294,22 +293,17 @@
         }
 
 
-
         .cart__order {
             width: 100%;
             flex: 1;
-
         }
     }
 }
 
 @media screen and (max-width : 680px) {
     .cart {
-
         &__items {
-
             .cart__productCard {
-
                 .cart__image {
                     img {
                         height: 203px;
@@ -317,7 +311,6 @@
                 }
 
                 .cart__info {
-
                     &-title {
                         max-height: 50px;
                         font-size: 18px;
@@ -333,7 +326,7 @@
                         }
                     }
 
-                    .cart__info-price {
+                    &-price {
 
                         &-discont {
                             font-size: 36px;
@@ -378,20 +371,21 @@
                     border-right: 1px solid rgb(221, 221, 221);
 
                     img {
-                        // height: auto;
                         width: 116px;
                         height: auto;
                     }
                 }
 
                 .cart__info {
-                    .cart__info-countPrice {
-                        .cart__info-price {
-                            .cart__info-price-discont {
+                    &-countPrice {
+
+                        &-price {
+
+                            &-discont {
                                 font-size: clamp(12px, 7.5vw, 36px);
                             }
 
-                            .cart__info-price-norm {
+                            &-norm {
                                 font-size: clamp(12px, 5vw, 36px);
                             }
                         }
@@ -403,8 +397,7 @@
 
 
         .cart__order {
-
-            .cart__order_details {
+            &_details {
 
                 &-info {
                     padding-bottom: 12px;
@@ -414,7 +407,7 @@
                     padding-bottom: 8px;
                 }
 
-                .cart__order_details-price {
+                &-price {
 
                     &-value {
                         font-size: 40px;

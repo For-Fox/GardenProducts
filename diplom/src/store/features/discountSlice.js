@@ -46,14 +46,6 @@ const discountSlice = createSlice({
         error: null,
         message: null,
     },
-    reducers: {
-        resetDiscountState: (state) => {
-            state.loading = false;
-            state.success = false;
-            state.error = null;
-            state.message = null;
-        },
-    },
     extraReducers: (builder) => {
         builder
             .addCase(sendDiscountRequest.pending, (state) => {

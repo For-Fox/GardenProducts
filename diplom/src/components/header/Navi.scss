@@ -20,6 +20,7 @@
     width: 60px;
     height: 32px;
     border-radius: 30px;
+    border: 1px solid rgba(119, 119, 119, 0.463);
     cursor: pointer;
     transition: all .5s;
     background: rgb(139, 139, 139);
@@ -41,11 +42,17 @@
     &-sun {
       position: absolute;
       left: 6px;
+      fill: #8B8B8B;
+      height: 20px;
+      width: 20px;
     }
 
     &-moon {
       position: absolute;
       right: 6px;
+      fill: #FFFFFF;
+      height: 20px;
+      width: 20px;
     }
   }
 
@@ -97,6 +104,11 @@
         font-size: 20px;
         font-weight: 500;
         line-height: 130%;
+        transition: color 0.3s ease, color 0.3s ease;
+        
+        &:hover {
+          color: #92A134;
+        }
       }
     }
   }

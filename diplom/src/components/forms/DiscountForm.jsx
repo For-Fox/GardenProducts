@@ -5,6 +5,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { resetDiscountState, sendDiscountRequest } from '../../store/features/discountSlice';
 import { useEffect } from 'react';
 import { FaTimesCircle } from 'react-icons/fa';
+const savedForm = JSON.parse(localStorage.getItem("cart-form-discount")) || {
+  name: "",
+  phone: "",
+  email: "",
+};
+
 
 const DiscountForm = () => {
     const dispatch = useDispatch();
@@ -14,11 +20,19 @@ const DiscountForm = () => {
         register,
         formState: { errors, isSubmitted },
         handleSubmit,
-        reset,
+        watch
 
     } = useForm({
-        mode: "onBlur"
+        mode: "onBlur",
+        defaultValues: savedForm,
     });
+
+    useEffect(() => {
+        const subscription = watch((value) => {
+            localStorage.setItem("cart-form-discount", JSON.stringify(value));
+        });
+        return () => subscription.unsubscribe();
+    }, [watch]);
 
     const onSubmit = (data) => {
         dispatch(sendDiscountRequest(data));

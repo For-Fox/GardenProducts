@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
-import '../components/sections/Sections.scss'
+import '../components/styles/Sections.scss'
 import { NavLink } from 'react-router'
 import ProductCard from '../components/products/ProductCard'
 import { useEffect } from 'react'

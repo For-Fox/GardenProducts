@@ -1,24 +1,24 @@
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import ProductCard from "../components/products/ProductCard";
-import '../components/sections/Sections.scss'
-import NavigationHistory from "../components/sections/NavigationHistory";
+import '../components/styles/Sections.scss'
+import NavigationHistory from "../components/navigationHistory/NavigationHistory";
 import ProductsFilter from "../components/ProductsFilter/ProductsFilter";
 import { fetchProducts } from "../store/features/productsSlice";
 
 
 const CategoryProduct = () => {
     const dispatch = useDispatch();
-    const { products, loading, error} = useSelector((state) => state.products);
+    const { products, loading, error } = useSelector((state) => state.products);
     const [datas, setDatas] = useState(products)
 
     const onSortProducts = (type) => {
 
-  // функция, которая оставляет только продукты со скидкой
-  const getDiscountProducts = () => {
-    return [...products]
-      .filter((product) => product.discont_price !== null)
-  }
+        // функция, которая оставляет только продукты со скидкой
+        const getDiscountProducts = () => {
+            return [...products]
+                .filter((product) => product.discont_price !== null)
+        }
 
         const newDats = [...datas].sort((a, b) => {
             switch (type) {
@@ -48,7 +48,7 @@ const CategoryProduct = () => {
         const newDatas = products.filter((elem) => {
             const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price;
 
-            const isDiscount = elem.discont_price 
+            const isDiscount = elem.discont_price
 
 
             return isPrice && isDiscount

@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { AiOutlineHeart } from "react-icons/ai";
-import NavigationHistory from "../../components/sections/NavigationHistory";
+import NavigationHistory from "../../components/navigationHistory/NavigationHistory";
 import "./ProductPage.scss";
 
 const ProductPage = () => {

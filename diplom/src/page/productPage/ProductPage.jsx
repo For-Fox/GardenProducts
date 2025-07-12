@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { AiOutlineHeart } from "react-icons/ai";
-import NavigationHistory from "../../components/navigationHistory/NavigationHistory";
+import NavigationHistory from "../../components/sections/NavigationHistory";
 import "./ProductPage.scss";
 
 const ProductPage = () => {
@@ -25,63 +25,53 @@ const ProductPage = () => {
   const imageUrl = `${import.meta.env.APP_API_URL}${product.image}`;
 
   const history = [
-    {
-      text: "Main page",
-      to: "/"
-    },
-    {
-      text: "All products",
-      to: "/products"
-    },
-    {
-      text: product?.title || "Product details"
-    }
+    { text: "Main page", to: "/" },
+    { text: "All products", to: "/products" },
+    { text: product?.title || "Product details" },
   ];
 
-
   return (
-    <div className="productPage container">
+    <div className="product container">
       <NavigationHistory histores={history} />
-      <div className="productPage__wrapper">
-        <div className="productPage__left">
-          <div className="productPage__image">
+
+      <div className="product__content">
+        <div className="product__image-block">
+          <div className="product__image">
             <img src={imageUrl} alt={product.title} />
           </div>
         </div>
 
-        <div className="productPage__right">
-          <div className="productPage__title-block">
-            <h1 className="productPage__title">{product.title}</h1>
-            <div className="productPage__heart">
+        <div className="product__info">
+          <div className="product__header">
+            <h1 className="product__title">{product.title}</h1>
+            <button className="product__heart">
               <AiOutlineHeart />
-            </div>
+            </button>
           </div>
 
-          <div className="productPage__price">
-            {product.discont_price ? (
-              <>
-                <span className="productPage__price-current">${product.discont_price}</span>
-                <span className="productPage__price-old">${product.price}</span>
-                <span className="productPage__percentage">-{percentage}%</span>
+          <div className="product__price">
+            <span className="product__price-current">
+              ${product.discont_price || product.price}
+            </span>
 
+            {product.discont_price && (
+              <>
+                <span className="product__price-old">${product.price}</span>
+                <span className="product__discount">-{percentage}%</span>
               </>
-            ) : (
-              <span className="productPage__price-current">${product.price}</span>
             )}
           </div>
 
-
-          <div className="productPage__controls">
-            <div className="productPage__quantity">
+          <div className="product__controls">
+            <div className="product__quantity">
               <button onClick={() => setQuantity((q) => Math.max(q - 1, 1))}>–</button>
               <span>{quantity}</span>
               <button onClick={() => setQuantity((q) => q + 1)}>+</button>
             </div>
-
-            <button className="productPage__add-to-cart">Add to cart</button>
+            <button className="product__add-button">Add to cart</button>
           </div>
 
-          <div className="productPage__description">
+          <div className="product__description">
             <h3>Description</h3>
             <p>{product.description}</p>
           </div>

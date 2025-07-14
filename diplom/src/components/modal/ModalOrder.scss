@@ -45,10 +45,40 @@
             cursor: pointer;
 
             &-icone-close {
-                width: 170%;
-                height: 170%;
-                fill: #FFFFF1
+                width: 26px;
+                height: 26px;
+                fill: #FFFFF1;
             }
         }
     }
+}
+
+@media screen and (max-width: 620px) {
+    .modal-order {
+        &__content {
+            width: calc(100% - 40px);
+            &__title {
+                font-size: clamp(26px, 7vw, 36px);
+            }
+            &__text1 {
+                font-size: 18px;
+            }
+            &__text {
+                font-size: 18px;
+            }
+            &__button {
+                top: 34px;
+                right: 34px;
+            }
+        }
+    }    
+}
+
+@media screen and (max-width: 400px) {
+    .modal-order {
+        &__content {
+            padding-top: 76px;
+            padding-bottom: 76px;
+        }
+    }    
 }

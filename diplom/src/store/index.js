@@ -36,10 +36,10 @@ const store = configureStore({
     preloadedState
 })
 
-store.subscribe(() => { // subscribe - выщывается каждый раз, когда что-то изменяется в состоянии
+store.subscribe(() => { // subscribe - вызывается каждый раз, когда что-то изменяется в состоянии
     try {
         const state = store.getState() // получаем текущее состояние
-        localStorage.setItem('cart', JSON.stringify(state.cart.cart)) // сохранение преоблазованного массива в localStorage
+        localStorage.setItem('cart', JSON.stringify(state.cart.cart)) // сохранение преобразованного массива в localStorage
         localStorage.setItem('likedProducts', JSON.stringify(state.products.likedProducts))
     } catch (error) {
         console.error('Error saving date to localStorage', error);

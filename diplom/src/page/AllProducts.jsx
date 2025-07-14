@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import ProductCard from "../components/products/ProductCard";
-import '../components/sections/Sections.scss'
-import NavigationHistory from "../components/sections/NavigationHistory";
+import '../components/styles/Sections.scss'
+import NavigationHistory from "../components/navigationHistory/NavigationHistory";
 import ProductsFilter from "../components/ProductsFilter/ProductsFilter";
 import { fetchProducts } from "../store/features/productsSlice";
 
 
 const CategoryProduct = () => {
     const dispatch = useDispatch();
-    const { products, loading, error} = useSelector((state) => state.products);
+    const { products, loading, error } = useSelector((state) => state.products);
     const [datas, setDatas] = useState(products)
 
     const onSortProducts = (type) => {

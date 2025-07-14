@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router';
-import './Sections.scss';
+import '../styles/Sections.scss';
 
 const NavigationHistory = ({histores}) => {
   return (

@@ -32,7 +32,7 @@ const ProductCard = ({ product }) => {
           alt={product.title}
           className="product-image"
         />
-        {product.discont_price && <div className='productCard__percentage'>-{Math.round(product.discont_price)}%</div>}
+        {product.discont_price && <div className='productCard__percentage'>-{Math.round(((product.price - product.discont_price) / product.price) * 100)}%</div>}
         <div className='productCard__icons'>
           <div className='productCard__icons-item'>
             <span

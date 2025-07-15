@@ -7,9 +7,9 @@ import { useEffect } from 'react';
 import { FaTimesCircle } from 'react-icons/fa';
 
 const savedForm = JSON.parse(localStorage.getItem("cart-form-discount")) || {
-  name: "",
-  phone: "",
-  email: "",
+    name: "",
+    phone: "",
+    email: "",
 };
 
 
@@ -21,8 +21,8 @@ const DiscountForm = () => {
         register,
         formState: { errors, isSubmitted },
         handleSubmit,
-        watch
-
+        watch,
+        reset
     } = useForm({
         mode: "onBlur",
         defaultValues: savedForm,
@@ -36,6 +36,11 @@ const DiscountForm = () => {
     }, [watch]);
 
     const onSubmit = (data) => {
+        reset({
+            name: "",
+            phone: "",
+            email: ""
+        })
         dispatch(sendDiscountRequest(data));
     };
 

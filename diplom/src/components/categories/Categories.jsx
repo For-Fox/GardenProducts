@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchCategories } from '../../store/features/categoriesSlice'
 import Category from './Category'
-import '../sections/Sections.scss'
+import '../styles/Sections.scss'
 import { NavLink } from 'react-router'
 
 const Categories = () => {

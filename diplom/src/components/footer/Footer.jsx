@@ -1,5 +1,4 @@
 import './Footer.scss'
-// import map from '../../png/map.png'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import MapEmbed from './MapEmbed'
 

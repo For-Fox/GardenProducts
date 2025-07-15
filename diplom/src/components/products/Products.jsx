@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import ProductCard from '../products/ProductCard'
-import '../sections/Sections.scss'
+import '../styles/Sections.scss'
 import { fetchProducts } from '../../store/features/productsSlice'
 import { NavLink } from 'react-router'
 
@@ -15,14 +15,14 @@ const Products = () => {
 
   // функция, которая фильтрует все продукты, оставля только со скидками и вибирает из них 4 случайных
   const discountProducts = useMemo(() => {
-  const discounted = products.filter(p => p.discont_price !== null)
-  const shuffled = discounted.sort(() => Math.random() - 0.5)
-  return shuffled.slice(0, 4)
-}, [products])
-  
+    const discounted = products.filter(p => p.discont_price !== null)
+    const shuffled = discounted.sort(() => Math.random() - 0.5)
+    return shuffled.slice(0, 4)
+  }, [products])
+
   if (loading || !products) return <p>Loading...</p>;
   if (error) return <p>Error: {error.message}</p>;
-    
+
   return (
     <div className='container'>
       <div className='section'>
@@ -35,7 +35,7 @@ const Products = () => {
         </div>
         <div className='section__list'>
           {discountProducts && discountProducts.map((product) => (
-              <ProductCard product={product}  key={product.id}/>
+            <ProductCard product={product} key={product.id} />
           ))}
         </div>
       </div>

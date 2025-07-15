@@ -1,44 +1,68 @@
+.discount {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
 .discount-banner {
     max-width: 1360px;
-    margin: 0 auto;
+    width: 100%;
+    margin: 0 32px;
     background: linear-gradient(80.46deg, #87933D -0.68%, #55610B 66.66%);
     border-radius: 16px;
+    padding: 32px;
+    overflow: hidden;
 
     &__title {
         font-family: "Montserrat", sans-serif;
         font-weight: 700;
         font-size: 70px;
+        letter-spacing: -0.2px;
         line-height: 110%;
         text-align: center;
         color: #FFFFFF;
-        padding-top: 32px;
-        padding-bottom: 16px;
+        padding-bottom: 56px;
     }
 
     &__content {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    &__images {
         display: flex;
-        justify-content: end;
-
-        &__images img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-            margin-left: auto;
-            margin-right: auto;
-        }
+        justify-content: flex-end;
     }
+
+    // &__images {
+    //     display: flex;
+    //     justify-content: end;
+
+    //     &__images img {
+    //         width: 100%;
+    //         height: auto;
+    //         display: block;
+    //         object-fit: cover;
+    //         margin-left: auto;
+    //         margin-right: auto;
+    //     }
+    // }
 
     &__form {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
+        max-width: 516px;
+        width: 100%;
+        position: relative;
+
+        &-img {
+            position: absolute;
+            left: 0;
+            transform: translateX(-105%);
+            bottom: -32px;
+        }
+
+        .error-content {
+            // background-color: yellow;
+            height: 31px;
+        }
 
         .discount-banner__inputs {
             width: 100%;
@@ -47,7 +71,7 @@
             gap: 16px;
 
             input {
-                max-width: 516px;
+                // max-width: 516px;
                 padding: 16px 32px;
                 border-radius: 5px;
                 border: 2px solid #FFFFFF;
@@ -65,9 +89,9 @@
                 }
 
                 &:active {
-                transform: scale(0.97);
-                box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-            }
+                    transform: scale(0.97);
+                    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+                }
 
                 &:focus {
                     border-color: #aaffaa;
@@ -132,12 +156,12 @@
 
         .discount-banner__button {
             display: flex;
-            margin-top: 32px;
+            margin-top: 12px;
             width: 100%;
         }
 
         button {
-            max-width: 516px;
+            // max-width: 516px;
             width: 100%;
             padding: 16px 32px;
             border-radius: 5px;
@@ -161,6 +185,102 @@
                 transform: scale(0.97);
                 background-color: #e6e6c8;
                 box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2); // Внутреннее затемнение
+            }
+        }
+    }
+}
+
+
+@media screen and (max-width : 1000px) {
+    .discount-banner {
+        &__title {
+            font-size: clamp(56px, 6vw, 64px);
+        }
+
+        &__form {
+            max-width: 450px;
+
+            &-img {
+                max-width: 602px;
+            }
+
+        }
+    }
+}
+
+@media screen and (max-width : 768px) {
+    .discount-banner {
+        &__title {
+            padding-bottom: 24px;
+        }
+
+        &__form {
+            max-width: 334px;
+
+            &-img {
+                max-width: 602px;
+            }
+
+            .discount-banner__inputs {
+                .form-general-error-message {
+                    font-size: 11px;
+                }
+
+            }
+        }
+    }
+}
+
+@media screen and (max-width : 480px) {
+    .discount-banner {
+
+        &__title {
+            font-size: 48px;
+        }
+
+        &__form {
+            &-img {
+                width:100%;
+                position: relative;
+                transform: translate(0);
+            }
+
+            button {
+                font-size: 18px;
+            }
+
+            max-width: 100%;
+
+            .discount-banner__inputs {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+
+                input {
+                    padding: 10px 20px;
+                    font-size: 18px;
+
+                    &::placeholder {
+                        font-size: 18px;
+                    }
+
+
+                }
+
+                .form-error-message {}
+
+                .success-message {}
+
+                .api-error-message {}
+
+                .input-error {}
+
+
+            }
+
+            &-img {
+                max-width: 602px;
             }
         }
     }

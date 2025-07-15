@@ -23,7 +23,6 @@ const ProductCard = ({ product }) => {
     dispatch(addProductsToCart(product))
   }
 
-
   return (
   <Link to={`/product/${product.id}`} className="productCard">
     <div className="productCard">

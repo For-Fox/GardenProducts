@@ -15,10 +15,10 @@ const CategoryProduct = () => {
     const onSortProducts = (type) => {
 
         // функция, которая оставляет только продукты со скидкой
-        const getDiscountProducts = () => {
-            return [...products]
-                .filter((product) => product.discont_price !== null)
-        }
+        // const getDiscountProducts = () => {
+        //     return [...products]
+        //         .filter((product) => product.discont_price !== null)
+        // }
 
         const newDats = [...datas].sort((a, b) => {
             switch (type) {
@@ -32,7 +32,6 @@ const CategoryProduct = () => {
                     return 0
             }
         })
-
         setDatas(newDats)
     }
 
@@ -49,7 +48,6 @@ const CategoryProduct = () => {
             const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price;
 
             const isDiscount = elem.discont_price
-
 
             return isPrice && isDiscount
         })
@@ -68,11 +66,9 @@ const CategoryProduct = () => {
         }
     ]
 
-
-
     useEffect(() => {
         dispatch(fetchProducts())
-    }, [])
+    }, [dispatch])
 
     return (
         <div className="container">
@@ -94,7 +90,6 @@ const CategoryProduct = () => {
                 </div>
             </div>
         </div>
-
     )
 }
 

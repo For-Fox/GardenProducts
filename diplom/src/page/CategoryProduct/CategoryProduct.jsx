@@ -12,7 +12,6 @@ const CategoryProduct = () => {
     const dispatch = useDispatch();
     const { categoryId } = useParams()
     const { products, loading, error, category } = useSelector((state) => state.productsCategory);
-    const [datas, setDatas] = useState(products)
 
     console.log(datas)
     const onSortProducts = (type) => {

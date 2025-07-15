@@ -1,16 +1,27 @@
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import ProductCard from "../components/products/ProductCard";
 import '../components/styles/Sections.scss'
+import { fetchProducts } from "../store/features/productsSlice";
+import ProductCard from "../components/products/ProductCard";
 import NavigationHistory from "../components/navigationHistory/NavigationHistory";
 import ProductsFilter from "../components/ProductsFilter/ProductsFilter";
-import { fetchProducts } from "../store/features/productsSlice";
+import Sceleton from "../components/sceleton/Sceleton";
 
 
-const CategoryProduct = () => {
+const Allproducts = () => {
     const dispatch = useDispatch();
-    const { products, loading, error } = useSelector((state) => state.products);
+    const { products, loading } = useSelector((state) => state.products);
+    // const { products, loading: realoading } = useSelector((state) => state.products);
+    // const loading = true
     const [datas, setDatas] = useState(products)
+
+    useEffect(() => {
+        setDatas(products)
+    }, [products]);
+
+    useEffect(() => {
+        dispatch(fetchProducts())
+    }, [dispatch])
 
     const onSortProducts = (type) => {
 
@@ -18,22 +29,18 @@ const CategoryProduct = () => {
             switch (type) {
                 case 'low': return b.price - a.price;
                 case 'hight': return a.price - b.price;
-                case 'a-z':
+                case 'a-z': {
                     const aText = a.title.toLowerCase()
                     const bText = b.title.toLowerCase()
                     if (aText > bText) return 1;
                     if (aText < bText) return -1;
                     return 0
+                }
             }
         })
 
         setDatas(newDats)
     }
-
-    useEffect(() => {
-        setDatas(products)
-    }, [products]);
-
 
     const filterProducts = (filterInfo) => {
         if (filterInfo.from.trim() === '') filterInfo.from = 0
@@ -43,7 +50,6 @@ const CategoryProduct = () => {
             const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price;
 
             const isDiscount = filterInfo.isDiscount ? elem.discont_price : true
-
 
             return isPrice && isDiscount
         })
@@ -63,11 +69,6 @@ const CategoryProduct = () => {
     ]
 
 
-
-    useEffect(() => {
-        dispatch(fetchProducts())
-    }, [])
-
     return (
         <div className="container">
             <div className="section">
@@ -77,20 +78,19 @@ const CategoryProduct = () => {
                 </div>
                 <ProductsFilter filterProducts={filterProducts} onSortProducts={onSortProducts} />
 
-                <div>
+                <div className="section__list">
                     {loading
-                        ? <div>Loading...</div>
-                        : <div className="section__list">
-                            {datas.map((elem) => {
-                                return <ProductCard product={elem} key={elem.id} />
-                            })}
-                        </div>}
+                        ? Array.from({ length: 12 }).map((_, i) => (
+                            <Sceleton key={i} />
+                        ))
+                        : datas.map((elem) => {
+                            return <ProductCard product={elem} key={elem.id} />
+                        })
+                    }
                 </div>
             </div>
         </div>
-
     )
 }
 
-export default CategoryProduct
-
+export default Allproducts

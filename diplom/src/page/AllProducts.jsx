@@ -66,7 +66,7 @@ const CategoryProduct = () => {
 
     useEffect(() => {
         dispatch(fetchProducts())
-    }, [])
+    }, [dispatch])
 
     return (
         <div className="container">

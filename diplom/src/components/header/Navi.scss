@@ -9,12 +9,13 @@
 
   &__container__mode.dark {
     background: rgb(255, 255, 255);
-      
-    &-boll {
+
+    .navi__container__mode-boll {
       left: 30px;
       background: rgb(139, 139, 139);
     }
   }
+  
 
   &__container__mode {
     width: 60px;
@@ -86,7 +87,6 @@
       font-size: 16px;
       font-weight: 500;
       line-height: 126%;
-      margin-left: 32px;
     }
 
     .navi__menu {
@@ -303,4 +303,5 @@
     }
   }
 }
+
 

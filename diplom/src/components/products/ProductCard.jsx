@@ -2,8 +2,10 @@ import './Products.scss'
 import { useDispatch, useSelector } from 'react-redux';
 import { getLikedProducts } from '../../store/features/productsSlice';
 import { addProductsToCart } from '../../store/features/cartSlice';
-import { HiMiniShoppingBag, HiOutlineShoppingBag, HiOutlineHeart, HiMiniHeart } from "react-icons/hi2";
+import { HiOutlineHeart, HiMiniHeart } from "react-icons/hi2";
 import { Link } from 'react-router'
+import { HiShoppingBag, HiOutlineShoppingBag } from "react-icons/hi";
+
 
 const ProductCard = ({ product }) => {
   const dispatch = useDispatch()
@@ -59,7 +61,7 @@ const ProductCard = ({ product }) => {
             <span
               className={`productCard__icons-hoppingBag-fill ${isInCart ? 'liked' : ''}`}
               onClick={handleAddToCart}>
-              <HiMiniShoppingBag />
+              <HiShoppingBag />
             </span>
             <span className={`productCard__icons-hoppingBag-stroke ${isInCart ? 'hidden' : ''}`}>
               <HiOutlineShoppingBag />

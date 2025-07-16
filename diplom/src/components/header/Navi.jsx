@@ -5,7 +5,8 @@ import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import { AiOutlineMoon } from 'react-icons/ai';
 import { PiSun } from 'react-icons/pi';
-import { HiMiniShoppingBag, HiMiniHeart } from "react-icons/hi2";
+import { HiMiniHeart } from "react-icons/hi2";
+import { HiOutlineShoppingBag } from "react-icons/hi";
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -67,7 +68,7 @@ const Navi = () => {
 
                     <span className="navi__right-icon">
                         <NavLink to="/cart" className="navi__icon-link">
-                            <HiMiniShoppingBag />
+                            <HiOutlineShoppingBag />
                         </NavLink>
                         <span className="navi__right-icon-count">{cart.length}</span>
                     </span>

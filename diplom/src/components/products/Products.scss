@@ -7,7 +7,7 @@
 
 
     &__image {
-        width: 100%; 
+        width: 100%;
         position: relative;
         padding-top: 111%;
         overflow: hidden;
@@ -52,8 +52,8 @@
 
         &-item {
             position: relative;
-            width: 48px;
-            height: 48px;
+            width: 47px;
+            height: 47px;
         }
 
         &-heart-fill,
@@ -73,10 +73,10 @@
             cursor: pointer;
             transition: color 0.3s ease; // цвет меняется не сразу, а плавно
 
-            // эффект при наведении 
-            // &:hover {
-            //     color: #000000;
-            // }
+            //эффект при наведении 
+            &:hover {
+                color: #000000;
+            }
 
             // эффект при нажатии
             &.liked {

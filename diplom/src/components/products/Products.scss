@@ -1,14 +1,16 @@
 .productCard {
-    max-width: 316px;
+    width: 100%;
     border: 1px solid #DDDDDD;
     border-radius: 12px;
     overflow: hidden;
+    min-height: 400px;
 
 
     &__image {
-        width: 100%; // Занимает всю доступную ширину
-        aspect-ratio: 158 / 175; // Соотношение сторон
+        width: 100%;
         position: relative;
+        padding-top: 111%;
+        overflow: hidden;
     }
 
     img {
@@ -16,6 +18,9 @@
         height: 100%;
         border-bottom: 1px solid rgb(221, 221, 221);
         object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
     }
 
     &__percentage {
@@ -47,8 +52,8 @@
 
         &-item {
             position: relative;
-            width: 48px;
-            height: 48px;
+            width: 47px;
+            height: 47px;
         }
 
         &-heart-fill,
@@ -68,6 +73,12 @@
             cursor: pointer;
             transition: color 0.3s ease; // цвет меняется не сразу, а плавно
 
+            //эффект при наведении 
+            &:hover {
+                color: #000000;
+            }
+
+            // эффект при нажатии
             &.liked {
                 color: #92A134;
             }
@@ -125,7 +136,7 @@
 
 @keyframes fadeIn {
     to {
-        opacity: 1; // жлемент появляется
+        opacity: 1; // элемент появляется
         transform: translateY(0);
     }
 }

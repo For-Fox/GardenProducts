@@ -1,12 +1,12 @@
 import './Navi.scss';
 import logo from '../../assets/logo.png';
-import { CiHeart } from "react-icons/ci";
-import { RiShoppingBagLine } from 'react-icons/ri';
 import { NavLink } from 'react-router';
 import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import { AiOutlineMoon } from 'react-icons/ai';
 import { PiSun } from 'react-icons/pi';
+import { HiMiniHeart } from "react-icons/hi2";
+import { HiOutlineShoppingBag } from "react-icons/hi";
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -61,14 +61,14 @@ const Navi = () => {
                 <div className="navi__right">
                     <span className="navi__right-icon">
                         <NavLink to="/products/likedProducts">
-                            <CiHeart />
+                            <HiMiniHeart />
                         </NavLink>
                         <span className="navi__right-icon-count">{likedProducts.length}</span>
                     </span>
 
                     <span className="navi__right-icon">
                         <NavLink to="/cart" className="navi__icon-link">
-                            <RiShoppingBagLine />
+                            <HiOutlineShoppingBag />
                         </NavLink>
                         <span className="navi__right-icon-count">{cart.length}</span>
                     </span>

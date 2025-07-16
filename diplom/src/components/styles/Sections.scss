@@ -98,15 +98,56 @@
 
         &__list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
             gap: 32px;
 
+            @media screen and (min-width: 1440px) {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            @media screen and (max-width: 1439px) and (min-width: 1001px) {
+                grid-template-columns: repeat(4, 1fr); 
+            }
+
+            @media screen and (max-width: 1000px) and (min-width: 769px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media screen and (max-width: 768px) and (min-width: 481px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media screen and (max-width: 480px) {
+                grid-template-columns: repeat(1, 1fr);
+            }
         }
 
         &__list-five {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
             gap: 32px;
+
+            @media screen and (min-width: 1440px) {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            @media screen and (max-width: 1439px) and (min-width: 1001px) {
+                grid-template-columns: repeat(5, 1fr); 
+            }
+
+            @media screen and (max-width: 1000px) and (min-width: 769px) {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            @media screen and (max-width: 768px) and (min-width: 481px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media screen and (max-width: 480px) {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        &__no-liked-products {
+            font-size: 50px;
         }
     }
 }
@@ -167,8 +208,8 @@
             margin-bottom: 138px;
 
             &__linie-wrapper {
-            position: static;
-        }
+                position: static;
+            }
 
             &__title {
                 align-items: flex-start;

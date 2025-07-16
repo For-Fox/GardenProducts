@@ -11,8 +11,6 @@ import Sceleton from "../components/sceleton/Sceleton";
 const Allproducts = () => {
     const dispatch = useDispatch();
     const { products, loading } = useSelector((state) => state.products);
-    // const { products, loading: realoading } = useSelector((state) => state.products);
-    // const loading = true
     const [datas, setDatas] = useState(products)
 
     useEffect(() => {
@@ -58,14 +56,8 @@ const Allproducts = () => {
 
 
     const history = [
-        {
-            text: "Main page",
-            to: '/'
-        },
-        {
-            text: "All products",
-            to: '/products'
-        }
+        { text: "Main page", to: '/' },
+        { text: "All products", to: '/products' }
     ]
 
 
@@ -77,7 +69,6 @@ const Allproducts = () => {
                     <h2>All products</h2>
                 </div>
                 <ProductsFilter filterProducts={filterProducts} onSortProducts={onSortProducts} />
-
                 <div className="section__list">
                     {loading
                         ? Array.from({ length: 12 }).map((_, i) => (

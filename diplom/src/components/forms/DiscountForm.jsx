@@ -44,29 +44,6 @@ const DiscountForm = () => {
         dispatch(sendDiscountRequest(data));
     };
 
-    // useEffect(() => {
-    //     let timer;
-    //     let errorTimer;
-
-    //     if (success) {
-    //         timer = setTimeout(() => {
-    //             dispatch(resetDiscountState());
-    //             reset();
-    //         }, 3000);
-    //     }
-
-    //     if (error) {
-    //         errorTimer = setTimeout(() => {
-    //             dispatch(resetDiscountState());
-    //         }, 5000);
-    //     }
-
-    //     return () => {
-    //         clearTimeout(timer);
-    //         clearTimeout(errorTimer);
-    //     };
-    // }, [success, error, dispatch, reset])
-
 
     const formValidationErrors = Object.values(errors).map(err => err.message);
     const hasFormValidationErrors = formValidationErrors.length > 0;
@@ -80,9 +57,6 @@ const DiscountForm = () => {
 
                 <div className='discount-banner__content'>
 
-                    {/* <div className='discount-banner__images'>
-                    <img src={discountImage} alt="discountImage" />
-                </div> */}
 
                     <form className='discount-banner__form' onSubmit={handleSubmit(onSubmit)}>
 
@@ -134,7 +108,6 @@ const DiscountForm = () => {
 
                             <div className='error-content'>
 
-
                                 {hasFormValidationErrors && isSubmitted && !loading && !success && !error && (
                                     <p className="form-general-error-message error-box">
                                         {FaTimesCircle && <FaTimesCircle size={16} color="#dc3545" />}
@@ -160,7 +133,9 @@ const DiscountForm = () => {
 
             </div>
         </div>
+
     )
 }
 
 export default DiscountForm
+

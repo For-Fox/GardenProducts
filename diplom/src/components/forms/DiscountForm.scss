@@ -29,20 +29,6 @@
         justify-content: flex-end;
     }
 
-    // &__images {
-    //     display: flex;
-    //     justify-content: end;
-
-    //     &__images img {
-    //         width: 100%;
-    //         height: auto;
-    //         display: block;
-    //         object-fit: cover;
-    //         margin-left: auto;
-    //         margin-right: auto;
-    //     }
-    // }
-
     &__form {
         display: flex;
         flex-direction: column;
@@ -60,7 +46,6 @@
         }
 
         .error-content {
-            // background-color: yellow;
             height: 31px;
         }
 
@@ -71,7 +56,6 @@
             gap: 16px;
 
             input {
-                // max-width: 516px;
                 padding: 16px 32px;
                 border-radius: 5px;
                 border: 2px solid #FFFFFF;
@@ -147,7 +131,7 @@
             }
         }
 
-        .discount-banner__button.success {
+        &__button.success {
             button {
                 background-color: rgb(242, 246, 211);
                 color: rgb(146, 162, 52);
@@ -161,7 +145,6 @@
         }
 
         button {
-            // max-width: 516px;
             width: 100%;
             padding: 16px 32px;
             border-radius: 5px;
@@ -203,7 +186,6 @@
             &-img {
                 max-width: 602px;
             }
-
         }
     }
 }
@@ -221,7 +203,7 @@
                 max-width: 602px;
             }
 
-            .discount-banner__inputs {
+            &__inputs {
                 .form-general-error-message {
                     font-size: 11px;
                 }
@@ -251,7 +233,7 @@
 
             max-width: 100%;
 
-            .discount-banner__inputs {
+            &__inputs {
                 width: 100%;
                 display: flex;
                 flex-direction: column;
@@ -264,19 +246,7 @@
                     &::placeholder {
                         font-size: 18px;
                     }
-
-
                 }
-
-                .form-error-message {}
-
-                .success-message {}
-
-                .api-error-message {}
-
-                .input-error {}
-
-
             }
 
             &-img {

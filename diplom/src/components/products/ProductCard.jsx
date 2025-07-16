@@ -24,41 +24,45 @@ const ProductCard = ({ product }) => {
   }
 
   return (
-  <Link to={`/product/${product.id}`} className="productCard">
-    <div className="productCard">
-      <div className="productCard__image">
-        <img
-          src={`${import.meta.env.APP_API_URL}${product.image}`}
-          alt={product.title}
-          className="product-image"
-        />
-        {product.discont_price && <div className='productCard__percentage'>-{Math.round(((product.price - product.discont_price) / product.price) * 100)}%</div>}
-        <div className='productCard__icons'>
-          <div className='productCard__icons-item'>
-            <span
-              className={`productCard__icons-heart-fill ${isLiked ? 'liked' : ''}`}
-              onClick={handleLikedProducts}><AiFillHeart />
-            </span>
-            <span className={`productCard__icons-heart-stroke ${isLiked ? 'hidden' : ''}`}><AiOutlineHeart /></span>
+    <Link to={`/product/${product.id}`} className="productCard">
+      <div className="productCard">
+        <div className="productCard__image">
+          <img
+            src={`${import.meta.env.APP_API_URL}${product.image}`}
+            alt={product.title}
+            className="product-image"
+          />
+          {product.discont_price && <div className='productCard__percentage'>-{Math.round(((product.price - product.discont_price) / product.price) * 100)}%</div>}
+          <div className='productCard__icons'>
+            <div className='productCard__icons-item'>
+              <span
+                className={`productCard__icons-heart-fill ${isLiked ? 'liked' : ''}`}
+                onClick={handleLikedProducts}><AiFillHeart />
+              </span>
+              <span className={`productCard__icons-heart-stroke ${isLiked ? 'hidden' : ''}`}><AiOutlineHeart /></span>
+            </div>
+            <div className='productCard__icons-item'>
+              <span
+                className={`productCard__icons-hoppingBag-fill ${isInCart ? 'liked' : ''}`}
+                onClick={handleAddToCart}
+              >
+                <RiShoppingBagFill />
+              </span>
+              <span className={`productCard__icons-hoppingBag-stroke ${isInCart ? 'hidden' : ''}`}>
+                <RiShoppingBagLine />
+              </span>
+            </div>
           </div>
-          <div className='productCard__icons-item'>
-            <span
-              className={`productCard__icons-hoppingBag-fill ${isInCart ? 'liked' : ''}`}
-              onClick={handleAddToCart}
-            ><RiShoppingBagFill /></span>
-            <span className={`productCard__icons-hoppingBag-stroke ${isInCart ? 'hidden' : ''}`}><RiShoppingBagLine /></span>
+        </div>
+        <div className='productCard__info'>
+          <div className="productCard__title">{product.title}</div>
+          <div className='productCard__price'>
+            <span className='productCard__price-norm'>${product.discont_price || product.price}</span>
+            {product.discont_price && <span className='productCard__price-discount'> ${product.price}</span>}
           </div>
         </div>
       </div>
-      <div className='productCard__info'>
-        <div className="productCard__title">{product.title}</div>
-        <div className='productCard__price'>
-          <span className='productCard__price-norm'>${product.discont_price || product.price}</span>
-          {product.discont_price && <span className='productCard__price-discount'> ${product.price}</span>}
-        </div>
-      </div>
-      </div>
-  </Link>
+    </Link>
   )
 }
 

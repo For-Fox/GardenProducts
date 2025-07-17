@@ -1,7 +1,6 @@
 import { useParams } from "react-router";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
-import { AiOutlineHeart } from "react-icons/ai";
 import NavigationHistory from "../../components/sections/NavigationHistory";
 import "./ProductPage.scss";
 
@@ -10,6 +9,8 @@ const ProductPage = () => {
   const products = useSelector((state) => state.products.products);
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
+  const [isMore, setIsMore] = useState(false);
+  const [isImageOpen, setIsImageOpen] = useState(false);
 
   useEffect(() => {
     const found = products.find((p) => p.id === +id);
@@ -30,23 +31,30 @@ const ProductPage = () => {
     { text: product?.title || "Product details" },
   ];
 
+  const getMoreText = (text, length) => {
+    return text.slice(0, length);
+  };
+
   return (
     <div className="product container">
-      <NavigationHistory histores={history} />
+      <div className="product__container">
+        <NavigationHistory histores={history} />
+      </div>
 
       <div className="product__content">
         <div className="product__image-block">
           <div className="product__image">
-            <img src={imageUrl} alt={product.title} />
+            <img
+              src={imageUrl}
+              alt={product.title}
+              onClick={() => setIsImageOpen(true)}
+            />
           </div>
         </div>
 
         <div className="product__info">
           <div className="product__header">
             <h1 className="product__title">{product.title}</h1>
-            <button className="product__heart">
-              <AiOutlineHeart />
-            </button>
           </div>
 
           <div className="product__price">
@@ -71,12 +79,35 @@ const ProductPage = () => {
             <button className="product__add-button">Add to cart</button>
           </div>
 
-          <div className="product__description">
+          <div className={`product__description ${isMore ? "expanded" : ""}`}>
             <h3>Description</h3>
-            <p>{product.description}</p>
+            <p>
+              {isMore
+                ? product.description
+                : `${getMoreText(product.description, 200)}...`}
+            </p>
+
+            {product.description.length > 100 && (
+              <button
+                className="product__read-more"
+                onClick={() => setIsMore(!isMore)}
+              >
+                {isMore ? "Hide description" : "Read more"}
+              </button>
+            )}
           </div>
         </div>
       </div>
+
+      {isImageOpen && (
+        <div className="product__modal" onClick={() => setIsImageOpen(false)}>
+          <img
+            src={imageUrl}
+            alt={product.title}
+            className="product__modal-image"
+          />
+        </div>
+      )}
     </div>
   );
 };

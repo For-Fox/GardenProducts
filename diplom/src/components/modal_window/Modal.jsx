@@ -1,14 +1,17 @@
-import './Modal.scss'
-const Modal = ({ isOpen, onClose, product }) => {
-    
-  return (
-    <div className='modal-container'>
-      <h2>50% discount on product of the day!</h2>
-      <span></span>
-      <div className="modal-window"></div>
-      <button>Add to cart</button>
-    </div>
-  )
-}
+import './Modal.scss';
 
-export default Modal
+
+
+const Modal = ({ isOpen, children }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="modal-overlay">
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default Modal; 

@@ -2,24 +2,66 @@ import './Navi.scss';
 import logo from '../../assets/logo.png';
 import { CiHeart } from "react-icons/ci";
 import { RiShoppingBagLine } from 'react-icons/ri';
-import { NavLink } from 'react-router';
-import { useSelector } from 'react-redux';
+import { NavLink } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { useState } from 'react';
 import Modal from '../modal_window/Modal';
+import { addProductsToCart } from '../../store/features/cartSlice';
+import { IoClose } from 'react-icons/io5';
+import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai';
+
+
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)
     const { products, likedProducts } = useSelector(state => state.products)
     const { cart } = useSelector(state => state.cart)
 
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [randomProduct, setRandomProduct] = useState(null);
+    const dispatch = useDispatch();
+
+    const [isFavorite, setIsFavorite] = useState(false);
+    const handleFavoriteClick = () => {
+        setIsFavorite(!isFavorite);
+    };
+
+
     const [isTheme, setIsTheme] = useState(false);
     const handlerTheme = () => {
         setIsTheme(!isTheme)
-    }
+    };
 
     const toggleBurgerMenu = () => {
         setIsOpen(!isOpen);
     };
+
+    //открытие модалки с рандомным товаром
+    const handleOpenModal = () => {
+        if (products.length === 0) return;
+
+        const randomIndex = Math.floor(Math.random() * products.length);
+
+        setRandomProduct(products[randomIndex]);
+        setIsModalOpen(true);
+    };
+
+    //добавление товара в корзину
+    const handleAddToCart = () => {
+    if (!randomProduct) return;
+
+    const productWithDiscount = {
+        ...randomProduct,
+        ...(randomProduct.discount && {
+            discont_price: parseFloat((randomProduct.price * 0.5).toFixed(2)),
+            price: parseFloat(randomProduct.price.toFixed(2))
+        })
+    };
+
+    dispatch(addProductsToCart(productWithDiscount));
+    setIsModalOpen(false);
+};
+
 
     return (
         <div className="navi">
@@ -51,7 +93,7 @@ const Navi = () => {
                 </div>
 
                 <div className="navi__center">
-                    <div className="navi__promo">1 day discount!</div>
+                    <div className="navi__promo" onClick={handleOpenModal}>1 day discount!</div>
                     <nav className="navi__menu">
                         <ul className="navi__menu-list">
                             <li className="navi__menu-item">
@@ -93,6 +135,54 @@ const Navi = () => {
                     <div className="navi__burger-line"></div>
                 </div>
 
+                <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
+                    {randomProduct && (
+                        <div className="discount-modal">
+                            <div className="discount-title-container">
+                                <h2 className="discount-title">50% discount on product of the day!</h2>
+                                <button className="modal-close-btn" onClick={() => setIsModalOpen(false)}>
+                                    <IoClose />
+                                </button>
+                            </div>
+
+
+                            <div className='product-container'>
+                                <div className="product-image-container">
+                                    <img
+                                        src={`${import.meta.env.APP_API_URL}${randomProduct.image}`}
+                                        alt={randomProduct.title}
+                                        className="product-image"
+                                    />
+                                    <div className="discount-badge">-50%</div>
+                                    <div className="like-btn" onClick={handleFavoriteClick}>
+                                        {isFavorite ? <AiFillHeart className='like-icon' /> : <AiOutlineHeart className='like-icon' />}
+                                    </div>
+                                </div>
+                                <hr className='product-divider' />
+                                <div className="product-info">
+                                    <h3 className="product-name">{randomProduct.title}</h3>
+
+                                    <div className="price-wrapper">
+                                        <span className="current-price">
+                                            ${(randomProduct.price * 0.5).toFixed(2)}
+                                        </span>
+                                        <span className="old-price">
+                                            ${randomProduct.price.toFixed(2)}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="addToCart-container">
+                                <button
+                                    className="add-to-cart-btn"
+                                    onClick={handleAddToCart}>
+                                    Add to cart
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </Modal>
             </div>
         </div>
     );

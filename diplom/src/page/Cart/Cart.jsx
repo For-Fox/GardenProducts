@@ -68,6 +68,8 @@ const Cart = () => {
     return acc + price * item.count;
   }, 0);
 
+
+
   return (
     <div className="container">
       <div className="section">

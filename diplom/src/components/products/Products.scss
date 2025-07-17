@@ -5,6 +5,11 @@
     overflow: hidden;
     min-height: 400px;
 
+    // плавная замена скелетонов на карточки при загрузке
+    opacity: 0; // элемент скрыт
+    transform: translateY(10px);
+    animation: fadeIn 0.4s ease-out forwards;
+
 
     &__image {
         width: 100%;
@@ -127,11 +132,6 @@
         color: #8B8B8B;
         text-decoration: line-through;
     }
-
-    // плавная замена скелетонов на карточки при загрузке
-    opacity: 0; // элемент скрыт
-    transform: translateY(10px);
-    animation: fadeIn 0.4s ease-out forwards;
 }
 
 @keyframes fadeIn {

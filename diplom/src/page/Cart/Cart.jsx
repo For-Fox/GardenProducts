@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { decrementCart, incrementCart, removeCart } from "../../store/features/cartSlice";
 import { NavLink } from "react-router";
-import "../../components/sections/Sections.scss";
+import "../../components/styles/Sections.scss";
 import "./Cart.scss";
 import { useEffect, useState } from "react";
 import ModalOrder from "../../components/modal/ModalOrder";
@@ -25,6 +25,7 @@ const Cart = () => {
     register,
     handleSubmit,
     watch,
+    reset,
     formState: { errors, isValid },
   } = useForm({
     defaultValues: savedForm,
@@ -40,6 +41,11 @@ const Cart = () => {
   }, [watch]);
 
   const onSubmit = (data) => {
+    reset({
+      name: "",
+      tel: "",
+      email: ""
+    })
     // Если ошибок нет, открываем модалку
     setIsOpen(true);
   };
@@ -62,6 +68,8 @@ const Cart = () => {
     return acc + price * item.count;
   }, 0);
 
+
+
   return (
     <div className="container">
       <div className="section">
@@ -78,9 +86,9 @@ const Cart = () => {
         <div className="cart">
           <div className="cart__items">
             {cartItem.length === 0 ? (
-              <div className="cart__items__shopping"> 
+              <div className="cart__items__shopping">
                 <p className="cart__items__shopping-text">Looks like you have no items in your basket currently.</p>
-              <button className="cart__items__shopping-btn">Continue Shopping</button>
+                <button className="cart__items__shopping-btn">Continue Shopping</button>
               </div>
 
             ) : (
@@ -145,7 +153,7 @@ const Cart = () => {
             )}
           </div>
 
-         {!!cartItem.length && <div className="cart__order">
+          {!!cartItem.length && <div className="cart__order">
             <div className="cart__order_details">
               <h2 className="cart__order_details-info">Order details</h2>
               <div className="cart__order_details-count">

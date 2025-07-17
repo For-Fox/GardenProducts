@@ -2,9 +2,9 @@ import { useEffect, useState } from "react"
 import { fetchProductsCategory } from "../../store/features/productsCategorySlice"
 import { useDispatch, useSelector } from "react-redux"
 import ProductCard from "../../components/products/ProductCard";
-import { NavLink, useParams } from "react-router";
-import '../../components/sections/Sections.scss'
-import NavigationHistory from "../../components/sections/NavigationHistory";
+import { useParams } from "react-router";
+import '../../components/styles/Sections.scss'
+import NavigationHistory from "../../components/navigationHistory/NavigationHistory";
 import ProductsFilter from "../../components/ProductsFilter/ProductsFilter";
 
 
@@ -12,7 +12,6 @@ const CategoryProduct = () => {
     const dispatch = useDispatch();
     const { categoryId } = useParams()
     const { products, loading, error, category } = useSelector((state) => state.productsCategory);
-    const [datas, setDatas] = useState(products)
 
     console.log(datas)
     const onSortProducts = (type) => {

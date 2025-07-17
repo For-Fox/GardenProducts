@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { decrementCart, incrementCart, removeCart } from "../../store/features/cartSlice";
 import { NavLink } from "react-router";
-import "../../components/sections/Sections.scss";
+import "../../components/styles/Sections.scss";
 import "./Cart.scss";
 import { useEffect, useState } from "react";
 import ModalOrder from "../../components/modal/ModalOrder";
@@ -25,6 +25,7 @@ const Cart = () => {
     register,
     handleSubmit,
     watch,
+    reset,
     formState: { errors, isValid },
   } = useForm({
     defaultValues: savedForm,
@@ -40,6 +41,11 @@ const Cart = () => {
   }, [watch]);
 
   const onSubmit = (data) => {
+    reset({
+      name: "",
+      tel: "",
+      email: ""
+    })
     // Если ошибок нет, открываем модалку
     setIsOpen(true);
   };
@@ -80,7 +86,11 @@ const Cart = () => {
         <div className="cart">
           <div className="cart__items">
             {cartItem.length === 0 ? (
-              <p>There are no products in the cart</p>
+              <div className="cart__items__shopping">
+                <p className="cart__items__shopping-text">Looks like you have no items in your basket currently.</p>
+                <button className="cart__items__shopping-btn">Continue Shopping</button>
+              </div>
+
             ) : (
               cartItem.map((item) => (
                 <div className="cart__productCard" key={item.id}>
@@ -127,7 +137,7 @@ const Cart = () => {
                               ${item.discont_price * item.count}
                             </span>
                             <span className="cart__info-price-norm">
-                              ${item.price * item.count}
+                              ${(item.price * item.count).toFixed(2)}
                             </span>
                           </>
                         ) : (
@@ -143,7 +153,7 @@ const Cart = () => {
             )}
           </div>
 
-          <div className="cart__order">
+          {!!cartItem.length && <div className="cart__order">
             <div className="cart__order_details">
               <h2 className="cart__order_details-info">Order details</h2>
               <div className="cart__order_details-count">
@@ -200,7 +210,7 @@ const Cart = () => {
                   },
                 })}
                 type="tel"
-                placeholder="Telephone"
+                placeholder="Phone number"
                 className={
                   "cart__order-forma-input " + (errors.tel ? "error" : "")
                 }
@@ -232,7 +242,8 @@ const Cart = () => {
                 Order {isValid + ''}
               </button>
             </form>
-          </div>
+          </div>}
+
         </div>
       </div>
 

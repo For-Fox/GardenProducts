@@ -2,8 +2,7 @@
     display: flex;
     padding-bottom: 40px;
     gap: 40px;
-        padding-top: 1px;
-
+    padding-top: 1px;
 
     &__priceRange {
         display: flex;
@@ -70,7 +69,6 @@
     input[type=number] {
         -moz-appearance: textfield;
         appearance: textfiled;
-
     }
 
     &__sort {
@@ -83,5 +81,4 @@
         padding: 0 8px 0 16px;
         height: 36px;
     }
-
 }

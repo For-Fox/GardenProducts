@@ -9,8 +9,8 @@ const NavigationHistory = ({histores}) => {
             return <div key={i}
             className='section__btn-notActive __active'>{elem.text}</div> 
             }
-            return <div key={i} className='section__btn_c'>
-            <NavLink to={elem.to}  ><div className='section__btn-notActive'>{elem.text}</div></NavLink> 
+            return <div key={i} className='section__btn_container'>
+            <NavLink to={elem.to} ><div className='section__btn-notActive'>{elem.text}</div></NavLink> 
             <div  className="section__linie-navigate"></div>
             </div>
         })}

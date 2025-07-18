@@ -8,13 +8,14 @@ const cartSlice = createSlice({
     reducers: {
         addProductsToCart: (state, action) => {
             const productInCart = state.cart.find(item => item.id === action.payload.id);
+            const quantityToAdd = action.payload.count || 1;
             if (productInCart) {
-                productInCart.count += 1;
+                productInCart.count += quantityToAdd;
             }
             else {
                 state.cart.push({
                     ...action.payload,
-                    count: 1,
+                    count: quantityToAdd,
 
                     // Сохраняем discont_price только если он был передан
                     ...(action.payload.discont_price && {

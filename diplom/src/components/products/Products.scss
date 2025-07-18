@@ -5,9 +5,14 @@
     overflow: hidden;
     min-height: 400px;
 
+<<<<<<< HEAD
+    // плавная замена скелетонов на карточки при загрузке
+    opacity: 0; // элемент скрыт
+=======
      // плавная замена скелетонов на карточки при загрузке
      // элемент скрыт
     opacity: 0; 
+>>>>>>> 5a25ef71f2c6208534105779656bc07cc75c4bd9
     transform: translateY(10px);
     animation: fadeIn 0.4s ease-out forwards;
 
@@ -78,8 +83,12 @@
             z-index: 1;
             cursor: pointer;
             transition: color 0.3s ease; // цвет меняется не сразу, а плавно
+<<<<<<< HEAD
+
+=======
             
             //эффект при наведении 
+>>>>>>> 5a25ef71f2c6208534105779656bc07cc75c4bd9
             &:hover {
                 color: #000000;
             }
@@ -131,9 +140,13 @@
         font-weight: 500;
         color: #8B8B8B;
         text-decoration: line-through;
+<<<<<<< HEAD
+    }
+=======
     };
 
    
+>>>>>>> 5a25ef71f2c6208534105779656bc07cc75c4bd9
 }
 
 @keyframes fadeIn {

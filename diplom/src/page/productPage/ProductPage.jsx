@@ -1,21 +1,39 @@
 import { useParams } from "react-router";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import NavigationHistory from "../../components/navigationHistory/NavigationHistory";
 import "./ProductPage.scss";
+import { fetchCategories } from "../../store/features/categoriesSlice";
+import { addProductsToCart } from "../../store/features/cartSlice";
+import { getLikedProducts } from "../../store/features/productsSlice";
+import { HiMiniHeart, HiOutlineHeart } from "react-icons/hi2";
 
 const ProductPage = () => {
+  const dispatch = useDispatch();
   const { id } = useParams();
   const products = useSelector((state) => state.products.products);
+  const { categories } = useSelector((state) => state.categories)
+  const cartItem = useSelector(state => state.cart.cart)
+  const { likedProducts } = useSelector(state => state.products)
   const [product, setProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [isMore, setIsMore] = useState(false);
   const [isImageOpen, setIsImageOpen] = useState(false);
+  const category = product && categories.find(cat => cat.id === product.categoryId);
+  const isInCart = product && cartItem.find(item => item.id === product.id) !== undefined;
+  const isLiked = product && likedProducts.includes(product.id)
+
 
   useEffect(() => {
     const found = products.find((p) => p.id === +id);
     if (found) setProduct(found);
   }, [products, id]);
+
+  useEffect(() => {
+    if (categories.length === 0) {
+      dispatch(fetchCategories());
+    }
+  }, [dispatch, categories]);
 
   if (!product) return <div>Loading...</div>;
 
@@ -28,12 +46,21 @@ const ProductPage = () => {
   const history = [
     { text: "Main page", to: "/" },
     { text: "All products", to: "/products" },
+    { text: category?.title || "Category", to: `/categoriesProduct/${product.categoryId}` },
     { text: product?.title || "Product details" },
   ];
 
   const getMoreText = (text, length) => {
     return text.slice(0, length);
   };
+
+  const handleAddToCart = () => {
+    dispatch(addProductsToCart({ ...product, count: quantity }))
+  }
+
+  const handleLikedProducts = () => {
+    dispatch(getLikedProducts(product.id))
+  }
 
   return (
     <div className="product container">
@@ -55,6 +82,18 @@ const ProductPage = () => {
         <div className="product__info">
           <div className="product__header">
             <h1 className="product__title">{product.title}</h1>
+        <div className='product__icons'>
+          <div className='product__icons-item'>
+            <span
+              className={`product__icons-heart-fill ${isLiked ? 'liked' : ''}`}
+              onClick={handleLikedProducts}>
+              <HiMiniHeart />
+            </span>
+            <span className={`product__icons-heart-stroke ${isLiked ? 'hidden' : ''}`}>
+              <HiOutlineHeart />
+            </span>
+          </div>
+        </div>
           </div>
 
           <div className="product__price">
@@ -76,7 +115,7 @@ const ProductPage = () => {
               <span>{quantity}</span>
               <button onClick={() => setQuantity((q) => q + 1)}>+</button>
             </div>
-            <button className="product__add-button">Add to cart</button>
+            <button className={`product__add-button ${isInCart ? 'addeded' : ''}`} onClick={handleAddToCart}>{isInCart ? 'Added' : 'Add to cart'}</button>
           </div>
 
           <div className={`product__description ${isMore ? "expanded" : ""}`}>

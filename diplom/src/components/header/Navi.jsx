@@ -1,6 +1,5 @@
 import './Navi.scss';
 import logo from '../../assets/logo.png';
-import { NavLink } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState } from 'react';
 import Modal from '../modal_window/Modal';
@@ -11,6 +10,7 @@ import { AiOutlineMoon } from 'react-icons/ai';
 import { PiSun } from 'react-icons/pi';
 import { HiMiniHeart } from "react-icons/hi2";
 import { HiOutlineShoppingBag } from "react-icons/hi";
+import { NavLink } from 'react-router';
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)

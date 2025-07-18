@@ -135,6 +135,16 @@
     font-size: 16px;
     cursor: pointer;
     white-space: nowrap;
+
+    &:hover {
+      background-color: #000000;
+    }
+
+    &.addeded {
+      background-color: #FFFFF1;
+      color: #424436;
+      border: 1px solid #424436;
+    }
   }
 
   &__description {
@@ -155,6 +165,71 @@
     color: #92a134;
     font-weight: 600;
     cursor: pointer;
+  }
+
+  // ❤️ ИКОНКИ ЛАЙКА И КОРЗИНЫ
+  &__icons {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+
+    &-item {
+      position: relative;
+      width: 47px;
+      height: 47px;
+    }
+
+    &-heart-fill,
+    &-heart-stroke {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 48px;
+    }
+
+    &-heart-fill {
+      color: white;
+      z-index: 1;
+      cursor: pointer;
+      transition: color 0.3s ease; // цвет меняется не сразу, а плавно
+
+      &:hover {
+        color: #000000;
+      }
+
+      &.liked {
+        color: #92A134;
+      }
+    }
+  }
+
+  // МОДАЛКА
+  &__modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+
+    &-image {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 12px;
+      cursor: pointer;
+    }
   }
 }
 

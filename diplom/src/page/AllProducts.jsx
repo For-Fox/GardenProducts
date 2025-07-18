@@ -8,7 +8,7 @@ import ProductsFilter from "../components/ProductsFilter/ProductsFilter";
 import Sceleton from "../components/sceleton/Sceleton";
 
 
-const Allproducts = () => {
+const AllProducts = () => {
     const dispatch = useDispatch();
     const { products, loading } = useSelector((state) => state.products);
 
@@ -85,4 +85,4 @@ const Allproducts = () => {
     )
 }
 
-export default Allproducts
+export default AllProducts

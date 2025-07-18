@@ -1,18 +1,17 @@
-.product__container {
-  max-width: 1440px;
-  padding: 0 40px;
-}
+.container {
+  display: block;
 
 .product {
-  padding: 40px 0;
+
+  &__container {
+    padding: 40px 40px;
+  }
 
   &__content {
-    display: flex;
+    display: flex; 
     justify-content: center;
     gap: 40px;
-    padding: 40px;
-    max-width: 1440px;
-    margin: 0 auto;
+    padding: 20px;
     position: relative;
     flex-wrap: wrap;
   }
@@ -65,6 +64,7 @@
     font-size: 40px;
     font-weight: 700;
     color: #424436;
+    padding-right: 70px;
   }
 
   &__price {
@@ -104,27 +104,7 @@
     flex-wrap: wrap;
   }
 
-  &__quantity {
-    display: flex;
-    align-items: center;
-    border-top: 1px solid #FFFFFF;
-    border-bottom: 1px solid #FFFFFF;
-    border-radius: 6px;
-    gap: 32px;
-    padding: 4px 12px;
-
-    button {
-      font-size: 24px;
-      border: none;
-      background: none;
-      cursor: pointer;
-    }
-
-    span {
-      font-size: 20px;
-    }
-  }
-
+ 
   &__add-button {
     flex-grow: 1;
     background-color: #92a134;
@@ -178,6 +158,7 @@
     align-items: center;
     gap: 10px;
     z-index: 10;
+    margin: 10px;
 
     &-item {
       position: relative;
@@ -208,7 +189,7 @@
       }
     }
   }
-
+}
   // МОДАЛКА
   &__modal {
     position: fixed;

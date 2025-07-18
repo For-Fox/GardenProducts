@@ -40,7 +40,7 @@ const Cart = () => {
     return () => subscription.unsubscribe();
   }, [watch]);
 
-  const onSubmit = (data) => {
+  const onSubmit = () => {
     reset({
       name: "",
       tel: "",

@@ -1,8 +1,9 @@
 .productsFilter {
     display: flex;
     padding-bottom: 40px;
-    gap: 40px;
+    gap:20px 40px;
     padding-top: 1px;
+    flex-wrap: wrap;
 
     &__priceRange {
         display: flex;
@@ -11,7 +12,7 @@
     }
 
     &__title {
-        color: black;
+        color: #424436;
         font-family: "Montserrat", sans-serif;
         font-weight: 600;
         font-size: 20px;
@@ -44,7 +45,7 @@
     }
 
     &__label {
-        color: black;
+        color: #424436;
         font-family: "Montserrat", sans-serif;
         font-weight: 600;
         font-size: 20px;
@@ -61,15 +62,18 @@
     }
 
     input[type=number]::-webkit-outer-spin-button,
+    //псевдоэлементы, отвечающие за кнопки-инкременты, которые появляются в полях <input type="number"> в браузерах на движке WebKit
     input[type=number]::-webkit-inner-spin-button {
         margin: 0;
-        -moz-appearance: textfield;
+        -webkit-appearance: none;
     }
 
     input[type=number] {
         -moz-appearance: textfield;
-        appearance: textfiled;
+        appearance: textfieled;
     }
+
+    // Убирает стрелочки ↑↓ у <input type="number"> в Chrome, Safari, Opera, Firefox.Заставляет числовой инпут вести себя как текстовый, чтобы стилизовать его вручную.
 
     &__sort {
         display: flex;
@@ -80,5 +84,8 @@
     &__select {
         padding: 0 8px 0 16px;
         height: 36px;
+        border: 1px solid rgb(221, 221, 221);
+        border-radius: 6px;
+        background: rgb(255, 255, 255);
     }
 }

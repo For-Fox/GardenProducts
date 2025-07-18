@@ -128,9 +128,7 @@ const DiscountForm = () => {
                         </div>
                         <img src={discountImage} className='discount-banner__form-img' alt="discountImage" />
                     </form>
-
                 </div>
-
             </div>
         </div>
 

@@ -4,7 +4,7 @@ import { NavLink } from "react-router";
 import "../../components/styles/Sections.scss";
 import "./Cart.scss";
 import { useEffect, useState } from "react";
-import ModalOrder from "../../components/modal/ModalOrder";
+import ModalOrder from "../../components/modal_window/ModalOrder";
 import { AiOutlineClose, AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 import { useForm } from "react-hook-form";
 

@@ -17,6 +17,14 @@
         left: 0;
     }
 
+    &:hover {
+        transform: translateY(8px);
+    }
+
+    &:active {
+        transform: translateY(12px);
+    }
+
     &__title {
         font-size: 20px;
         color: #424436;
@@ -24,4 +32,5 @@
         font-weight: 500;
         margin: 16px 0 0px 0;
     }
+
 }

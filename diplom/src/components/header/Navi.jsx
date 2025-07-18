@@ -64,6 +64,7 @@ const Navi = () => {
 
 
     return (
+        <>
         <div className="navi">
             <div className={`navi__container ${isOpen ? 'navi__container--open' : ''}`}>
                 <div className="navi__left">
@@ -71,9 +72,7 @@ const Navi = () => {
 
                     <div className={'navi__container__mode ' + (isTheme ? 'dark' : 'white')} onClick={handlerTheme}>
                         <div className='navi__container__mode-boll'></div>
-
                         <PiSun className='navi__container__mode-sun'/>
-
                         <AiOutlineMoon className='navi__container__mode-moon' />
 
                     </div>
@@ -172,6 +171,8 @@ const Navi = () => {
                 </Modal>
             </div>
         </div>
+        <div className='navi-margin'></div>
+        </>
     );
 };
 

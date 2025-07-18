@@ -83,16 +83,11 @@
             z-index: 1;
             cursor: pointer;
             transition: color 0.3s ease; // цвет меняется не сразу, а плавно
-<<<<<<< HEAD
 
-=======
-            
-            //эффект при наведении 
->>>>>>> 5a25ef71f2c6208534105779656bc07cc75c4bd9
             &:hover {
                 color: #000000;
             }
-            // эффект при нажатии
+           
             &.liked {
                 color: #92A134;
             }

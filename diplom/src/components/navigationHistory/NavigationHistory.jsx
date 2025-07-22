@@ -1,7 +1,8 @@
 import { NavLink } from 'react-router';
 import '../styles/Sections.scss';
 
-const NavigationHistory = ({histores}) => {
+
+const NavigationHistory = ({histores}) => { // Принимает массив где последовательно каждый элемент отвечет за путь к этой странице. этот массив отображается ниже и все элементы массива кликабельны кроме последнего 
   return (
       <div className="section__linie-wrapper">
         {histores.map((elem, i) => {

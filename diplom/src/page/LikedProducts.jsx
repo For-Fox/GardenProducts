@@ -16,20 +16,21 @@ const LikedProducts = () => {
 
   const onSortProducts = (type) => {
 
-    const newDats = [...datas].sort((a, b) => {
+    const newDatas = [...datas].sort((a, b) => {
       switch (type) {
         case 'low': return b.price - a.price;
         case 'hight': return a.price - b.price;
-        case 'a-z':
+        case 'a-z': {
           const aText = a.title.toLowerCase()
           const bText = b.title.toLowerCase()
           if (aText > bText) return 1;
           if (aText < bText) return -1;
           return 0
+        }
       }
     })
 
-    setDatas(newDats)
+    setDatas(newDatas)
   }
 
   useEffect(() => {

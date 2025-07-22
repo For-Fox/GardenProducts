@@ -15,7 +15,7 @@ const AllSales = () => {
 
     const onSortProducts = (type) => {
 
-        const newDats = [...datas].sort((a, b) => {
+        const newDatas = [...datas].sort((a, b) => {
             switch (type) {
                 case 'low': return b.price - a.price;
                 case 'hight': return a.price - b.price;
@@ -28,7 +28,7 @@ const AllSales = () => {
                 }
             }
         })
-        setDatas(newDats)
+        setDatas(newDatas)
     }
 
     useEffect(() => {

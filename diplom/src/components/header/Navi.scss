@@ -2,6 +2,7 @@
   margin-bottom: 134px;
   display: flex;
 }
+
 .navi {
   width: 100%;
   padding: 30px 0;
@@ -21,7 +22,7 @@
       background: rgb(139, 139, 139);
     }
   }
-  
+
   &__container__mode {
     width: 60px;
     height: 32px;
@@ -184,8 +185,9 @@
 
 @media screen and (max-width : 767px) {
   .navi-margin {
-  margin-bottom: 90px;
-}
+    margin-bottom: 90px;
+  }
+
   .navi {
     padding-top: 20px;
     padding-bottom: 20px;

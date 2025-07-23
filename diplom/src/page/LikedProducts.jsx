@@ -10,13 +10,24 @@ import NavigationHistory from '../components/navigationHistory/NavigationHistory
 const LikedProducts = () => {
   const dispatch = useDispatch()
   const { likedProducts, products, loading } = useSelector(state => state.products)
-  const [originDatas, setOriginDatas] = useState(products.filter(product => likedProducts.includes(product.id)))
+  const [originDatas, setOriginDatas] = useState([])
+  const [datas, setDatas] = useState([])
 
-  const [datas, setDatas] = useState(originDatas)
+  useEffect(() => {
+    const liked = products.filter(product =>
+      likedProducts.includes(product.id)
+    );
+    setOriginDatas(liked);
+    setDatas(liked);
+}, [products, likedProducts]);
 
   const onSortProducts = (type) => {
+<<<<<<< HEAD
+    const newData = [...datas].sort((a, b) => {
+=======
 
     const newDatas = [...datas].sort((a, b) => {
+>>>>>>> 6cbd507039aede5abf3a3dbdbae58c3b32195c96
       switch (type) {
         case 'low': return b.price - a.price;
         case 'hight': return a.price - b.price;
@@ -29,14 +40,13 @@ const LikedProducts = () => {
         }
       }
     })
+<<<<<<< HEAD
+    setDatas(newData)
+=======
 
     setDatas(newDatas)
+>>>>>>> 6cbd507039aede5abf3a3dbdbae58c3b32195c96
   }
-
-  useEffect(() => {
-    setOriginDatas(products.filter(product => likedProducts.includes(product.id)))
-  }, [products]);
-
 
   const filterProducts = (filterInfo) => {
     if (filterInfo.from.trim() === '') filterInfo.from = 0
@@ -54,19 +64,9 @@ const LikedProducts = () => {
     dispatch(fetchProducts())
   }, [dispatch])
 
-  // фильтрация, чтобы загрузка likedProducts, проводилась только после того, как массив products загружен
-  // products.filter(product => likedProducts.includes(product.id))
-
-
   const history = [
-    {
-      text: "Main page",
-      to: '/'
-    },
-    {
-      text: "Liked products",
-      to: '/'
-    }
+    { text: "Main page", to: '/' },
+    { text: "Liked products", to: '/' }
   ]
 
 
@@ -79,15 +79,15 @@ const LikedProducts = () => {
         </div>
         <ProductsFilter filterProducts={filterProducts} onSortProducts={onSortProducts} isDiscount={false} />
         <div className="section__list">
-          {!datas.length ? <p className='section__no-liked-products'>No liked products</p> :
-            loading
-              ? Array.from({ length: 8 }).map((_, i) => (
-                <Sceleton key={i} />
-              ))
-              : datas && datas.map((product) => {
-                return <ProductCard product={product} key={product.id} />
-              })
-          }
+          {loading ? (
+            Array.from({ length: 8 }).map((_, i) => <Sceleton key={i} />)
+          ) : (
+            datas.length > 0 ? (
+              datas.map(product => <ProductCard product={product} key={product.id} />)
+            ) : (
+              <p className='section__no-liked-products'>No liked products</p>
+            )
+          )}
         </div>
       </div>
     </div>

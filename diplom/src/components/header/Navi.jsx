@@ -28,6 +28,9 @@ const Navi = () => {
         }
     };
 
+    const cartItems = useSelector(state => state.cart.cart)
+    const productInCart = randomProduct && cartItems.find((item) => item.id === randomProduct.id);
+    const isInCart = !!productInCart;
 
     const [isTheme, setIsTheme] = useState(false);
     const handlerTheme = () => {
@@ -48,16 +51,13 @@ const Navi = () => {
         setIsModalOpen(true);
     };
 
-    //добавление товара в корзину
+    //добавление товара в корзину с 50% скидкой
     const handleAddToCart = () => {
         if (!randomProduct) return;
 
         const productWithDiscount = {
             ...randomProduct,
-            ...(randomProduct.discount && {
-                discont_price: parseFloat((randomProduct.price * 0.5).toFixed(2)),
-                price: parseFloat(randomProduct.price.toFixed(2))
-            })
+                discont_price: parseFloat((randomProduct.price * 0.5).toFixed(2))
         };
 
         dispatch(addProductsToCart(productWithDiscount));
@@ -174,7 +174,7 @@ const Navi = () => {
                                     <button
                                         className="add-to-cart-btn"
                                         onClick={handleAddToCart}>
-                                        Add to cart
+                                        {isInCart ? 'Added' : 'Add to cart'}
                                     </button>
                                 </div>
                             </div>

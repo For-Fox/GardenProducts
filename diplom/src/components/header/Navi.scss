@@ -164,63 +164,6 @@
   }
 }
 
-// СЕРДЕЧКО В МОДАЛЬНОМ ОКНЕ
-.product__icons {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  z-index: 10;
-
-  &-item {
-    position: relative;
-    width: 47px;
-    height: 47px;
-  }
-
-  &-heart-fill,
-  &-heart-stroke,
-  &-hoppingBag-fill,
-  &-hoppingBag-stroke {
-    position: absolute;
-    top: 0;
-    left: 0;
-    font-size: 48px;
-  }
-
-  &-heart-fill,
-  &-hoppingBag-fill {
-    color: white;
-    z-index: 1;
-    cursor: pointer;
-    transition: color 0.3s ease;
-
-    &:hover {
-      color: #000000;
-    }
-
-    &.liked {
-      color: #92A134;
-    }
-  }
-
-
-  &-heart-stroke,
-  &-hoppingBag-stroke {
-    color: #424436;
-    z-index: 1;
-    pointer-events: none;
-
-    &.hidden {
-      display: none;
-    }
-  }
-}
-
 
 @media screen and (max-width : 999px) {
   .navi {

@@ -21,24 +21,25 @@ const cartSlice = createSlice({
                     ...(action.payload.discont_price && {
                         discont_price: action.payload.discont_price
                     })
-                })}
-            },
-            incrementCart: (state, action) => {
-                const item = state.cart.find(p => p.id === action.payload)
-                if (item) item.count += 1
-            },
-                decrementCart: (state, action) => {
-                    const item = state.cart.find(p => p.id === action.payload)
-                    if (item && item.count > 1) item.count -= 1
-                },
-                    removeCart: (state, action) => {
-                        state.cart = state.cart.filter(p => p.id !== action.payload)
-                    },
-                        clearCart: (state) => {
-                            state.cart = []
-                        }
+                })
+            }
+        },
+        incrementCart: (state, action) => {
+            const item = state.cart.find(p => p.id === action.payload)
+            if (item) item.count += 1
+        },
+        decrementCart: (state, action) => {
+            const item = state.cart.find(p => p.id === action.payload)
+            if (item && item.count > 1) item.count -= 1
+        },
+        removeCart: (state, action) => {
+            state.cart = state.cart.filter(p => p.id !== action.payload)
+        },
+        clearCart: (state) => {
+            state.cart = []
         }
-    })
+    }
+})
 
 export const { addProductsToCart, incrementCart, decrementCart, removeCart, clearCart } = cartSlice.actions;
 export default cartSlice.reducer;

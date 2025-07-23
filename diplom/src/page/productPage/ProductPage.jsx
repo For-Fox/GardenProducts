@@ -23,7 +23,8 @@ const ProductPage = () => {
   const cartItems = useSelector(state => state.cart.cart)
   const productInCart = product && cartItems.find((item) => item.id === product.id);
   const isInCart = !!productInCart;
-  const quantity = productInCart ? productInCart.count : 1;
+  const [quantity, setQuantity] = useState(1);
+
 
   const [isMore, setIsMore] = useState(false);
   const [isImageOpen, setIsImageOpen] = useState(false);
@@ -42,6 +43,12 @@ const ProductPage = () => {
       dispatch(fetchCategories());
     }
   }, [dispatch, categories]);
+
+useEffect(() => {
+  if (productInCart) {
+    setQuantity(productInCart.count);
+  }
+}, [productInCart]);
 
   if (!product) return <div>Loading...</div>;
 
@@ -62,27 +69,31 @@ const ProductPage = () => {
     return text.slice(0, length);
   };
 
-  const handleAddToCart = () => {
-    dispatch(addProductsToCart({ ...product, count: quantity }))
+const handleAddToCart = () => {
+  if (!isInCart) {
+    dispatch(addProductsToCart({ ...product, count: quantity }));
   }
+};
 
   const handleLikedProducts = () => {
     dispatch(getLikedProducts(product.id))
   }
 
-  const handleIncrement = () => {
-    if (productInCart) {
-      dispatch(incrementCart(product.id));
-    } else {
-      dispatch(addProductsToCart({ ...product, count: 1 }));
-    }
-  };
+const handleIncrement = () => {
+  if (isInCart) {
+    dispatch(incrementCart(product.id));
+  } else {
+    setQuantity(prev => prev + 1);
+  }
+};
 
-  const handleDecrement = () => {
-    if (productInCart) {
-      dispatch(decrementCart(product.id));
-    }
-  };
+const handleDecrement = () => {
+  if (isInCart && quantity > 1) {
+    dispatch(decrementCart(product.id));
+  } else if (!isInCart && quantity > 1) {
+    setQuantity(prev => prev - 1);
+  }
+};
 
   return (
     <div className="container">

@@ -2,29 +2,42 @@ import { useState } from 'react'
 import './ProductsFilter.scss'
 import CustomCheckbox from '../customCheckBox/customCheckbox'
 
+const isNumber = (text) => {  // Проверяет может ли быть текст числом, если это читабельное число то return true
+   return !Number.isNaN(+text)
+}
+  
+
 const ProductsFilter = ({ filterProducts, onSortProducts, isDiscount = true }) => {
     const [from, setFrom] = useState("")
     const [to, setTo] = useState("")
     const [isDiscout, setIsDiscount] = useState(false)
     const [typeProducts, setTypeProducts] = useState('');
 
-    const onFilterProducts = (key, value) => {
+    const onFilterProducts = (key, value) => { 
         filterProducts({
             from,
             to,
             isDiscout,
             [key]: value
         })
-    }
+    } // Обновляет фильтры и запускает фильтрацию товаров
 
     const handleChangeFrom = (e) => {
-        setFrom(e.target.value);
-        onFilterProducts('from', e.target.value)
+        const text = e.target.value; // Получаем текст из input
+        const is = isNumber(text) // Проверяем: число ли это?
+        if(is) { 
+            setFrom(text);   // Обновляем локальное состояние
+            onFilterProducts('from', text) // Вызываем функцию фильтрации
+        }
     }
 
     const handleChangeTo = (e) => {
-        onFilterProducts('to', e.target.value)
-        setTo(e.target.value);
+        const text = e.target.value;
+        const is = isNumber(text)
+        if(is) {
+            setTo(text);
+            onFilterProducts('to', text)
+        }
     }
 
     const handleChangeDiscount = (is) => {
@@ -33,8 +46,8 @@ const ProductsFilter = ({ filterProducts, onSortProducts, isDiscount = true }) =
     }
 
     const handleTypeProducts = (e) => {
-        onSortProducts(e.target.value)
-        setTypeProducts(e.target.value);
+        onSortProducts(e.target.value) // Передаём родителю тип сортировки (например: 'low', 'high', 'a-z')
+        setTypeProducts(e.target.value); // Обновляем локальное состояние выбранного типа сортировки
     }
 
     return (
@@ -51,7 +64,7 @@ const ProductsFilter = ({ filterProducts, onSortProducts, isDiscount = true }) =
                     Discounted items
                 </p>
                 <CustomCheckbox onChange={handleChangeDiscount} checked={isDiscout} />
-            </div>}
+            </div>} 
 
             <div className='productsFilter__sort'>
                 <p className='productsFilter__title'>Sorted</p>

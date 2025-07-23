@@ -24,7 +24,7 @@ const AllProducts = () => {
 
     const onSortProducts = (type) => {
 
-        const newDats = [...datas].sort((a, b) => {
+        const newDatas = [...datas].sort((a, b) => {
             switch (type) {
                 case 'low': return b.price - a.price;
                 case 'hight': return a.price - b.price;
@@ -38,7 +38,7 @@ const AllProducts = () => {
             }
         })
 
-        setDatas(newDats)
+        setDatas(newDatas)
     }
 
     const filterProducts = (filterInfo) => {

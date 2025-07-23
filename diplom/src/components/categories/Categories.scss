@@ -1,4 +1,5 @@
 .catedoryCard {
+    transition: all .3s;
 
     &__image {
         width: 100%; // Занимает всю доступную ширину
@@ -18,11 +19,11 @@
     }
 
     &:hover {
-        transform: translateY(8px);
+        transform: scale(1.13);
     }
-
+    
     &:active {
-        transform: translateY(12px);
+        transform: scale(1.13);
     }
 
     &__title {

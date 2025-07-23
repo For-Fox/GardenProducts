@@ -15,48 +15,50 @@ const CategoryProduct = () => {
     const [datas, setDatas] = useState(products)
 
 
-    const onSortProducts = (type) => {
+    const onSortProducts = (type) => { // сортирует список товаров datas по заданному критерию type: по цене(от выс. к низ.), по цене(от низ. к выс.) и по алфавиту(по названию товара)
 
-        const newDats = [...datas].sort((a, b) => {
+        const newDatas = [...datas].sort((a, b) => {
             switch (type) {
                 case 'low': return b.price - a.price;
                 case 'hight': return a.price - b.price;
-                case 'a-z':
+                case 'a-z': {
                     const aText = a.title.toLowerCase()
                     const bText = b.title.toLowerCase()
-                    if (aText > bText) return 1;
-                    if (aText < bText) return -1;
+                    if (aText > bText) return 1; // а идет после b
+                    if (aText < bText) return -1; // а идет перед b
                     return 0
+                }
             }
         })
 
-        setDatas(newDats)
+        setDatas(newDatas)
     }
 
-    useEffect(() => {
+    useEffect(() => { // отработывает тогда когда обновиться products(появиться новый массив)
         setDatas(products)
     }, [products]);
 
 
-    const filterProducts = (filterInfo) => {
+    const filterProducts = (filterInfo) => { //фильтрует список товаров(products) по условиям, которые задал пользователь: фильтр по цене from-to и фильтр по скидке
+        // Оброботка пустых значений:
         if (filterInfo.from.trim() === '') filterInfo.from = 0
         if (filterInfo.to.trim() === '') filterInfo.to = Infinity;
 
-        const newDatas = products.filter((elem) => {
-            const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price;
+        const newDatas = products.filter((elem) => { // Фильтрация массива
+            const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price; //проверка цены
             
-            const isDiscount = filterInfo.isDiscount ? elem.discont_price : true
+            const isDiscount = filterInfo.isDiscount ? elem.discont_price : true //проверка скидки
 
-            return isPrice && isDiscount
+            return isPrice && isDiscount // Итоговое условие
         })
-        setDatas(newDatas)
+        setDatas(newDatas) // сохранение отфильтрованного массива в состаяние datas
     }
 
 
     const history = [
         {
             text: "Main page",
-            to: '/'
+            to: '/' 
         },
         {
             text: "Categories",

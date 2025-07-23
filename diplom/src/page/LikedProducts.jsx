@@ -22,7 +22,12 @@ const LikedProducts = () => {
 }, [products, likedProducts]);
 
   const onSortProducts = (type) => {
+<<<<<<< HEAD
     const newData = [...datas].sort((a, b) => {
+=======
+
+    const newDatas = [...datas].sort((a, b) => {
+>>>>>>> 6cbd507039aede5abf3a3dbdbae58c3b32195c96
       switch (type) {
         case 'low': return b.price - a.price;
         case 'hight': return a.price - b.price;
@@ -35,7 +40,12 @@ const LikedProducts = () => {
         }
       }
     })
+<<<<<<< HEAD
     setDatas(newData)
+=======
+
+    setDatas(newDatas)
+>>>>>>> 6cbd507039aede5abf3a3dbdbae58c3b32195c96
   }
 
   const filterProducts = (filterInfo) => {

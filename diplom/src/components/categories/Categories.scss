@@ -33,5 +33,19 @@
         font-weight: 500;
         margin: 16px 0 0px 0;
     }
+}
 
+@media screen and (max-width: 480px) {
+  .catedoryCard {
+    max-width: 320px;
+    margin: 0 auto;
+
+    &__image {
+      padding-top: 120%;
+    }
+
+    &__title {
+      font-size: 16px;
+    }
+  }
 }

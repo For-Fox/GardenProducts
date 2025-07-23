@@ -45,6 +45,13 @@ const Products = () => {
           }
         </div>
 
+        <div className="section__linie-wrapper">
+          <NavLink to="/categories">
+            <div className="section__btn-mob">All sales</div>
+          </NavLink>
+        </div>
+
+
       </div>
     </div>
   )

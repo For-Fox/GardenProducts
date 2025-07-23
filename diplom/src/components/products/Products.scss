@@ -139,3 +139,18 @@
         }
     }
 }
+
+@media screen and (max-width: 480px) {
+  .productCard {
+    max-width: 320px;
+    margin: 0 auto;
+
+    &__image {
+      padding-top: 120%;
+    }
+
+    &__title {
+      font-size: 16px;
+    }
+  }
+}

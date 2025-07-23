@@ -17,7 +17,7 @@ const CategoryProduct = () => {
 
     const onSortProducts = (type) => { // сортирует список товаров datas по заданному критерию type: по цене(от выс. к низ.), по цене(от низ. к выс.) и по алфавиту(по названию товара)
 
-        const newDatas = [...datas].sort((a, b) => {
+        const newData = [...datas].sort((a, b) => {
             switch (type) {
                 case 'low': return b.price - a.price;
                 case 'hight': return a.price - b.price;
@@ -31,7 +31,7 @@ const CategoryProduct = () => {
             }
         })
 
-        setDatas(newDatas)
+        setDatas(newData)
     }
 
     useEffect(() => { // отработывает тогда когда обновиться products(появиться новый массив)

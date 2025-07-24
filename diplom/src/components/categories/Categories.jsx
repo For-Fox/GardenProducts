@@ -22,17 +22,17 @@ const Categories = () => {
   }
   const randomCategories = getRandomCategories()
 
-  if (error) return <p>Error: {error.message}</p>;
-
+  if (error) return <p>Error: {error.message}</p>
 
   return (
     <div className='container'>
       <div className='section'>
-        <div className='section__title section__title-mobile'>
-          <h2 className='section__title-mobile-h2'>Categories</h2>
-          <div className='section__linie-wrapper section__linie-wrapper-mobile'>
-            <div className='section__linie section__linie-mobile'></div>
-            <NavLink to="/categories"><div className='section__btn section__btn-mobile'>All categories</div></NavLink>
+        <div className='section__title'><h2>Categories</h2>
+          <div className="section__linie-wrapper">
+            <div className="section__linie"></div>
+            <NavLink to="/categories">
+              <div className="section__btn">All categories</div>
+            </NavLink>
           </div>
         </div>
 
@@ -46,6 +46,13 @@ const Categories = () => {
             })
           }
         </div>
+
+        <div className="section__linie-wrapper">
+          <NavLink to="/categories">
+            <div className="section__btn-mob">All categories</div>
+          </NavLink>
+        </div>
+        
       </div>
     </div>
   )

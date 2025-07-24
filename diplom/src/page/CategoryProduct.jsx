@@ -6,6 +6,7 @@ import ProductCard from "../components/products/ProductCard";
 import '../components/styles/Sections.scss'
 import NavigationHistory from "../components/navigationHistory/NavigationHistory";
 import ProductsFilter from "../components/ProductsFilter/ProductsFilter";
+import Sceleton from "../components/sceleton/Sceleton";
 
 
 const CategoryProduct = () => {
@@ -52,7 +53,7 @@ const CategoryProduct = () => {
 
         const newDatas = products.filter((elem) => { // Фильтрация массива
             const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price; //проверка цены
-            
+
             const isDiscount = filterInfo.isDiscount ? elem.discont_price : true //проверка скидки
 
             return isPrice && isDiscount // Итоговое условие
@@ -60,22 +61,11 @@ const CategoryProduct = () => {
         setDatas(newDatas) // сохранение отфильтрованного массива в состаяние datas
     }
 
-
     const history = [
-        {
-            text: "Main page",
-            to: '/' 
-        },
-        {
-            text: "Categories",
-            to: '/categories'
-        },
-        {
-            text: category.title,
-            to: '/'
-        }
+        { text: "Main page", to: '/' },
+        { text: "Categories", to: '/categories' },
+        { text: category.title, to: '/' }
     ]
-
 
 
     return (
@@ -86,17 +76,18 @@ const CategoryProduct = () => {
                     <h2>{category.title}</h2>
                 </div>
                 <ProductsFilter filterProducts={filterProducts} onSortProducts={onSortProducts} />
-
-                <div>
-                    {error
-                        ? <h2 className="error-title">Something Error</h2>
-                        : loading
-                            ? <div>Loading...</div>
-                            : <div className="section__list">
-                                {datas.map((elem) => {
-                                    return <ProductCard product={elem} key={elem.id} />
-                                })}
-                            </div>}
+                <div className="section__list">
+                    {error ? (
+                        <h2 className="error-title">Something Error</h2>
+                    ) : loading ? (
+                        Array.from({ length: 8 }).map((_, i) => (
+                            <Sceleton key={i} />
+                        ))
+                    ) : (
+                        datas.map((elem) => (
+                            <ProductCard product={elem} key={elem.id} />
+                        ))
+                    )}
                 </div>
             </div>
         </div>

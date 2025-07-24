@@ -11,15 +11,13 @@
         &__title {
             display: flex;
             align-items: center;
-            margin-bottom: 40px;
-            margin-top: 40px;
+            margin: 40px 0;
             justify-content: space-between;
 
             h2 {
                 font-size: 64px;
                 font-weight: 700;
-                text-wrap: nowrap;
-                margin-right: 32px;
+                margin: 0;
                 color: rgb(66, 68, 54);
             }
         }
@@ -60,7 +58,8 @@
 
         &__btn,
         &__btn-notActive,
-        &__btn-active {
+        &__btn-active,
+        &__btn-mob {
             background-color: #fefff1;
             padding: 8px 16px;
             border: 1px solid #DDDDDD;
@@ -71,11 +70,16 @@
             white-space: nowrap;
         }
 
+        &__btn-mob {
+            display: none;
+        }
+
         .__active {
             color: #424436 !important
         }
 
-        &__btn {
+        &__btn,
+        &__btn-mob {
             position: absolute;
             top: 60%;
             right: 0;
@@ -88,6 +92,7 @@
             cursor: pointer;
             transition: all .5s;
         }
+
         &__btn:hover {
             background-color:#F2F6D3;           
         }
@@ -140,14 +145,6 @@
     .container {
         .section {
           
-            &__linie-wrapper-mobile {
-                transform: translateY(5px);
-            }
-
-            &__title-mobile {
-                align-items: center !important;
-            }
-
             &__title {
                 h2 {
                     font-size: 56px;
@@ -180,17 +177,9 @@
                 display: none;
             }
 
-            &__linie-mobile {
-                display: block;
-            }
-
             &__btn {
                 align-items: start;
                 transform: translateY(50%);
-            }
-
-            &__btn-mobile {
-                transform: translateY(-50%);
             }
         }
     }
@@ -201,12 +190,11 @@
         .section {
             padding: 0 20px;
             margin-bottom: 56px;
-              &__linie-wrapper {
-                display: none;
-            }
 
             &__linie-wrapper {
-                position: static;
+                width: 100%;
+                display: flex;
+                justify-content: center;
             }
 
             &__title {
@@ -219,27 +207,16 @@
                     min-width: 100%;
                     margin: 0;
                 }
-
-                &-mobile-h2 {
-                    min-width: 0 !important;
-                }
             }
 
             &__btn {
-                position: absolute;
-                bottom: -66px;
-                left: 50%;
-                transform: translateX(-50%);
-                top: auto;
-                max-width: 169px;
-                min-width: 160px;
+                display: none;
             }
 
-            &__btn-mobile {
+            &__btn-mob {
+                display: inline-block !important;
                 position: static;
-                transform: translateX(0);
-                max-width: 169px;
-                min-width: 160px;
+                margin-top: 30px;
             }
         }
     }
@@ -261,54 +238,22 @@
     }
 }
 
-@media screen and (max-width: 450px) {
-    .container {
-        .section {
-            position: relative;
+@media screen and (max-width: 400px) {
+  .container {
+    .section {
+      padding: 0 10px;
+      
+      &__title {
+        justify-content: flex-start; 
 
-            &__linie-wrapper-mobile {
-                transform: translateY(0);
-                position: absolute;
-                bottom: -66px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: auto;
-            }
-
-
-            &__title-mobile {
-                align-items: flex-start !important;
-            }
-
-            &__linie-mobile {
-                display: none;
-            }
-
-            &__btn-mobile {
-                transform: translateY(50%);
-            }
-
-            &__title {
-                &-mobile-h2 {
-                    min-width: 100% !important;
-                }
-            }
-
-            &__btn-mobile {
-                bottom: -66px;
-                left: 50%;
-                transform: translateX(-50%);
-                top: auto;
-                max-width: 169px;
-                min-width: 160px;
-
-                transform: translate(0) !important;
-                left: 0 !important;
-                top: 0 !important;
-                right: auto;
-                bottom: auto;
-            }
-
+        h2 {
+          font-size: 32px;
+          margin-right: 0;
+          max-width: 100%;
+          white-space: nowrap;
+          overflow: hidden;
         }
+      }
     }
+  }
 }

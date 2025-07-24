@@ -188,4 +188,3 @@ const Navi = () => {
 };
 
 export default Navi;
-

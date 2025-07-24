@@ -30,14 +30,7 @@ const Categories = () => {
         <div className='section__title'>
           <h2>Categories</h2>
         </div>
-        {/* <div className='section__list-five'>
-          {categories && categories.map((category) => (
-            <div key={category.id}>
-              <Category category={category} />
-            </div>
-          ))}
-        </div> */}
-
+        
         <div className="section__list-five">
           {loading
             ? Array.from({ length: 5 }).map((_, i) => (
@@ -55,3 +48,4 @@ const Categories = () => {
 }
 
 export default Categories
+

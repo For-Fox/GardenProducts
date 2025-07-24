@@ -176,6 +176,7 @@
 
 @media screen and (max-width : 1000px) {
     .discount-banner {
+        margin: 0 20px;
         &__title {
             font-size: clamp(56px, 6vw, 64px);
         }
@@ -214,6 +215,8 @@
 
 @media screen and (max-width : 480px) {
     .discount-banner {
+        margin: 0;
+        width: calc(100% - 64px);
 
         &__title {
             font-size: 48px;

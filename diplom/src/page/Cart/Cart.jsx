@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { decrementCart, incrementCart, removeCart } from "../../store/features/cartSlice";
+import { decrementCart, incrementCart, removeCart, sendOrderRequest } from "../../store/features/cartSlice";
 import "../../components/styles/Sections.scss";
 import "./Cart.scss";
 import { useEffect, useState } from "react";
@@ -40,12 +40,15 @@ const Cart = () => {
     return () => subscription.unsubscribe();
   }, [watch]);
 
-  const onSubmit = () => {
+  const onSubmit = (data) => {
     reset({
       name: "",
       tel: "",
       email: ""
     })
+    console.log('ss')
+    dispatch(sendOrderRequest(data))
+   
     // Если ошибок нет, открываем модалку
     setIsOpen(true);
   };
@@ -231,7 +234,7 @@ const Cart = () => {
                 type="submit"
                 className="cart__order-forma-button"
               >
-                Order {isValid + ''}
+                Order
               </button>
             </form>
           </div>}
@@ -245,3 +248,21 @@ const Cart = () => {
 };
 
 export default Cart;
+
+
+
+
+
+
+const d = {
+  text : 'sada',
+  id: 'sa'
+}
+const d1 = {
+  messageText : 'sada',
+  name: 'Alex'
+}
+const d2 = {
+  data : 'sada',
+  userName: 'Alex'
+}

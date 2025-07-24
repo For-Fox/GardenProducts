@@ -65,6 +65,10 @@
       font-weight: 700;
       color: #424436;
       padding-right: 70px;
+
+      body.dark & {
+        color: #FFFFFF;
+      }
     }
 
     &__price {
@@ -79,6 +83,10 @@
       font-size: 64px;
       font-weight: bold;
       color: #424436;
+
+      body.dark & {
+        color: #FFFFFF;
+      }
     }
 
     &__price-old {
@@ -95,6 +103,10 @@
       padding: 4px 8px;
       border-radius: 6px;
       align-self: flex-start;
+
+      body.dark & {
+        background-color: #92A134;
+      }
     }
 
     &__controls {
@@ -134,6 +146,10 @@
 
       h3 {
         margin-bottom: 8px;
+      }
+
+      body.dark & {
+        color: #FFFFFF;
       }
     }
 

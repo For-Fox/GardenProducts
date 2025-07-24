@@ -24,6 +24,10 @@
     &-value {
       display: flex;
       gap: 10px;
+
+      & a {
+        color: inherit;
+      }
     }
   }
 
@@ -35,6 +39,14 @@
     padding: 32px;
     box-sizing: border-box;
 
+    body.light & {
+      background-color: #F2F6D3;
+    }
+
+    body.dark & {
+      background-color: #383A2C;
+    }
+
     &-name {
       font-size: 20px;
       color: #8B8B8B;
@@ -44,7 +56,7 @@
       padding: 16px 0;
       font-size: 40px;
       font-weight: 600;
-      color: black;
+      
     }
   }
 

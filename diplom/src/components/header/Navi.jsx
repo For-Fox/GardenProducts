@@ -11,6 +11,7 @@ import { HiMiniHeart, HiOutlineHeart } from "react-icons/hi2";
 import { HiOutlineShoppingBag } from "react-icons/hi";
 import { NavLink } from 'react-router';
 import { getLikedProducts } from '../../store/features/productsSlice';
+import { useTheme } from '../../theme/ThemeContext';
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)
@@ -32,10 +33,7 @@ const Navi = () => {
     const productInCart = randomProduct && cartItems.find((item) => item.id === randomProduct.id);
     const isInCart = !!productInCart;
 
-    const [isTheme, setIsTheme] = useState(false);
-    const handlerTheme = () => {
-        setIsTheme(!isTheme)
-    };
+    const { theme, toggleTheme } = useTheme();
 
     const toggleBurgerMenu = () => {
         setIsOpen(!isOpen);
@@ -72,7 +70,7 @@ const Navi = () => {
                     <div className="navi__left">
                         <img className="navi__container__logo" src={logo} alt="logo" />
 
-                        <div className={'navi__container__mode ' + (isTheme ? 'dark' : 'white')} onClick={handlerTheme}>
+                        <div className={'navi__container__mode ' + (theme === 'dark' ? 'dark' : 'light')} onClick={toggleTheme}>
                             <div className='navi__container__mode-boll'></div>
                             <PiSun className='navi__container__mode-sun' />
                             <AiOutlineMoon className='navi__container__mode-moon' />
@@ -188,4 +186,3 @@ const Navi = () => {
 };
 
 export default Navi;
-

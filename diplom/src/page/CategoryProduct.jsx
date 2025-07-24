@@ -13,8 +13,17 @@ const CategoryProduct = () => {
     const { categoryId } = useParams()
     const { products, loading, error, category } = useSelector((state) => state.productsCategory);
     const [datas, setDatas] = useState(products)
-
-
+    
+    
+    useEffect(() => {
+        dispatch(fetchProductsCategory(categoryId))
+    }, [categoryId]) // Загружает данные выбранной категории каждый раз при изменении categoryId
+    
+    
+    useEffect(() => { // отработывает тогда когда обновиться products(появиться новый массив)
+        setDatas(products)
+    }, [products]);
+    
     const onSortProducts = (type) => { // сортирует список товаров datas по заданному критерию type: по цене(от выс. к низ.), по цене(от низ. к выс.) и по алфавиту(по названию товара)
 
         const newData = [...datas].sort((a, b) => {
@@ -34,9 +43,6 @@ const CategoryProduct = () => {
         setDatas(newData)
     }
 
-    useEffect(() => { // отработывает тогда когда обновиться products(появиться новый массив)
-        setDatas(products)
-    }, [products]);
 
 
     const filterProducts = (filterInfo) => { //фильтрует список товаров(products) по условиям, которые задал пользователь: фильтр по цене from-to и фильтр по скидке
@@ -71,9 +77,6 @@ const CategoryProduct = () => {
     ]
 
 
-    useEffect(() => {
-        dispatch(fetchProductsCategory(categoryId))
-    }, [categoryId])
 
     return (
         <div className="container">

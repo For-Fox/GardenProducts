@@ -1,12 +1,12 @@
 import { useDispatch, useSelector } from "react-redux";
 import { decrementCart, incrementCart, removeCart } from "../../store/features/cartSlice";
-import { NavLink } from "react-router";
 import "../../components/styles/Sections.scss";
 import "./Cart.scss";
 import { useEffect, useState } from "react";
 import ModalOrder from "../../components/modal_window/ModalOrder";
 import { AiOutlineClose, AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 import { useForm } from "react-hook-form";
+import { TitleBtn } from "../../components/TitleBtn/TitleBtn";
 
 // Загружаем данные формы из localStorage
 const savedForm = JSON.parse(localStorage.getItem("cart-form")) || {
@@ -73,15 +73,7 @@ const Cart = () => {
   return (
     <div className="container">
       <div className="section">
-        <div className="section__title">
-          <h2>Shopping cart</h2>
-          <div className="section__linie-wrapper">
-            <div className="section__linie"></div>
-            <NavLink to="/">
-              <div className="section__btn">Back to the store</div>
-            </NavLink>
-          </div>
-        </div>
+        <TitleBtn to={'/'} textBtn="Back to the store" title="Shopping cart" bottom={-24} />
 
         <div className="cart">
           <div className="cart__items">

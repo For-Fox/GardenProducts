@@ -67,6 +67,7 @@ const Navi = () => {
         <>
             <div className="navi">
                 <div className={`navi__container ${isOpen ? 'navi__container--open' : ''}`}>
+            {isOpen && <div className='navi-bg-black'></div>}
                     <div className="navi__left">
                         <img className="navi__container__logo" src={logo} alt="logo" />
 

@@ -7,7 +7,6 @@
             font-size: 64px;
             font-weight: 700;
             margin: 0;
-            color: rgb(66, 68, 54);
         }
 
         &__linie {
@@ -37,6 +36,10 @@
                 white-space: nowrap;
                 color: #8B8B8B;
                 transform: translateY(50%);
+
+                body.dark & {
+                    background-color: #424436;
+                }
             }
         }
 

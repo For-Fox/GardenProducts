@@ -15,8 +15,8 @@ const Footer = () => {
           <div className='footer__socials'>
             <p className='footer__socials-name'>socials</p>
             <p className='footer__socials-value'>
-              <a href='https://instagram.com/arm_vlad_'><FaInstagram size={44} color='#000000'/></a>
-              <a href='https://wa.me/'><FaWhatsapp size={44} color='#000000'/></a>
+              <a href='https://instagram.com/arm_vlad_'><FaInstagram size={44} /></a>
+              <a href='https://wa.me/'><FaWhatsapp size={44} /></a>
             </p>
           </div>
           <div className='footer__address'>

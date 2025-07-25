@@ -14,6 +14,10 @@
   z-index: 999;
   top: 0;
 
+  body.dark & {
+    background: #424436;
+  }
+
   &__container__mode.dark {
     background: rgb(255, 255, 255);
 
@@ -113,6 +117,10 @@
         line-height: 130%;
         transition: color 0.3s ease, color 0.3s ease;
 
+        body.dark & {
+          color: #ffffff;
+        }
+
         &:hover {
           color: #92A134;
         }
@@ -138,6 +146,10 @@
         stroke: rgb(66, 68, 54);
         fill: none; // явно отключает черную заливку
         stroke-width: 1.5;
+
+        body.dark & {
+          stroke: #ffffff;
+        }
       }
 
       &-count {
@@ -220,10 +232,15 @@
       gap: 36px;
       transition: all 1s;
 
+      body.dark & {
+        background: #424436;
+      }
+
       .navi__menu {
         margin-top: 100px;
         width: 100%;
 
+      
         &-list {
           flex-direction: column;
         }
@@ -239,6 +256,8 @@
           margin-left: 0;
         }
       }
+
+      
     }
 
     &__right {
@@ -265,6 +284,7 @@
       top: 36px;
       right: 26px;
 
+
       &-line {
         width: 100%;
         height: 3px;
@@ -272,6 +292,10 @@
         position: absolute;
         left: 0;
         transition: all .6s;
+
+        body.dark & {
+          background-color: #ffffff;
+        }
 
       }
 

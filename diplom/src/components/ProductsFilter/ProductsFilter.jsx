@@ -41,7 +41,7 @@ const ProductsFilter = ({ filterProducts, onSortProducts, isDiscount = true }) =
     }
 
     const handleChangeDiscount = (is) => {
-        onFilterProducts('isDiscount', is)
+        onFilterProducts('isDiscount', is) // передаёт фильтр родителю
         setIsDiscount(is);
     }
 

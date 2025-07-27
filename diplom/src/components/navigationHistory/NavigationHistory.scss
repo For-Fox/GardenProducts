@@ -20,6 +20,10 @@
             font-size: 16px;
             font-weight: 500;
             white-space: nowrap;
+
+            body.dark & {
+                background-color: #424436;
+            }
         }
 
         &-notActive:hover {
@@ -27,7 +31,13 @@
         }
 
         .__active {
-            color: #424436 !important
+            color: #424436 !important;
+        }
+
+        .__active {
+            body.dark & {
+                color: #FFFFFF !important;
+            }
         }
 
         &__linie {

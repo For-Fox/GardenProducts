@@ -47,7 +47,7 @@ const Categories = () => {
           }
         </div>
 
-        <div className="section__linie-wrapper">
+        <div className="section__linie-wrapper-mob">
           <NavLink to="/categories">
             <div className="section__btn-mob">All categories</div>
           </NavLink>

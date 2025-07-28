@@ -4,6 +4,7 @@
     display: flex;
     align-items: center;
     width: 100%;
+    overflow-x: auto;
 
     &__btn {
         display: flex;
@@ -50,19 +51,12 @@
 
 }
 
-
-
-
-
-
-
-
-
-
+.navigationHistory::-webkit-scrollbar {
+    height: 0;
+}
 
 
 @media screen and (max-width: 595px) {
-
     .navigationHistory {
         display: none;
     }

@@ -7,6 +7,7 @@ import ModalOrder from "../../components/modal_window/ModalOrder";
 import { AiOutlineClose, AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 import { useForm } from "react-hook-form";
 import { TitleBtn } from "../../components/TitleBtn/TitleBtn";
+import { NavLink } from "react-router";
 
 // Загружаем данные формы из localStorage
 const savedForm = JSON.parse(localStorage.getItem("cart-form")) || {
@@ -48,7 +49,7 @@ const Cart = () => {
     })
     console.log('ss')
     dispatch(sendOrderRequest(data))
-   
+
     // Если ошибок нет, открываем модалку
     setIsOpen(true);
   };
@@ -83,67 +84,79 @@ const Cart = () => {
             {cartItem.length === 0 ? (
               <div className="cart__items__shopping">
                 <p className="cart__items__shopping-text">Looks like you have no items in your basket currently.</p>
-                <button className="cart__items__shopping-btn">Continue Shopping</button>
+                <NavLink to="/products" ><button className="cart__items__shopping-btn">Continue Shopping</button></NavLink>
               </div>
 
             ) : (
               cartItem.map((item) => (
-                <div className="cart__productCard" key={item.id}>
-                  <div className="cart__image">
-                    <img
-                      src={`${import.meta.env.APP_API_URL}${item.image}`}
-                      alt={item.title}
-                    />
-                  </div>
-                  <div className="cart__info">
-                    <div className="cart__info-title">
-                      {item.title}
-                      <div
-                        className="cart__info-btnClose"
-                        onClick={() => handleRemoveCart(item.id)}
-                      >
-                        <AiOutlineClose />
-
-                      </div>
+                <NavLink
+                  to={`/product/${item.id}`}
+                  className="cart__productCard"
+                  key={item.id}
+                >
+                  <div className="cart__productCard" key={item.id}>
+                    <div className="cart__image">
+                      <img
+                        src={`${import.meta.env.APP_API_URL}${item.image}`}
+                        alt={item.title}
+                      />
                     </div>
-                    <div className="cart__info-countPrice">
-                      <div className="cart__info-count">
+                    <div className="cart__info" onClick={(e) => e.preventDefault()}>
+                      <div className="cart__info-title">
+                        <NavLink to={`/product/${item.id}`} className="cart__info-title-link">{item.title}</NavLink>
                         <div
-                          className="cart__info-count-decrement"
-                          onClick={() => handleDecrementCart(item.id)}
+                          className="cart__info-btnClose"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            handleRemoveCart(item.id)}}
                         >
-                          <AiOutlineMinus className="cart__info-count-icon-btn" />
-                        </div>
-                        <div className="cart__info-count-namber">
-                          {item.count}
-                        </div>
-                        <div
-                          className="cart__info-count-increment"
-                          onClick={() => handleIncrementCart(item.id)}
-                        >
-                          <AiOutlinePlus className="cart__info-count-icon-btn" />
+                          <AiOutlineClose />
+
                         </div>
                       </div>
+                      <div className="cart__info-countPrice">
+                        <div className="cart__info-count">
+                          <div
+                            className="cart__info-count-decrement"
+                            onClick={(e) => {
+                              e.preventDefault()
+                              handleDecrementCart(item.id)}}
+                          >
+                            <AiOutlineMinus className="cart__info-count-icon-btn" />
+                          </div>
+                          <div className="cart__info-count-namber">
+                            {item.count}
+                          </div>
+                          <div
+                            className="cart__info-count-increment"
+                            onClick={(e) => {
+                              e.preventDefault()
+                              handleIncrementCart(item.id)}}
+                          >
+                            <AiOutlinePlus className="cart__info-count-icon-btn" />
+                          </div>
+                        </div>
 
-                      <div className="cart__info-price">
-                        {item.discont_price !== null ? (
-                          <>
+                        <div className="cart__info-price">
+                          {item.discont_price !== null ? (
+                            <>
+                              <span className="cart__info-price-discont">
+                                ${(item.discont_price * item.count).toFixed(2)}
+                              </span>
+                              <span className="cart__info-price-norm">
+                                ${(item.price * item.count).toFixed(2)}
+                              </span>
+                            </>
+                          ) : (
                             <span className="cart__info-price-discont">
-                              ${(item.discont_price * item.count).toFixed(2)}
-                            </span>
-                            <span className="cart__info-price-norm">
                               ${(item.price * item.count).toFixed(2)}
                             </span>
-                          </>
-                        ) : (
-                          <span className="cart__info-price-discont">
-                            ${(item.price * item.count).toFixed(2)}
-                          </span>
-                        )}
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                </NavLink>
               ))
             )}
           </div>

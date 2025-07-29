@@ -1,5 +1,6 @@
 import './Header.scss'
 import headerImage from '../../assets/header.jpg';
+import { NavLink } from 'react-router';
 
 const Header = () => {
   return (
@@ -12,7 +13,7 @@ const Header = () => {
 
             <div className='header__info'>
               <h1 className='header__info-title'>Amazing Discounts on Garden Products!</h1>
-              <button className='header__info-checkOut'>Check out</button>
+              <NavLink to="/cart" className="navi__icon-link"><button className='header__info-checkOut'>Check out</button></NavLink>
             </div>
           </div>
         </div>

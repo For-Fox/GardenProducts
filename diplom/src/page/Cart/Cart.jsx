@@ -129,7 +129,7 @@ const Cart = () => {
                         {item.discont_price !== null ? (
                           <>
                             <span className="cart__info-price-discont">
-                              ${item.discont_price * item.count}
+                              ${(item.discont_price * item.count).toFixed(2)}
                             </span>
                             <span className="cart__info-price-norm">
                               ${(item.price * item.count).toFixed(2)}
@@ -137,7 +137,7 @@ const Cart = () => {
                           </>
                         ) : (
                           <span className="cart__info-price-discont">
-                            ${item.price * item.count}
+                            ${(item.price * item.count).toFixed(2)}
                           </span>
                         )}
                       </div>
@@ -248,21 +248,3 @@ const Cart = () => {
 };
 
 export default Cart;
-
-
-
-
-
-
-const d = {
-  text : 'sada',
-  id: 'sa'
-}
-const d1 = {
-  messageText : 'sada',
-  name: 'Alex'
-}
-const d2 = {
-  data : 'sada',
-  userName: 'Alex'
-}

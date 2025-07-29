@@ -21,34 +21,7 @@ const LikedProducts = () => {
     setDatas(liked);
 }, [products, likedProducts]);
 
-  const onSortProducts = (type) => {
-    const newData = [...datas].sort((a, b) => {
-      switch (type) {
-        case 'low': return b.price - a.price;
-        case 'hight': return a.price - b.price;
-        case 'a-z': {
-          const aText = a.title.toLowerCase()
-          const bText = b.title.toLowerCase()
-          if (aText > bText) return 1;
-          if (aText < bText) return -1;
-          return 0
-        }
-      }
-    })
-    setDatas(newData)
-  }
-
-  const filterProducts = (filterInfo) => {
-    if (filterInfo.from.trim() === '') filterInfo.from = 0
-    if (filterInfo.to.trim() === '') filterInfo.to = Infinity;
-
-    const newDatas = originDatas.filter((elem) => {
-      const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price;
-      return isPrice
-    })
-    setDatas(newDatas)
-  }
-
+ 
   // повторяю dispatch(fetchProducts(), чтобы после перезагрузки страницы продукты загружались с сервера и потом отображались на этой странице используя LocalStorage (там сохраняются индексы необходимых продуктов)
   useEffect(() => {
     dispatch(fetchProducts())
@@ -67,7 +40,7 @@ const LikedProducts = () => {
         <div className='section__title'>
           <h2>Liked products</h2>
         </div>
-        <ProductsFilter filterProducts={filterProducts} onSortProducts={onSortProducts} isDiscount={false} />
+        <ProductsFilter products={originDatas} setProducts={setDatas} isDiscount={false} />
         <div className="section__list">
           {loading ? (
             Array.from({ length: 8 }).map((_, i) => <Sceleton key={i} />)

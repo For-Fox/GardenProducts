@@ -10,7 +10,7 @@ const Footer = () => {
         <div className='footer__info'>
           <div className='footer__phone'>
             <p className='footer__phone-name'>Phone</p>
-            <p className='footer__phone-value'>+49 999 999 99 99</p>
+            <a href="tel:+499999999999" className='footer__phone-value'>+49 999 999 99 99</a>
           </div>
           <div className='footer__socials'>
             <p className='footer__socials-name'>socials</p>

@@ -75,7 +75,7 @@ const Cart = () => {
 
 
   return (
-    <div className="container">
+    <div className="container cartContainer">
       <div className="section">
         <TitleBtn to={'/'} textBtn="Back to the store" title="Shopping cart" bottom={-24} />
 

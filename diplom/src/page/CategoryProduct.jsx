@@ -25,41 +25,6 @@ const CategoryProduct = () => {
         setDatas(products)
     }, [products]);
     
-    const onSortProducts = (type) => { // сортирует список товаров datas по заданному критерию type: по цене(от выс. к низ.), по цене(от низ. к выс.) и по алфавиту(по названию товара)
-
-        const newData = [...datas].sort((a, b) => {
-            switch (type) {
-                case 'low': return b.price - a.price;
-                case 'hight': return a.price - b.price;
-                case 'a-z': {
-                    const aText = a.title.toLowerCase()
-                    const bText = b.title.toLowerCase()
-                    if (aText > bText) return 1; // а идет после b
-                    if (aText < bText) return -1; // а идет перед b
-                    return 0
-                }
-            }
-        })
-
-        setDatas(newData)
-    }
-
-
-
-    const filterProducts = (filterInfo) => { //фильтрует список товаров(products) по условиям, которые задал пользователь: фильтр по цене from-to и фильтр по скидке
-        // Оброботка пустых значений:
-        if (filterInfo.from.trim() === '') filterInfo.from = 0
-        if (filterInfo.to.trim() === '') filterInfo.to = Infinity;
-
-        const newDatas = products.filter((elem) => { // Фильтрация массива
-            const isPrice = filterInfo.from <= elem.price && filterInfo.to >= elem.price; //проверка цены
-
-            const isDiscount = filterInfo.isDiscount ? elem.discont_price : true //проверка скидки
-
-            return isPrice && isDiscount // Итоговое условие
-        })
-        setDatas(newDatas) // сохранение отфильтрованного массива в состаяние datas
-    }
 
     const history = [
         { text: "Main page", to: '/' },
@@ -75,7 +40,7 @@ const CategoryProduct = () => {
                 <div className='section__title'>
                     <h2>{category.title}</h2>
                 </div>
-                <ProductsFilter filterProducts={filterProducts} onSortProducts={onSortProducts} />
+                <ProductsFilter products={products} setProducts={setDatas} />
                 <div className="section__list">
                     {error ? (
                         <h2 className="error-title">Something Error</h2>

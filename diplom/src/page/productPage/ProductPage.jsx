@@ -96,7 +96,7 @@ const ProductPage = () => {
   };
 
   return (
-    <div className="container">
+    <div className="container productPageContainer">
       <div className="section">
         <NavigationHistory histores={history} />
       </div>

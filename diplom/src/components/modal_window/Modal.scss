@@ -52,7 +52,7 @@
       font-weight: 500;
       font-size: 30px;
       max-width: 85%; // ограничиваем ширину заголовка
-    } 
+    }
 
     .modal-close-btn {
       background: transparent;
@@ -188,7 +188,7 @@
 
   .addToCart-container {
     width: 100%;
-    height: 56px;
+    max-height: 56px;
 
     .add-to-cart-btn {
       background: #FFFFFF;
@@ -265,4 +265,37 @@
       display: none;
     }
   }
+}
+
+
+/* МЕДИА-ЗАПРОСЫ */
+
+@media (max-width: 1000px) {
+  .modal-content {
+    padding: 24px;
+    max-width: 90vw; /* Уменьшаем ширину для мобильных устройств */
+    max-height: 90vh; /* Ограничиваем высоту для мобильных устройств */
+  }
+
+  .discount-modal {
+    max-width: 90vw;
+    max-height: 90vh;
+
+    .product-container {
+      width: 100%;
+      max-height: none; /* Убираем ограничение по высоте */
+    }
+  }
+}
+
+@media (max-width: 768px) {
+
+}
+
+@media (max-width: 480px) {
+
+}
+
+@media (max-width: 360px) {
+
 }

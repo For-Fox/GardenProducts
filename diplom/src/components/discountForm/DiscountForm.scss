@@ -12,7 +12,6 @@
         overflow: hidden;
     
         &__title {
-            font-family: "Montserrat", sans-serif;
             font-weight: 700;
             font-size: 70px;
             letter-spacing: -0.2px;
@@ -61,8 +60,7 @@
                     transition: all 0.3s ease;
                     font-size: 20px;
                     color: #ffffff;
-                    font-family: "Montserrat", sans-serif;
-    
+                    
                     &::placeholder {
                         font-weight: 500;
                         font-size: 20px;
@@ -89,7 +87,6 @@
                 }
     
                 .form-error-message {
-                    font-family: "Montserrat", sans-serif;
                     font-weight: 500;
                     font-size: 16px;
                     line-height: 126%;
@@ -97,7 +94,6 @@
                 }
     
                 .success-message {
-                    font-family: "Montserrat", sans-serif;
                     font-weight: 500;
                     font-size: 16px;
                     line-height: 126%;
@@ -105,7 +101,6 @@
                 }
     
                 .api-error-message {
-                    font-family: "Montserrat", sans-serif;
                     font-weight: 500;
                     font-size: 16px;
                     line-height: 126%;
@@ -118,7 +113,6 @@
                 }
     
                 .form-general-error-message {
-                    font-family: "Montserrat", sans-serif;
                     font-weight: 500;
                     font-size: 16px;
                     line-height: 126%;
@@ -141,13 +135,13 @@
                 margin-top: 12px;
                 width: 100%;
             }
-    
+            
+           
             button {
                 width: 100%;
                 padding: 16px 32px;
                 border-radius: 5px;
                 border: none;
-                font-family: "Montserrat", sans-serif;
                 font-weight: 600;
                 font-size: 20px;
                 line-height: 130%;
@@ -155,11 +149,17 @@
                 background-color: #f5f5dc;
                 cursor: pointer;
                 transition: all 0.2s ease, box-shadow 0.2s ease;
-    
+                
                 &:hover {
                     background: #424436;
                     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
                     color: #FFFFFF;
+                }
+                &:disabled {
+                     color: #92A134 !important;
+                     background-color: #F2F6D3 !important;
+                     cursor: no-drop;
+                     transform: scale(1) !important;
                 }
     
                 &:active {

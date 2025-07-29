@@ -145,9 +145,7 @@
       border: none;
       cursor: pointer;
 
-
       color: rgb(66, 68, 54);
-      font-family: Montserrat;
       font-size: 16px;
       font-weight: 500;
       line-height: 130%;
@@ -382,7 +380,7 @@
   }
 }
 @media screen and (max-width: 595px) {
-  .container {
+  .productPageContainer {
   margin-top: 32px;
 }
 

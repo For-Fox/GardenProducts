@@ -3,7 +3,7 @@ import discountImage from '../../assets/discountImage.png'
 import "./DiscountForm.scss"
 import { useDispatch, useSelector } from 'react-redux';
 import { sendDiscountRequest } from '../../store/features/discountSlice';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FaTimesCircle } from 'react-icons/fa';
 
 const savedForm = JSON.parse(localStorage.getItem("cart-form-discount")) || {
@@ -15,6 +15,7 @@ const savedForm = JSON.parse(localStorage.getItem("cart-form-discount")) || {
 
 const DiscountForm = () => {
     const dispatch = useDispatch();
+    const [isDisabledSend, setIsDisabledSend] = useState(false)
     const { message, loading, success, error } = useSelector((state) => state.discount)
 
     const {
@@ -41,6 +42,7 @@ const DiscountForm = () => {
             phone: "",
             email: ""
         })
+        setIsDisabledSend(true)
         dispatch(sendDiscountRequest(data));
     };
 
@@ -123,7 +125,7 @@ const DiscountForm = () => {
 
                         <div className={'discount-banner__button ' + (success ? 'success' : '')}>
 
-                            <button type='submit' disabled={success}>{success ? 'Request Submitted' : 'Get a discount'}</button>
+                            <button type='submit' disabled={isDisabledSend}>{success ? 'Request Submitted' : 'Get a discount'}</button>
 
                         </div>
                         <img src={discountImage} className='discount-banner__form-img' alt="discountImage" />

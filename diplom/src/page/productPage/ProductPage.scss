@@ -63,7 +63,6 @@
     &__title {
       font-size: 40px;
       font-weight: 700;
-      color: #424436;
       padding-right: 70px;
     }
 
@@ -78,7 +77,6 @@
     &__price-current {
       font-size: 64px;
       font-weight: bold;
-      color: #424436;
     }
 
     &__price-old {
@@ -95,6 +93,10 @@
       padding: 4px 8px;
       border-radius: 6px;
       align-self: flex-start;
+
+      body.dark & {
+        background-color: #92A134;
+      }
     }
 
     &__controls {
@@ -132,7 +134,6 @@
 
     &__description {
       font-size: 16px;
-      color: #424436;
       margin-top: 20px;
 
       h3 {
@@ -153,6 +154,12 @@
       font-weight: 500;
       line-height: 130%;
       text-decoration-line: underline;
+
+      body.dark & {
+        color: #FFFFFF;
+      }
+
+      
     }
 
 

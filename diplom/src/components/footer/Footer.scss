@@ -40,10 +40,6 @@
     padding: 32px;
     box-sizing: border-box;
 
-    body.light & {
-      background-color: #F2F6D3;
-    }
-
     body.dark & {
       background-color: #383A2C;
     }
@@ -57,7 +53,11 @@
       padding: 16px 0;
       font-size: 40px;
       font-weight: 600;
-      color: #424436;  
+      color: #424436;
+      
+      body.dark & {
+        color: #FFFFFF;
+      }
     }
   }
 

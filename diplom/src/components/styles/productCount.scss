@@ -8,6 +8,11 @@
     border-radius: 6px;
     background: white;
 
+    body.dark & {
+        background: #383A2C;
+        border-color: #8B8B8B;
+    }
+
     &-decrement {
         padding: 10px;
         display: flex;

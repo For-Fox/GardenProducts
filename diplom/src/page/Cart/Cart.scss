@@ -15,6 +15,12 @@
                 font-size: 20px;
                 font-weight: 500;
                 line-height: 130%;
+
+
+                body.dark & {
+                    color: #DDDDDD;
+                }
+
             }
 
             &-btn {
@@ -33,12 +39,16 @@
         .cart__productCard {
             position: relative;
             width: 100%;
-            background-color: white;
             display: flex;
             gap: 32px;
             border: 1px solid #DDDDDD;
             border-radius: 12px;
             overflow: hidden;
+
+            body.dark & {
+                background-color: #383A2C;
+                border-color: #383A2C;
+            }
 
             .cart__image {
                 display: flex;
@@ -56,6 +66,7 @@
                 gap: 32px;
                 width: 100%;
 
+
                 &-btnClose {
                     position: absolute;
                     top: 38px;
@@ -67,6 +78,10 @@
                     font-size: 20px;
                     font-weight: 500;
                     line-height: 130%;
+
+                    body.dark & {
+                        color: #FFFFFF;
+                    }
 
                     &-link {
                         color: inherit;
@@ -99,6 +114,10 @@
                         font-size: 40px;
                         font-weight: 600;
                         line-height: 110%;
+
+                        body.dark & {
+                            color: #FFFFFF;
+                        }
                     }
 
                     &-norm {
@@ -120,13 +139,18 @@
         border-radius: 12px;
         background: rgb(242, 246, 211);
 
+        body.dark & {
+            background: #383A2C;
+        }
+
         &_details {
 
             &-info {
-                color: rgb(66, 68, 54);
                 font-size: 40px;
                 font-weight: 700;
                 line-height: 110%;
+
+
             }
 
             &-count {
@@ -153,7 +177,6 @@
                 }
 
                 &-value {
-                    color: rgb(66, 68, 54);
                     font-size: 64px;
                     font-weight: 700;
                     line-height: 110%;
@@ -181,9 +204,14 @@
 
                 border: 1px solid rgb(221, 221, 221);
                 border-radius: 6px;
-                background: rgb(255, 255, 255);
+                //background: rgb(255, 255, 255);
                 height: 58px;
                 padding: 0 32px;
+
+                body.dark & {
+                    background: #383A2C;
+                    border-color: #8B8B8B;
+                }
 
                 &::placeholder {
                     font-weight: 500;
@@ -201,7 +229,7 @@
             }
 
             &-button:disabled {
-                background: rgba(146, 162, 52, .4);
+                background: #92A134;
             }
 
             &-button {

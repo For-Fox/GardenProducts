@@ -1,7 +1,7 @@
 import './Navi.scss';
 import logo from '../../assets/logo.png';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Modal from '../modal_window/Modal';
 import { addProductsToCart } from '../../store/features/cartSlice';
 import { IoClose } from 'react-icons/io5';
@@ -18,8 +18,8 @@ const Navi = () => {
     const { products, likedProducts } = useSelector(state => state.products)
     const { cart } = useSelector(state => state.cart)
 
-    const [isModalOpen, setIsModalOpen] = useState(false);
     const [randomProduct, setRandomProduct] = useState(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
     const dispatch = useDispatch();
 
     const isFavorite = randomProduct && likedProducts.includes(randomProduct.id);
@@ -39,13 +39,52 @@ const Navi = () => {
         setIsOpen(!isOpen);
     };
 
+    useEffect(() => {
+        const savedProduct = localStorage.getItem('dailyDiscountProduct');
+        if (savedProduct) {
+            const { product, timestamp } = JSON.parse(savedProduct);
+            const now = new Date().getTime();
+
+            // Если прошло больше 24 часов — очищаем localStorage
+            if (now - timestamp >= 86400000) {
+                localStorage.removeItem('dailyDiscountProduct');
+            } else {
+                // Если не прошло — устанавливаем сохранённый товар
+                setRandomProduct(product);
+            }
+        }
+    }, []);
+
     //открытие модалки с рандомным товаром
     const handleOpenModal = () => {
         if (products.length === 0) return;
 
-        const randomIndex = Math.floor(Math.random() * products.length);
+        const savedProduct = localStorage.getItem('dailyDiscountProduct');
+        const now = new Date().getTime();
 
-        setRandomProduct(products[randomIndex]);
+        let productToShow;
+
+        if (savedProduct) {
+            const { product, timestamp } = JSON.parse(savedProduct);
+
+            // Если не прошло больше 24 часов — используем сохранённый товар
+            if (now - timestamp < 86400000) {
+                productToShow = product;
+            }
+        }
+
+        if (!productToShow) {
+            // Если нет сохранённого товара или он устарел, выбираем новый
+            const randomIndex = Math.floor(Math.random() * products.length);
+            productToShow = products[randomIndex];
+
+            localStorage.setItem('dailyDiscountProduct', JSON.stringify({
+                product: productToShow,
+                timestamp: now
+            }));
+        }
+
+        setRandomProduct(productToShow);
         setIsModalOpen(true);
     };
 
@@ -55,7 +94,7 @@ const Navi = () => {
 
         const productWithDiscount = {
             ...randomProduct,
-                discont_price: parseFloat((randomProduct.price * 0.5).toFixed(2))
+            discont_price: parseFloat((randomProduct.price * 0.5).toFixed(2))
         };
 
         dispatch(addProductsToCart(productWithDiscount));
@@ -67,7 +106,7 @@ const Navi = () => {
         <>
             <div className="navi">
                 <div className={`navi__container ${isOpen ? 'navi__container--open' : ''}`}>
-            {isOpen && <div className='navi-bg-black'></div>}
+                    {isOpen && <div className='navi-bg-black'></div>}
                     <div className="navi__left">
                         <img className="navi__container__logo" src={logo} alt="logo" />
 

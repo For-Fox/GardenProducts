@@ -93,6 +93,10 @@
       padding: 4px 8px;
       border-radius: 6px;
       align-self: flex-start;
+
+      body.dark & {
+        background-color: #92A134;
+      }
     }
 
     &__controls {

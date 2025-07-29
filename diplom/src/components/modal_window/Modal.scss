@@ -22,13 +22,9 @@
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
   color: #FFFFF1;
   text-align: center;
-  //position: relative;
 }
 
 .modal-close-btn {
-  //position: absolute;
-  //top: 16px;
-  //right: 16px;
   background: transparent;
   border: none;
   font-size: 34px;
@@ -46,25 +42,16 @@
   height: 100%;
   background: #92A134;
   border-radius: 10px;
-  //padding-bottom: 10px;
-  //position: relative;
 
   .discount-title-container {
     display: flex;
-    //justify-content: space-between;
     align-items: center;
     margin-bottom: 10px;
-    //padding: 5px;
     max-width: 484px; /* та же ширина, что и у карточки товара */
-    //margin: 0 auto; /* чтобы выровнять по центру */
     box-sizing: border-box;
 
 
     .discount-title {
-      //display: flex;
-      //justify-content: space-between; /* Чтобы кнопка закрытия была справа */
-      //align-items: center;
-      //font-size: 30px;
       color: #FFFFFF;
       text-align: left;
       font-weight: 500;
@@ -76,7 +63,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    //max-width: 484px;
     width: 100%;
     max-height: 420px;
     background: #FFFFFF;
@@ -95,7 +81,6 @@
     width: 60%;
     border-radius: 10px;
     overflow: hidden;
-    //position: relative;
 
 
 
@@ -141,7 +126,6 @@
     .product-info {
     display: flex;
     flex-direction: column;
-    //justify-content: flex-start;
     padding-left: 20px;
     gap: 10px;
     border-radius: 10px;
@@ -155,8 +139,6 @@
       font-size: 20px;
       font-weight: 500;
       justify-content: flex-start;
-      //margin-left: 15px;
-      //margin-bottom: 15px;
     }
 
     .price-wrapper {
@@ -165,7 +147,6 @@
       gap: 20px;
       align-items: baseline;
       margin-bottom: 20px;
-      //margin-left: 15px;
       
 
       .current-price {
@@ -192,7 +173,6 @@
         color: #424436;
         border: none;
         border-radius: 10px;
-        //padding: 18px 0;
         font-size: 20px;
         font-weight: bold;
         cursor: pointer;

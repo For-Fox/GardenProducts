@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import NavigationHistory from "../../components/navigationHistory/NavigationHistory";
 import "./ProductPage.scss";
-import '../../components/styles/ProductCount.scss';
+import '../../components/styles/productCount.scss';
 import { fetchCategories } from "../../store/features/categoriesSlice";
 import { getLikedProducts } from "../../store/features/productsSlice";
 import { HiMiniHeart, HiOutlineHeart } from "react-icons/hi2";

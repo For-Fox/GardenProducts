@@ -1,9 +1,10 @@
 .cart__info-count {
     display: grid;
     grid-template-columns: 1fr 1.4fr 1fr;
-    grid-auto-rows: 60px;
+    grid-auto-rows: 42px;
     width: 100%;
-    max-width: 187px;
+    max-width: 150px;
+    min-width: 150px;
     border: 1px solid rgb(221, 221, 221);
     border-radius: 6px;
     background: white;
@@ -41,7 +42,7 @@
         align-items: center;
         padding: 10px;
         color: rgb(66, 68, 54);
-        font-size: 20px;
+        font-size: 17px;
         font-weight: 600;
         line-height: 130%;
 
@@ -54,13 +55,11 @@
 @media screen and (max-width:1300px) {
     .cart__info-count {
         grid-template-columns: 1fr 1fr 1fr;
-        max-width: 176px;
+        max-width: 160px;
     }
 }
 
-@media screen and (max-width:620px) {
-    
-}
+
 
 @media screen and (max-width:480px) {
     .cart__info-count {

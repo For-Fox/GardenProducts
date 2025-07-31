@@ -271,31 +271,115 @@
 /* МЕДИА-ЗАПРОСЫ */
 
 @media (max-width: 1000px) {
-  .modal-content {
-    padding: 24px;
-    max-width: 90vw; /* Уменьшаем ширину для мобильных устройств */
-    max-height: 90vh; /* Ограничиваем высоту для мобильных устройств */
+  .modal-content,
+  .discount-modal {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 20px;
   }
 
-  .discount-modal {
-    max-width: 90vw;
-    max-height: 90vh;
+  .product-container {
+    flex-direction: column;
+    padding: 12px;
 
-    .product-container {
+    .product-image-container {
       width: 100%;
-      max-height: none; /* Убираем ограничение по высоте */
+      height: auto;
+      max-height: 200px;
     }
+
+    .product-info {
+      padding: 12px;
+      .product-name {
+        font-size: 18px;
+      }
+
+      .price-wrapper {
+        gap: 10px;
+        .current-price {
+          font-size: 26px;
+        }
+
+        .old-price {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  .add-to-cart-btn {
+    height: 50px;
+    font-size: 18px;
   }
 }
 
 @media (max-width: 768px) {
+  .modal-content,
+  .discount-modal {
+    padding: 16px;
+  }
 
+  .discount-title-container .discount-title {
+    font-size: 24px;
+  }
+
+  .product-container {
+    .product-image-container {
+      max-height: 180px;
+    }
+
+    .product-info .product-name {
+      font-size: 16px;
+    }
+  }
+
+  .add-to-cart-btn {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 480px) {
+  .modal-content,
+  .discount-modal {
+    padding: 12px;
+  }
 
+  .discount-title-container .discount-title {
+    font-size: 20px;
+  }
+
+  .product-container {
+    .product-image-container {
+      max-height: 150px;
+    }
+
+    .product-info .product-name {
+      font-size: 15px;
+    }
+
+    .price-wrapper {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+
+  .add-to-cart-btn {
+    font-size: 15px;
+    height: 44px;
+  }
 }
 
 @media (max-width: 360px) {
+  .discount-title-container .discount-title {
+    font-size: 18px;
+  }
 
+  .current-price {
+    font-size: 20px;
+  }
+
+  .add-to-cart-btn {
+    font-size: 14px;
+    height: 42px;
+  }
 }

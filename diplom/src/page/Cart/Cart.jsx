@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import ModalOrder from "../../components/modal_window/ModalOrder";
 import { AiOutlineClose, AiOutlinePlus, AiOutlineMinus } from "react-icons/ai";
 import { useForm } from "react-hook-form";
-import { TitleBtn } from "../../components/TitleBtn/TitleBtn";
 import { NavLink } from "react-router";
 
 // Загружаем данные формы из localStorage
@@ -77,7 +76,16 @@ const Cart = () => {
   return (
     <div className="container cartContainer">
       <div className="section">
-        <TitleBtn to={'/'} textBtn="Back to the store" title="Shopping cart" bottom={-24} />
+          <div className='titleBtn'>
+            <h2>Shopping cart</h2>
+            <div className='titleBtn__linie'>
+                <div className='titleBtn__linie-el'></div>
+            </div>
+            <div className='titleBtn__btn'>
+
+                <NavLink to={'/'}><div className='titleBtn__btn-elem' style={{ bottom : -24 }}>Back to the store</div></NavLink>
+            </div>
+        </div>
 
         <div className="cart">
           <div className="cart__items">

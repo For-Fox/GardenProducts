@@ -14,7 +14,8 @@ const ProductsFilter = ({  isDiscount = true, products, setProducts }) => {
     const [typeProducts, setTypeProducts] = useState('');
 
     const getSortProducts = () => {
-        if (typeProducts === '') return [...products]
+        if (typeProducts === '') return [...products] // Если тип сортировки не выбран, возвращаем копию оригинального массива
+
         return [...products].sort((a, b) => {
             const priceA = a.discont_price || a.price;
             const priceB = b.discont_price || b.price;
@@ -33,7 +34,7 @@ const ProductsFilter = ({  isDiscount = true, products, setProducts }) => {
     }
 
     useEffect(() => {
-        const productsSorted = getSortProducts();
+        const productsSorted = getSortProducts(); // Сначала получаем отсортированные продукты
         const fromS = +from;
         const toS = !+to ? Infinity : +to;
 

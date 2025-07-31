@@ -3,6 +3,7 @@
   display: flex;
 }
 .navi-bg-black {
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -205,6 +206,9 @@
 }
 
 @media screen and (max-width : 767px) {
+  .navi-bg-black {
+  display: block;
+  }
   .navi-margin {
     margin-bottom: 89px;
   }

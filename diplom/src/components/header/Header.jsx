@@ -3,6 +3,7 @@ import headerImage from '../../assets/header.jpg';
 import { NavLink } from 'react-router';
 
 const Header = () => {
+  
   return (
 
       <div className='container'>

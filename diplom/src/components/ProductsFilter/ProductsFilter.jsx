@@ -38,8 +38,8 @@ const ProductsFilter = ({ isDiscount = true, products, setProducts }) => {
         const fromS = +from;
         const toS = !+to ? Infinity : +to;
         // isDiscout = true (нажал ли клиент в это поле) | isDiscount = true - отвечает за визуализацию этого поля клиенту (будет ли видно вооще чекбокс клиенту)
-        const newDatas = productsSorted.filter((elem) => {
-            const price = elem.discont_price || elem.price;
+        const newDatas = productsSorted.filter((elem) => { // применение логики фильтрации к уже отсортированному списку
+            const price = elem.discont_price || elem.price; // определение фактической цуны
 
             const isPrice = fromS <= price && toS >= price;
             const isDiscountS = isDiscout && isDiscount ? elem.discont_price : true;

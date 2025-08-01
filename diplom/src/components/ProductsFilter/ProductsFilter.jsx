@@ -10,8 +10,9 @@ const isNumber = (text) => {  // Проверяет может ли быть т�
 const ProductsFilter = ({ isDiscount = true, products, setProducts }) => { 
     const [from, setFrom] = useState("") 
     const [to, setTo] = useState("")
-    const [isDiscout, setIsDiscount] = useState(false) //? 3 хук обновился
-    const [typeProducts, setTypeProducts] = useState('');
+    const [isDiscout, setIsDiscount] = useState(false) 
+    const [typeProducts, setTypeProducts] = useState('')
+
     const getSortProducts = () => {
         if (typeProducts === '') return [...products] // Если тип сортировки не выбран, возвращаем копию оригинального массива
 
@@ -33,7 +34,7 @@ const ProductsFilter = ({ isDiscount = true, products, setProducts }) => {
     }
 
     useEffect(() => {
-        const productsSorted = getSortProducts();
+        const productsSorted = getSortProducts(); // получаем отсортированные продукты
         const fromS = +from;
         const toS = !+to ? Infinity : +to;
         // isDiscout = true (нажал ли клиент в это поле) | isDiscount = true - отвечает за визуализацию этого поля клиенту (будет ли видно вооще чекбокс клиенту)
@@ -68,7 +69,7 @@ const ProductsFilter = ({ isDiscount = true, products, setProducts }) => {
     }
 
     const handleChangeDiscount = (is) => { // изменения состаяния при клике
-        setIsDiscount(is); //? 2 изменение хука который отвечает за скидку
+        setIsDiscount(is);
     }
 
     const handleTypeProducts = (e) => {

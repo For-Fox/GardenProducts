@@ -10,6 +10,6 @@ const CustomCheckbox = ({onChange, checked}) => {
                 <FaCheck /> </div>}
         </div>
     )
-}
+}  // когда пользовател кликает по чекбоксу, isDiscount меняеться
 
 export default CustomCheckbox

@@ -3,6 +3,7 @@
   display: flex;
 }
 .navi-bg-black {
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -190,6 +191,7 @@
 @media screen and (max-width : 999px) {
   .navi {
     &__center {
+      transition: all 0s;
       .navi__menu {
         &-list {
           gap: 20px;
@@ -205,6 +207,9 @@
 }
 
 @media screen and (max-width : 767px) {
+  .navi-bg-black {
+  display: block;
+  }
   .navi-margin {
     margin-bottom: 89px;
   }
@@ -227,8 +232,8 @@
 
     &__center {
       position: fixed;
-      right: 0;
-      transform: translateX(110%);
+      right: -300px;
+      transform: translateX(50px);
       top: 0;
       height: 100%;
       max-width: 282px;
@@ -239,7 +244,7 @@
       flex-direction: column-reverse;
       justify-content: flex-end;
       gap: 36px;
-      transition: all 1s;
+      transition: all 1s ease-in-out;
 
       body.dark & {
         background: #424436;
@@ -260,7 +265,7 @@
       
       .navi__center {
         z-index: 11002;
-        transform: translateX(0);
+        transform: translateX(-300px);
 
 
         .navi__promo {

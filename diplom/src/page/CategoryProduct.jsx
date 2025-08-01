@@ -12,17 +12,17 @@ import Sceleton from "../components/sceleton/Sceleton";
 const CategoryProduct = () => {
     const dispatch = useDispatch();
     const { categoryId } = useParams()
-    const { products, loading, error, category } = useSelector((state) => state.productsCategory);
-    const [datas, setDatas] = useState(products)
-    
+    const { products, loading, error, category } = useSelector((state) => state.productsCategory); // получение всех продуктов из нашей базы данных
+    const [datas, setDatas] = useState(products) // создание хука в котором будет массив для визуализации
     
     useEffect(() => {
         dispatch(fetchProductsCategory(categoryId))
     }, [categoryId]) // Загружает данные выбранной категории каждый раз при изменении categoryId
     
     
-    useEffect(() => { // отработывает тогда когда обновиться products(появиться новый массив)
+    useEffect(() => { 
         setDatas(products)
+        // обновление продуктов после повторого запроса на бек
     }, [products]);
     
 
@@ -49,7 +49,7 @@ const CategoryProduct = () => {
                             <Sceleton key={i} />
                         ))
                     ) : (
-                        datas.map((elem) => (
+                        datas.map((elem) => ( // визуализация массива  //заново рисуем уже новый массив клиенту 
                             <ProductCard product={elem} key={elem.id} />
                         ))
                     )}

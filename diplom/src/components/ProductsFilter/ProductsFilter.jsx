@@ -7,16 +7,16 @@ const isNumber = (text) => {  // Проверяет может ли быть т�
 }
 
 
-const ProductsFilter = ({  isDiscount = true, products, setProducts }) => {
-    const [from, setFrom] = useState("")
+const ProductsFilter = ({ isDiscount = true, products, setProducts }) => { 
+    const [from, setFrom] = useState("") 
     const [to, setTo] = useState("")
-    const [isDiscout, setIsDiscount] = useState(false)
+    const [isDiscout, setIsDiscount] = useState(false) //? 3 хук обновился
     const [typeProducts, setTypeProducts] = useState('');
-
     const getSortProducts = () => {
-        if (typeProducts === '') return [...products]
+        if (typeProducts === '') return [...products] // Если тип сортировки не выбран, возвращаем копию оригинального массива
+
         return [...products].sort((a, b) => {
-            const priceA = a.discont_price || a.price;
+            const priceA = a.discont_price || a.price; // получаем фактическую цену для сравнения
             const priceB = b.discont_price || b.price;
             switch (typeProducts) {
                 case 'low': return priceB - priceA;
@@ -24,8 +24,8 @@ const ProductsFilter = ({  isDiscount = true, products, setProducts }) => {
                 case 'a-z': {
                     const aText = a.title.toLowerCase()
                     const bText = b.title.toLowerCase()
-                    if (aText > bText) return 1;
-                    if (aText < bText) return -1;
+                    if (aText > bText) return 1; // b должно стоять перед a
+                    if (aText < bText) return -1; // a должно стоять перед b
                     return 0
                 }
             }
@@ -36,26 +36,26 @@ const ProductsFilter = ({  isDiscount = true, products, setProducts }) => {
         const productsSorted = getSortProducts();
         const fromS = +from;
         const toS = !+to ? Infinity : +to;
-
+        // isDiscout = true (нажал ли клиент в это поле) | isDiscount = true - отвечает за визуализацию этого поля клиенту (будет ли видно вооще чекбокс клиенту)
         const newDatas = productsSorted.filter((elem) => {
             const price = elem.discont_price || elem.price;
 
-            const isPrice = fromS <= price && toS >= price; 
+            const isPrice = fromS <= price && toS >= price;
             const isDiscountS = isDiscout && isDiscount ? elem.discont_price : true;
-            return isPrice && isDiscountS
+            return isPrice && isDiscountS;
         })
 
-        setProducts(newDatas)
+        setProducts(newDatas) 
 
     }, [from, to, isDiscout, typeProducts, products, isDiscount])
 
-  
 
-    const handleChangeFrom = (e) => {
+
+    const handleChangeFrom = (e) => { // вызов при написании чего то в инпут
         const text = e.target.value; // Получаем текст из input
         const is = isNumber(text) // Проверяем: число ли это?
         if (is) {
-            setFrom(text);   // Обновляем локальное состояние
+            setFrom(text);   // Обновляем локальное состояние  
         }
     }
 
@@ -67,8 +67,8 @@ const ProductsFilter = ({  isDiscount = true, products, setProducts }) => {
         }
     }
 
-    const handleChangeDiscount = (is) => {
-        setIsDiscount(is);
+    const handleChangeDiscount = (is) => { // изменения состаяния при клике
+        setIsDiscount(is); //? 2 изменение хука который отвечает за скидку
     }
 
     const handleTypeProducts = (e) => {

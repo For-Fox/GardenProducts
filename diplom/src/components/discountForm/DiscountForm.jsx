@@ -33,7 +33,7 @@ const DiscountForm = () => {
         const subscription = watch((value) => {
             localStorage.setItem("cart-form-discount", JSON.stringify(value));
         });
-        return () => subscription.unsubscribe();
+        return () => subscription.unsubscribe(); // функция очистки
     }, [watch]); // следим за каждым изменением формы
 
     const onSubmit = (data) => { // вызывается при успешной валидации

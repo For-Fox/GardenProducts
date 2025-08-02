@@ -20,7 +20,7 @@ const DiscountForm = () => {
 
     const {
         register,
-        formState: { errors, isSubmitted },
+        formState: { errors },
         handleSubmit,
         watch,
         reset
@@ -110,7 +110,7 @@ const DiscountForm = () => {
 
                             <div className='error-content'>
 
-                                {hasFormValidationErrors && isSubmitted && !loading && !success && !error && (
+                                {hasFormValidationErrors && !loading && !success && !error && (
                                     <p className="form-general-error-message error-box">
                                         {FaTimesCircle && <FaTimesCircle size={16} color="#dc3545" />}
                                         {formValidationErrors.join('. ')}

@@ -46,7 +46,7 @@ const Cart = () => {
       tel: "",
       email: ""
     })
-    console.log('ss')
+
     dispatch(sendOrderRequest(data))
 
     // Если ошибок нет, открываем модалку

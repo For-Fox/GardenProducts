@@ -15,17 +15,17 @@ const savedForm = JSON.parse(localStorage.getItem("cart-form-discount")) || {
 
 const DiscountForm = () => {
     const dispatch = useDispatch();
-    const [isDisabledSend, setIsDisabledSend] = useState(false)
+    const [isDisabledSend, setIsDisabledSend] = useState(false) // временно отключает кнопку отправки после одного отправления.
     const { message, loading, success, error } = useSelector((state) => state.discount)
 
     const {
-        register,
+        register, // связывает инпуты с системой валидации
         formState: { errors },
         handleSubmit,
-        watch,
+        watch, // отслеживает изменения полей формы.
         reset
     } = useForm({
-        mode: "onBlur",
+        mode: "onBlur", // валидация срабатывает при потере фокуса.
         defaultValues: savedForm,
     });
 
@@ -34,21 +34,22 @@ const DiscountForm = () => {
             localStorage.setItem("cart-form-discount", JSON.stringify(value));
         });
         return () => subscription.unsubscribe();
-    }, [watch]);
+    }, [watch]); // следим за каждым изменением формы
 
-    const onSubmit = (data) => {
+    const onSubmit = (data) => { // вызывается при успешной валидации
         reset({
             name: "",
             phone: "",
             email: ""
         })
-        setIsDisabledSend(true)
-        dispatch(sendDiscountRequest(data));
+        setIsDisabledSend(true) // блокирует кнопку
+        dispatch(sendDiscountRequest(data)); // oтправляет данные на сервер
     };
 
 
     const formValidationErrors = Object.values(errors).map(err => err.message);
     const hasFormValidationErrors = formValidationErrors.length > 0;
+    // собираем массив сообщений об ошибках и определяем, есть ли вообще ошибки
 
     return (
 

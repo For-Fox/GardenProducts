@@ -36,7 +36,7 @@ const Navi = () => {
     const { theme, toggleTheme } = useTheme();
 
     const toggleBurgerMenu = () => {
-        setIsOpen(!isOpen);
+        setIsOpen(!isOpen); // при каждом клике будет записываться противоположное значение
     };
 
     useEffect(() => {

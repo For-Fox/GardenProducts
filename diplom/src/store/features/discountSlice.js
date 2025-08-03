@@ -6,7 +6,7 @@ export const sendDiscountRequest = createAsyncThunk(
         try {
             const response = await fetch(`${import.meta.env.APP_API_URL}/sale/send`, { 
                 method: "POST",
-                headers: {
+                headers: { // указываем, что данные будут в формате JSON
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify(formData)

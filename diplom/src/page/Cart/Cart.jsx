@@ -263,8 +263,10 @@ const Cart = () => {
         </div>
       </div>
 
-      <ModalOrder isOpen={isOpen} close={() => setIsOpen(false)} />
+      <ModalOrder isOpen={isOpen} close={() => setIsOpen(false)} /> 
+        
     </div>
+      // Передаём в модалку функцию close, которая при вызове установит isOpen = false
   );
 };
 

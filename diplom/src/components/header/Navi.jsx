@@ -12,6 +12,7 @@ import { HiOutlineShoppingBag } from "react-icons/hi";
 import { NavLink } from 'react-router';
 import { getLikedProducts } from '../../store/features/productsSlice';
 import { useTheme } from '../../theme/ThemeContext';
+import { IoSearchOutline } from "react-icons/io5";
 
 const Navi = () => {
     const [isOpen, setIsOpen] = useState(false)
@@ -139,6 +140,12 @@ const Navi = () => {
                     </div>
 
                     <div className="navi__right">
+                        <span className="navi__right-icon">
+                            <NavLink to="/products/search">
+                                <IoSearchOutline />
+                            </NavLink>
+                        </span>
+
                         <span className="navi__right-icon">
                             <NavLink to="/products/likedProducts">
                                 <HiMiniHeart />

@@ -12,6 +12,7 @@ import Cart from './page/Cart/Cart'
 import ProductPage from './page/productPage/ProductPage'
 import './components/styles/productCount.scss'
 import { useEffect } from 'react'
+import Search from './page/search/Search'
 
 function App() {
 
@@ -33,6 +34,7 @@ function App() {
           <Route path='cart' element={<Cart />}/>
           <Route path='*' element={<NotFound />}/>
           <Route path="/product/:id" element={<ProductPage />} />
+          <Route path='/products/search' element={<Search />} />
         </Route>
       </Routes>
   )
